@@ -3928,3 +3928,12 @@ html[data-theme="dark"][data-theme] body:not(.admin-body) .nav-more-menu {
 :root:not([data-theme="dark"]) :where(.section-badge, .faq-top-badge, .btn-outline-custom) { color: var(--primary-orange-text); }
 :root:not([data-theme="dark"]) .btn-outline-custom { border-color: var(--primary-orange-text); }
 .footer-bottom p { color: #9aa8bd; }
+
+/* Help: the support team's reply */
+.help-req-reply { margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.25); }
+.help-req-reply p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Long names never push the layout: wrap or ellipsis wherever a person's name is shown */
+#hm-greet + .vb-grad-text, .admin-hub-title { overflow-wrap: anywhere; }
+.lbrd-name, .qlb-name, .nav-account-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lbrd-name .lbrd-you-tag { margin-left: 6px; }
