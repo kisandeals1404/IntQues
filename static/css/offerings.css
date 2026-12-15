@@ -694,7 +694,7 @@
     border: 1.5px dashed rgba(15,23,42,0.10);
 }
 .of-search-empty[hidden] { display: none !important; }
-.of-search-empty .of-empty-ico { margin-bottom: 14px; }
+.of-search-empty .of-empty-ico { margin: 0 auto 14px; }
 .of-search-empty .of-empty-ico i { font-size: 1.6rem; color: #e2e8f0; }
 .of-search-empty .of-empty-title { font-size: 1rem; }
 .of-search-empty .of-empty-sub { margin-bottom: 16px; }

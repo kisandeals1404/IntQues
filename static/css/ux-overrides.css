@@ -1230,8 +1230,8 @@ footer::before {
 ========================================= */
 .btt-btn {
     position: fixed;
-    /* Same corner slot as .whatsapp-float (footer.css) — only one of the two shows at once. */
-    bottom: 18px;
+    /* Stacked directly above .whatsapp-float (footer.css, 56px at bottom:18px) so support is never replaced. */
+    bottom: 86px;
     right: 18px;
     width: 56px;
     height: 56px;
@@ -1283,12 +1283,12 @@ footer::before {
    at exactly 768px (iPad mini portrait) the bar is showing, and a 767px cut-off left this button
    at bottom:18px, hidden behind it. */
 @media (max-width: 768px) {
-    .btt-btn { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+    .btt-btn { bottom: calc(76px + 56px + 10px + env(safe-area-inset-bottom, 0px)); }
 }
 /* On phones the 56px orange disc sat on top of card content while reading; a 44px (still the minimum
    touch target), slightly translucent one is far less intrusive, and solid again on press. */
 @media (max-width: 768px) {
-    .btt-btn { width: 44px; height: 44px; right: 14px; font-size: 1.05rem; box-shadow: 0 3px 12px rgba(255, 106, 0, 0.28); }
+    .btt-btn { width: 44px; height: 44px; right: 24px; font-size: 1.05rem; box-shadow: 0 3px 12px rgba(255, 106, 0, 0.28); }
     .btt-btn.visible { opacity: 0.9; }
     .btt-btn:active { opacity: 1; }
 }
@@ -3790,3 +3790,141 @@ html body:not(.admin-body) :is(.qhist-page .quiz-page-hdr h1, .gl-page h1, .cert
 .iq-draft-banner-btn:focus-visible { outline: 2px solid var(--primary-orange); outline-offset: 2px; }
 :root[data-theme="dark"] .iq-draft-banner { background: rgba(255, 106, 0, 0.12); border-color: rgba(255, 154, 77, 0.35); }
 :root[data-theme="dark"] .iq-draft-banner > i { color: #ff9a4d; }
+
+/* ── Bottom tab bar: labels are part of the tab at every width where the bar shows (≤768px). A tablet
+   (768px) had them dropped by the icon-only compact rules; icon + label, 44px+ touch target always. ── */
+@media (max-width: 768px) {
+    html body:not(.admin-body) .mobile-tab-bar .mtb-tab > span:not(.mtb-center-btn) {
+        display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        font-size: 0.75rem; line-height: 1.2;
+    }
+    html body:not(.admin-body) .mobile-tab-bar .mtb-tab { min-height: 56px; min-width: 44px; }
+}
+
+/* ── Phone ⋮ "More options" menu: fully opaque and above page content. The shared dropdown skin made it
+   88% white with a blur, so text behind it read through. Theme-aware solid fill, real shadow, high z-index. ── */
+html[data-theme][data-theme] body:not(.admin-body) .nav-more-menu {
+    background: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none;
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.32), 0 2px 8px rgba(15, 23, 42, 0.10);
+    z-index: 1700;
+}
+html[data-theme="dark"][data-theme] body:not(.admin-body) .nav-more-menu {
+    background: #111a2e; border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.75), 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Touch targets ≥ 44×44px (2026-12-15 audit of the public pages). Padding, not bigger text. ── */
+@media (pointer: coarse), (max-width: 991.98px) {
+    html body .nav-mobile-account { min-width: 44px; min-height: 44px; }
+    html body .ps-btn { min-height: 44px; }
+    /* Links that sit in a line of small print ("…paid from your wallet", "Compare Free and Pro in full · Wallet") */
+    html body .aiv-cta-note a, html body .pt-foot a, html body .hero-v3-note a {
+        display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 6px; margin: 0 -2px;
+    }
+    html body .pt-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 4px; }
+}
+@media (pointer: coarse), (max-width: 991.98px) {
+    /* Plain text links inside copy: the hit area grows by 14px above and below (negative margin cancels it
+       out, so lines do not move). Class-less anchors only — buttons and chips size themselves. */
+    html body main :is(p, li, dd, label, small, span) > a:not([class]) {
+        display: inline-block; padding: 14px 4px; margin: -14px -4px; position: relative;
+    }
+    html body .iq-voice-btn { width: 44px; height: 44px; }
+    html body .jb-btn { min-height: 44px; }
+}
+
+/* /pricing on phones: the recommended Pro plan comes first (the Free card pushed it below the first screen). */
+@media (max-width: 767.98px) {
+    html body .pr-plans > .pr-card--pro { order: -1; }
+}
+
+/* Practice result: "1/2 correct · 50% · 18 skipped" */
+.qresult-practice-line { margin: 6px 0 0; font-weight: 600; color: var(--text-secondary, #475569); }
+.qresult-practice-line--note { font-weight: 400; font-size: 0.85rem; }
+
+/* Help: a previous request opens to show its message and history */
+.help-req-item > summary { list-style: none; cursor: pointer; }
+.help-req-item > summary::-webkit-details-marker { display: none; }
+.help-req-item[open] > summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.help-req-detail { padding: 12px 16px; border: 1px solid var(--pm-line, #e2e8f0); border-top: 0; border-radius: 0 0 12px 12px; font-size: 0.9rem; }
+.help-req-msg { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 8px; }
+.help-req-history { margin: 0 0 8px; padding-left: 18px; color: #475569; font-size: 0.85rem; }
+.help-req-note { margin: 0; color: #475569; font-size: 0.85rem; }
+:root[data-theme="dark"] .help-req-history, :root[data-theme="dark"] .help-req-note { color: #cbd5e1; }
+
+/* Header dropdowns shifted back into the viewport by ux-animations.js (--dd-shift) */
+.nav-notif-menu.show, .nav-account-menu.show { translate: var(--dd-shift, 0) 0; max-width: calc(100vw - 16px); }
+
+/* Flashcards: "Didn't know / Knew it" once the answer is shown */
+.fc-rate-row { display: flex; gap: 10px; justify-content: center; margin: 0 0 10px; }
+.fc-rate-row[hidden] { display: none; }
+.fc-rate-btn { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.fc-rate-btn--yes { border-color: #059669; color: #047857; }
+.fc-rate-btn--no { border-color: #dc2626; color: #b91c1c; }
+:root[data-theme="dark"] .fc-rate-btn { background: #0f172a; color: #e2e8f0; border-color: #334155; }
+:root[data-theme="dark"] .fc-rate-btn--yes { border-color: #34d399; color: #6ee7b7; }
+:root[data-theme="dark"] .fc-rate-btn--no { border-color: #f87171; color: #fca5a5; }
+
+/* Exam: Skip is a normal secondary button, not a greyed-out one */
+.qplay-nav-btn--skip { color: #334155; border-color: #94a3b8; background: #fff; }
+.qplay-nav-btn--skip:hover { color: #0f172a; border-color: #475569; }
+:root[data-theme="dark"] .qplay-nav-btn--skip { color: #e2e8f0; border-color: #64748b; background: transparent; }
+.qp-end-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Header menus: no leftover outline after a click (keyboard focus still shows); the highlighted item is the current route only */
+.navbar .nav-link:focus:not(:focus-visible),
+.navbar .nav-dropdown-toggle:focus:not(:focus-visible),
+.navbar .nav-dropdown-toggle.show:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+
+/* Dashboard quick-action tiles: the subtitle wraps instead of being cut ("Apply when y…") */
+.hm-qa-text span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; }
+@media (max-width: 767.98px) { .hm-qa-text span { display: none; } }
+
+/* Goals form: a message right under its own field */
+.gl-field-err { display: block; margin-top: 4px; color: #b91c1c; font-size: 0.82rem; font-weight: 600; }
+:root[data-theme="dark"] .gl-field-err { color: #fca5a5; }
+.gl-field input[aria-invalid="true"] { border-color: #dc2626; }
+
+/* Goals form: a message right under its own field */
+.gl-field-err { display: block; margin-top: 4px; color: #b91c1c; font-size: 0.82rem; font-weight: 600; }
+:root[data-theme="dark"] .gl-field-err { color: #fca5a5; }
+.gl-field input[aria-invalid="true"] { border-color: #dc2626; }
+
+/* /interviews on phones: sticky "10 min · 10 credits · Start interview" above the tab bar */
+.iv-sticky { display: none; }
+@media (max-width: 767.98px) {
+    .iv-sticky:not([hidden]) {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        position: fixed; left: 0; right: 0; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); z-index: 1040;
+        padding: 10px 14px; background: #fff; border-top: 1px solid #e2e8f0; box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    }
+    .iv-sticky-sum { font-weight: 700; color: #0f172a; font-size: 0.9rem; }
+    .iv-sticky-btn { min-height: 44px; white-space: nowrap; }
+    body:has(.iv-sticky:not([hidden])) main { padding-bottom: 150px; }
+    :root[data-theme="dark"] .iv-sticky { background: #0f172a; border-color: #1e293b; }
+    :root[data-theme="dark"] .iv-sticky-sum { color: #f1f5f9; }
+}
+
+/* Text contrast (WCAG AA 4.5:1 on white). The brand orange #ff6a00 is 2.9:1 as text on white, so orange LINK TEXT uses
+   a darker brand shade in the light theme (icons, borders and fills keep the bright orange); small grey labels move
+   from #94a3b8 (2.6:1) to a slate that clears 4.5:1. Dark theme is untouched (bright orange is fine on dark). */
+:root { --primary-orange-text: #b83d00; --label-grey: #5b6b82; }
+:root:not([data-theme="dark"]) :where(.hm-list-link, .hm-tip a, .pr-credit-link, .an-link, .dash-link, .of-link, .nav-more-link,
+    .pr-foot a, .pt-foot a, .aiv-cta-note a, .section-link, .view-all, a.hm-list-link) { color: var(--primary-orange-text); }
+:root:not([data-theme="dark"]) :where(.rb-progress-label, .rb-score-label, .hm-rank small, .hm-xp-next, .xp-strip-next,
+    .iv-opt-label, .qresult-stat-label, .an-kpi-label, .dash-card-sub, .lbrd-meta, .of-bar, .hm-qa-text span) { color: var(--label-grey); }
+
+/* Tablet dashboard (768-1199px): two columns instead of one long stack (the 1200px+ rule already splits main and rail) */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .hm-layout.hm-layout--split { display: grid !important; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    .hm-layout--split > .hm-main, .hm-layout--split > .hm-side { display: block; min-width: 0; }
+    .hm-layout--split > .hm-side > .an-asg { order: 0; }
+    .hm-layout--split .hm-side .an-asg-stats { flex-wrap: wrap; }
+}
+
+/* Contrast fixes found by the scan (light theme): mega-menu group titles, orange badges and outline buttons, footer copyright */
+:root:not([data-theme="dark"]) .nd-title { color: var(--label-grey); }
+:root:not([data-theme="dark"]) :where(.section-badge, .faq-top-badge, .btn-outline-custom) { color: var(--primary-orange-text); }
+:root:not([data-theme="dark"]) .btn-outline-custom { border-color: var(--primary-orange-text); }
+.footer-bottom p { color: #9aa8bd; }

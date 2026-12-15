@@ -40,11 +40,12 @@
 /* The native clear "x" in WebKit sits on top of the rounded edge; keep it but give it room. */
 .iq-search-input::-webkit-search-cancel-button { margin-right: 2px; cursor: pointer; }
 
-/* Desktop navbar: a real box from 1200px, the round magnifier below that. */
+/* Desktop navbar: the round magnifier up to 1439px (the container is only 1140px wide there and the nav
+   links, Log in / Start free and the theme toggle already fill it), a real box from 1440px. The box keeps
+   its width on focus: growing it pushed "Start free" off the screen, the focus ring is cue enough. */
 .nav-search-form { display: none; }
-@media (min-width: 1200px) {
-    .nav-search-form { display: flex; width: 240px; }
-    .nav-search-form:focus-within { width: 320px; }
+@media (min-width: 1440px) {
+    .nav-search-form { display: flex; width: 220px; flex: 0 1 220px; min-width: 0; }
     .nav-search-form .iq-search-input { height: 38px; }
     .nav-search-btn--compact { display: none !important; }
 }

@@ -992,14 +992,10 @@ button.ivz-ctl:hover { background: rgba(255, 255, 255, 0.08); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ps-btn--primary, :root:not([data-theme="light"]) .ps-btn--primary:hover { color: #0f172a; } }
 
 /* "Why IntQues" persona cards.
-   Tablets (768–991px): two across, the third spanning the row — one 640px column stacked three
-   ~700px cards with empty space either side.
+   Tablets (768–991px): one centred column of three equal cards (two across with the third on its own row
+   made the set look uneven).
    Phones: one swipeable row (scroll-snap, the next card peeking) instead of three tall stacked
    cards — about 2,000px less scrolling on the guest home page. */
-@media (min-width: 768px) and (max-width: 991.98px) {
-    .ps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
-    .ps-grid > .ps-card:nth-child(3):last-child { grid-column: 1 / -1; }
-}
 @media (max-width: 767.98px) {
     .ps-grid {
         display: flex; gap: 12px; max-width: none;
@@ -1008,7 +1004,7 @@ button.ivz-ctl:hover { background: rgba(255, 255, 255, 0.08); }
         scrollbar-width: none;
     }
     .ps-grid::-webkit-scrollbar { display: none; }
-    .ps-grid > .ps-card { flex: 0 0 86%; scroll-snap-align: start; }
+    .ps-grid > .ps-card { flex: 0 0 80%; scroll-snap-align: start; }
 }
 
 /* Buy credits, one step: amount (and currency) dropdowns and the Pay button in one 48px row, one quiet line under

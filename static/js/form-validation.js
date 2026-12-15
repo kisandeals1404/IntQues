@@ -76,14 +76,17 @@
 
     function markInvalid(field) {
         field.classList.add('is-invalid');
-        var existing = field.parentElement && field.parentElement.querySelector(':scope > .iq-field-error[data-for="' + field.id + '"]');
+        // data-error-target="#slot": the message goes in that element (below a row of input + button) instead of
+        // straight after the field, so it cannot push the button onto a new line.
+        var slot = field.getAttribute('data-error-target') ? document.querySelector(field.getAttribute('data-error-target')) : null;
+        var existing = field.id && document.querySelector('.iq-field-error[data-for="' + field.id + '"]');
         if (field.id && !existing && field.parentElement) {
             var msg = document.createElement('span');
             msg.className = 'iq-field-error';
             msg.id = field.id + '-iq-error';
             msg.setAttribute('data-for', field.id);
             msg.textContent = fieldMessage(field);
-            field.insertAdjacentElement('afterend', msg);
+            if (slot) slot.appendChild(msg); else field.insertAdjacentElement('afterend', msg);
             // Announced with the field: the red text alone wasn't tied to it for screen readers.
             var described = (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
             if (described.indexOf(msg.id) === -1) described.push(msg.id);
@@ -99,7 +102,7 @@
             var rest = (field.getAttribute('aria-describedby') || '').split(/\s+/)
                 .filter(function (t) { return t && t !== field.id + '-iq-error'; });
             if (rest.length) field.setAttribute('aria-describedby', rest.join(' ')); else field.removeAttribute('aria-describedby');
-            var msg = field.parentElement && field.parentElement.querySelector(':scope > .iq-field-error[data-for="' + field.id + '"]');
+            var msg = document.querySelector('.iq-field-error[data-for="' + field.id + '"]');
             if (msg) msg.remove();
         }
     }
@@ -115,7 +118,8 @@
         var message = fields.length === 1
             ? fieldMessage(fields[0])
             : 'Please fix ' + fields.length + ' fields and try again.';
-        if (window.IqToast) window.IqToast.show(message, 'error');
+        // <form data-inline-errors>: the red message beside the field is the only feedback (no duplicate toast).
+        if (window.IqToast && !(fields[0].form && fields[0].form.hasAttribute('data-inline-errors'))) window.IqToast.show(message, 'error');
 
         var first = fields[0];
         if (first && typeof first.focus === 'function') {

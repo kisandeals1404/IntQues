@@ -870,3 +870,13 @@
     outline-offset: 2px;
     border-radius: 12px;
 }
+
+/* Tablets (the side panel is hidden below 992px): the card sat at the top of a tall empty page. Centre it
+   vertically in the space between the header and the tab bar. */
+@media (min-width: 600px) and (max-width: 991px) {
+    .auth-page-main { display: flex; align-items: center; justify-content: center; padding-bottom: 0; }
+    .auth-page-main > .auth-section { width: 100%; padding-top: 24px; padding-bottom: 96px; }
+}
+
+/* A step heading that looks like the page title but is an h2 (each page keeps exactly one h1) */
+.auth-header h2.auth-h1 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 6px; }

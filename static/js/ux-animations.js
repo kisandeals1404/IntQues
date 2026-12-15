@@ -366,6 +366,28 @@
         var words   = ['Hired.', 'Interview-Ready.', 'Noticed.', 'Job-Ready.'];
         var current = 0;
 
+        /* Reserve the height of the tallest phrase ("Get Interview-Ready." wraps to two lines on a phone,
+           "Get Noticed." does not) so nothing below the headline moves when the word changes. */
+        var h1 = el.closest('h1');
+        function reserveHeadlineHeight() {
+            if (!h1) return;
+            var shown = el.textContent, max = 0;
+            h1.style.minHeight = '';
+            words.concat(shown).forEach(function (w) {
+                el.textContent = w;
+                max = Math.max(max, h1.offsetHeight);
+            });
+            el.textContent = shown;
+            h1.style.minHeight = Math.ceil(max) + 'px';
+        }
+        reserveHeadlineHeight();
+        var resizeTimer;
+        window.addEventListener('resize', function () {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(reserveHeadlineHeight, 150);
+        });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserveHeadlineHeight);
+
         function rotateTo(next) {
             /* Exit: fade + slide up */
             el.style.opacity   = '0';
@@ -509,7 +531,7 @@
             if (show === showingArrow) return;
             showingArrow = show;
             btn.classList.toggle('visible', show);
-            if (whatsapp) whatsapp.classList.toggle('fab-hidden', show);
+            /* WhatsApp stays put: back-to-top is stacked above it (ux-overrides.css .btt-btn), never in its place. */
         }
 
         /* Hysteresis, not a raw "did scrollY go down/up since the last event" comparison.
@@ -595,3 +617,37 @@
     }
 })();
 
+
+/* Collision-aware header dropdowns: after Bootstrap places a menu, nudge it back inside the viewport so the
+   notifications and profile menus never run past the right (or left) edge. */
+(function () {
+    function clamp(menu) {
+        if (!menu || !menu.getBoundingClientRect) return;
+        var pad = 8, vw = document.documentElement.clientWidth;
+        menu.style.removeProperty('--dd-shift');
+        var r = menu.getBoundingClientRect(), shift = 0;
+        if (r.right > vw - pad) shift = (vw - pad) - r.right;
+        if (r.left + shift < pad) shift = pad - r.left;
+        if (shift) menu.style.setProperty('--dd-shift', Math.round(shift) + 'px');
+    }
+    document.addEventListener('shown.bs.dropdown', function (e) {
+        var host = e.target && e.target.closest ? (e.target.closest('.dropdown, .nav-item') || e.target.parentNode) : null;
+        var menu = host && host.querySelector('.dropdown-menu.show');
+        // Bootstrap/Popper may still be positioning on this frame: measure on the next one.
+        requestAnimationFrame(function () { clamp(menu); });
+    });
+    window.addEventListener('resize', function () { clamp(document.querySelector('.nav-notif-menu.show, .nav-account-menu.show')); });
+})();
+
+/* One date formatter for the whole site: "14 Nov 2026" (en-IN), never the browser's own mm/dd/yyyy. */
+window.IQDate = window.IQDate || (function () {
+    var fmt;
+    try { fmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { fmt = null; }
+    return {
+        format: function (v) {
+            var d = v instanceof Date ? v : new Date(v);
+            if (isNaN(d.getTime())) return '';
+            return fmt ? fmt.format(d) : d.toDateString();
+        }
+    };
+})();
