@@ -77,6 +77,10 @@
         var optPrefix = (box.id || 'iqs') + '-opt-';
 
         function close() {
+            // A suggestion request still in flight (or about to fire) must not reopen the list the
+            // learner just dismissed with Escape or a tap elsewhere.
+            clearTimeout(timer);
+            seq++;
             box.hidden = true;
             box.innerHTML = '';
             items = [];

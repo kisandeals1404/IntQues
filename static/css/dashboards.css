@@ -1,0 +1,158 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   Dashboards: learner progress (/progress), hiring analytics (/business/recruitment)
+   and the organisation wallet (/business/wallet).
+
+   Every rule is scoped under #main-content .dbd-page (the page root these templates add).
+   The id is deliberate: page styles load before ux-overrides.css, auth-vibrant.css,
+   premium.css and app-shell.css, whose shared .an-* / .wt-* rules (rainbow KPI hues,
+   per-breakpoint grid counts) would otherwise win on these pages.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── One dropdown: label above, 48px, chevron (the .iv-select look from growth.css) ── */
+#main-content .dbd-page .dbd-filter { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin: 0 0 20px; }
+#main-content .dbd-page .dash-header-actions .dbd-filter { margin: 0; }
+#main-content .dbd-page .dbd-field { display: flex; flex-direction: column; gap: 6px; min-width: 200px; }
+#main-content .dbd-page .dbd-label { font-size: 0.8rem; font-weight: 700; color: #475569; margin: 0; }
+#main-content .dbd-page .dbd-select { position: relative; }
+#main-content .dbd-page .dbd-select select {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 48px; min-height: 48px; margin: 0;
+    padding: 0 40px 0 14px;
+    border-radius: 12px; border: 1.5px solid rgba(15, 23, 42, 0.12);
+    background: #fff; box-shadow: none;
+    font: inherit; font-size: 0.95rem; font-weight: 700; color: #0f172a;
+    cursor: pointer; text-overflow: ellipsis;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+#main-content .dbd-page .dbd-select select:hover { border-color: rgba(15, 23, 42, 0.26); }
+#main-content .dbd-page .dbd-select select:focus-visible { outline: none; border-color: #ff6a00; box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.18); }
+#main-content .dbd-page .dbd-select > i { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); pointer-events: none; font-size: 0.75rem; color: #94a3b8; }
+#main-content .dbd-page .an-filter-custom input[type="date"] { height: 48px; border-radius: 12px; }
+#main-content .dbd-page .an-filter-custom .admin-btn { min-height: 48px; border-radius: 12px; }
+#main-content .dbd-page .dash-header-actions { align-items: flex-end; }
+
+html[data-theme="dark"] #main-content .dbd-page .dbd-label { color: #cbd5e1; }
+html[data-theme="dark"] #main-content .dbd-page .dbd-select select { background: #0f172a; color: #e2e8f0; border-color: rgba(148, 163, 184, 0.3); }
+html[data-theme="dark"] #main-content .dbd-page .dbd-select select:hover { border-color: rgba(148, 163, 184, 0.5); }
+
+@media (max-width: 600px) {
+    #main-content .dbd-page .dbd-field { flex: 1 1 100%; min-width: 0; }
+    #main-content .dbd-page .dash-header-actions .dbd-filter { flex: 1 1 100%; }
+}
+
+/* ── The focal point (learner progress): what to practise next ── */
+#main-content .dbd-page .dbd-focus {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    margin: 0 0 18px; padding: 20px 22px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 106, 0, 0.28);
+    background: linear-gradient(135deg, rgba(255, 106, 0, 0.10), rgba(255, 61, 129, 0.05) 70%), #fff;
+    box-shadow: 0 12px 28px -14px rgba(255, 106, 0, 0.35);
+}
+#main-content .dbd-page .dbd-focus-text { min-width: 0; flex: 1 1 260px; }
+#main-content .dbd-page .dbd-focus-eyebrow { margin: 0 0 4px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #c2410c; }
+#main-content .dbd-page .dbd-focus-title { margin: 0; font-size: 1.35rem; font-weight: 900; line-height: 1.25; color: #0f172a; overflow-wrap: anywhere; }
+#main-content .dbd-page .dbd-focus-sub { margin: 6px 0 0; font-size: 0.92rem; color: #475569; }
+#main-content .dbd-page .dbd-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 0 22px; border-radius: 12px;
+    background: linear-gradient(135deg, #c2410c, #db2777);
+    color: #fff; font-weight: 800; font-size: 0.95rem; text-decoration: none; white-space: nowrap;
+    box-shadow: 0 10px 22px -10px rgba(194, 65, 12, 0.6);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+#main-content .dbd-page .dbd-btn:hover { color: #fff; transform: translateY(-1px); box-shadow: 0 14px 28px -10px rgba(194, 65, 12, 0.7); }
+#main-content .dbd-page .dbd-btn:focus-visible { outline: 3px solid rgba(255, 106, 0, 0.45); outline-offset: 2px; }
+@media (max-width: 600px) {
+    #main-content .dbd-page .dbd-focus { padding: 16px; }
+    #main-content .dbd-page .dbd-btn { flex: 1 1 100%; }
+}
+html[data-theme="dark"] #main-content .dbd-page .dbd-focus {
+    background: linear-gradient(135deg, rgba(255, 106, 0, 0.16), rgba(255, 61, 129, 0.08) 70%), #1a2332;
+    border-color: rgba(251, 146, 60, 0.35);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+html[data-theme="dark"] #main-content .dbd-page .dbd-focus-eyebrow { color: #fdba74; }
+html[data-theme="dark"] #main-content .dbd-page .dbd-focus-title { color: #f1f5f9; }
+html[data-theme="dark"] #main-content .dbd-page .dbd-focus-sub { color: #cbd5e1; }
+
+/* ── KPI tiles: one orange accent instead of a hue per tile; numbers in ink for contrast ── */
+#main-content .dbd-page .an-kpi-card,
+#main-content .dbd-page .an-kpi-card:nth-child(n) { --k1: #ff6a00; --k2: #c2410c; }
+#main-content .dbd-page .an-kpi-icon { background: linear-gradient(135deg, #ff6a00, #c2410c); color: #fff; }
+#main-content .dbd-page .an-kpi-value {
+    background: none;
+    -webkit-background-clip: border-box; background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+    color: var(--an-ink, #0f172a);
+}
+#main-content .dbd-page .an-kpi-value .dbd-unit { font-size: 0.85rem; }
+
+/* Even grids: no orphan tile and no empty column at any width. */
+#main-content .dbd-page .dbd-kpis { display: grid; gap: 10px; }
+#main-content .dbd-page .dbd-kpis > .an-kpi-card { grid-column: auto; min-width: 0; }
+/* premium.css stretches a lone last tile (:last-child:nth-child(3n+1)) across the row with
+   !important on phones; these grids are already even, so keep every tile in its cell. */
+#main-content .dbd-page .dbd-kpis > .an-kpi-card:last-child { grid-column: auto !important; display: flex; flex-direction: column; align-items: stretch; text-align: left; }
+#main-content .dbd-page .dbd-kpis > .an-kpi-card:last-child .an-kpi-icon { margin: 0 0 6px; }
+#main-content .dbd-page .dbd-kpis--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#main-content .dbd-page .dbd-kpis--10 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 700px) {
+    #main-content .dbd-page .dbd-kpis--10 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+}
+@media (min-width: 1100px) {
+    #main-content .dbd-page .dbd-kpis--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+}
+
+/* ── Rings: brand orange on a neutral track ── */
+#main-content .dbd-page .an-ring { --ring-color: #ff6a00; }
+
+/* ── "More charts": the secondary charts, folded ── */
+#main-content .dbd-page .dbd-more { margin: 0 0 16px; }
+#main-content .dbd-page .dbd-more > summary {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 0 18px; margin: 0 0 16px;
+    border-radius: 12px; border: 1.5px solid rgba(255, 106, 0, 0.35);
+    background: #fff; color: #c2410c; font-weight: 800; font-size: 0.95rem;
+    cursor: pointer; list-style: none;
+}
+#main-content .dbd-page .dbd-more > summary::-webkit-details-marker { display: none; }
+#main-content .dbd-page .dbd-more > summary::marker { content: ""; }
+#main-content .dbd-page .dbd-more > summary:hover { border-color: #ff6a00; }
+#main-content .dbd-page .dbd-more > summary:focus-visible { outline: 3px solid rgba(255, 106, 0, 0.45); outline-offset: 2px; }
+#main-content .dbd-page .dbd-more > summary i { font-size: 0.75rem; transition: transform 0.2s ease; }
+#main-content .dbd-page .dbd-more[open] > summary i { transform: rotate(180deg); }
+html[data-theme="dark"] #main-content .dbd-page .dbd-more > summary { background: #1a2332; color: #fdba74; border-color: rgba(251, 146, 60, 0.4); }
+
+/* ══ Organisation wallet ══ */
+
+/* Amount dropdown and Pay: same 48px height and 12px radius, side by side. */
+#main-content .dbd-page--wallet .wt-row { align-items: stretch; gap: 10px; }
+#main-content .dbd-page--wallet .wt-select {
+    height: 48px; min-height: 48px; border-radius: 12px;
+    -webkit-appearance: none; appearance: none;
+    padding: 0 40px 0 14px; font-weight: 700;
+    background: #fff url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='12'%20height='12'%20viewBox='0%200%2012%2012'%3E%3Cpath%20d='M2%204l4%204%204-4'%20fill='none'%20stroke='%2394a3b8'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 15px center;
+}
+html[data-theme="dark"] #main-content .dbd-page--wallet .wt-select { background-color: #0f172a; }
+#main-content .dbd-page--wallet .wt-pay-btn {
+    height: 48px; min-height: 48px; border-radius: 12px; margin: 0;
+    padding: 0 24px; display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* The balance card's button is the one way in to buying: the runway's low-balance alert keeps
+   its warning but drops its second "Buy credits" link (added by business-billing-cards.js). */
+#main-content .dbd-page--wallet #walletRunway a[href="#add-money"] { display: none; }
+
+/* Payments on phones: the item name and its Details sat in a squeezed flex cell, one word per
+   line. The item cell stacks its label above a full-width value instead. */
+@media (max-width: 600px) {
+    #main-content .dbd-page--wallet .ac-sub-history-table tbody td.dbd-item-cell { display: block; }
+    #main-content .dbd-page--wallet .ac-sub-history-table tbody td.dbd-item-cell::before { display: block; margin: 0 0 4px; }
+}
+#main-content .dbd-page--wallet .dbd-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+#main-content .dbd-page--wallet .dbd-item-name { overflow-wrap: anywhere; }
+
+/* Institute wallets: "Given to" / "Spent by" students, two tiles that fill their row. */
+#main-content .dbd-page--wallet .an-kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#main-content .dbd-page--wallet .an-kpi-grid > .an-kpi-card { grid-column: auto; }

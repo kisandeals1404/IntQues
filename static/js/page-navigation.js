@@ -69,6 +69,8 @@
     function showLoader() {
         var el = ensureLoader();
         el.classList.add('is-visible');
+        // The top bar was built and styled but never switched on.
+        if (progressEl) progressEl.classList.add('is-visible');
         el.setAttribute('aria-hidden', 'false');
         document.body.setAttribute('aria-busy', 'true');
     }
@@ -114,6 +116,16 @@
 
         var resolvedUrl = resolveSafeUrl(url);
         if (!resolvedUrl) {
+            return false;
+        }
+
+        // Ctrl/Cmd/Shift-click or a middle click mean "new tab/window": leave it to the browser.
+        // These used to be swallowed and the page opened in the current tab instead.
+        if (event && (event.ctrlKey || event.metaKey || event.shiftKey || event.button === 1)) {
+            var el = event.currentTarget;
+            if (el && el.tagName === 'A' && el.getAttribute('href')) return true; // the browser's own new tab
+            if (typeof event.preventDefault === 'function') event.preventDefault();
+            window.open(resolvedUrl.href, '_blank', 'noopener');
             return false;
         }
 

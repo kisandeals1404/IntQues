@@ -111,13 +111,13 @@
 }
 
 .navbar-nav .nav-link.active {
-    color: #ff6a00 !important;
+    color: var(--primary-orange) !important;
     background: rgba(255, 106, 0, 0.06);
     font-weight: 700;
 }
 
 /* =========================================
-   WORKSHOPS DROPDOWN TOGGLE
+   NAV DROPDOWN TOGGLE
 ========================================= */
 .nav-dropdown-toggle {
     display: inline-flex !important;
@@ -175,7 +175,7 @@
 .nav-dropdown-price-note {
     font-size: 12px;
     font-weight: 800;
-    color: #ff6a00;
+    color: var(--primary-orange);
     background: rgba(255, 106, 0, 0.08);
     padding: 2px 8px;
     border-radius: 999px;
@@ -204,7 +204,7 @@
 }
 
 .nav-dropdown-item:hover .nav-di-name {
-    color: #ff6a00;
+    color: var(--primary-orange);
 }
 
 /* Icon box */
@@ -247,7 +247,7 @@
 
 /* PRO badge — used on premium nav items (desktop dropdown + mobile drawer) */
 .nav-pro-badge {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 800;
     background: linear-gradient(135deg, #cc4a00, #cc4a00);
     color: #fff;
@@ -262,7 +262,7 @@
 .nav-di-price {
     font-size: 0.86rem;
     font-weight: 800;
-    color: #ff6a00;
+    color: var(--primary-orange);
     background: rgba(255, 106, 0, 0.08);
     padding: 3px 9px;
     border-radius: 999px;
@@ -312,7 +312,7 @@
     text-overflow: ellipsis;
     transition: color 160ms ease;
 }
-.nav-dd-card:hover .nav-dd-name { color: #ff6a00; }
+.nav-dd-card:hover .nav-dd-name { color: var(--primary-orange); }
 .nav-dd-card-course:hover .nav-dd-name { color: #6366f1; }
 
 .nav-dd-meta {
@@ -327,7 +327,7 @@
 .nav-dd-price {
     font-size: 0.86rem;
     font-weight: 800;
-    color: #ff6a00;
+    color: var(--primary-orange);
     background: rgba(255, 106, 0, 0.08);
     padding: 3px 10px;
     border-radius: 999px;
@@ -385,7 +385,7 @@
 
 .nav-live-course:hover {
     background: rgba(255, 106, 0, 0.06) !important;
-    color: #ff6a00 !important;
+    color: var(--primary-orange) !important;
 }
 
 .nav-live-dot {
@@ -466,7 +466,7 @@
 
 .nav-account-toggle:hover,
 .dropdown.show > .nav-account-toggle {
-    color: #ff6a00;
+    color: var(--primary-orange);
     border-color: rgba(255, 106, 0, 0.30);
     background: rgba(255, 106, 0, 0.06);
 }
@@ -489,7 +489,7 @@
 }
 
 .nav-search-btn:hover {
-    color: #ff6a00;
+    color: var(--primary-orange);
     border-color: rgba(255, 106, 0, 0.30);
     background: rgba(255, 106, 0, 0.06);
     text-decoration: none;
@@ -506,15 +506,15 @@
     position: absolute;
     top: -4px;
     right: -4px;
-    min-width: 17px;
-    height: 17px;
-    padding: 0 4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
     border-radius: 999px;
     background: #dc2626;
     color: #fff;
-    font-size: 10px;
+    font-size: 0.75rem;
     font-weight: 800;
-    line-height: 17px;
+    line-height: 18px;
     text-align: center;
     box-shadow: 0 0 0 2px #ffffff;
 }
@@ -526,7 +526,7 @@
 .nav-notif-mark-all {
     border: none;
     background: none;
-    color: #ff6a00;
+    color: var(--primary-orange);
     font-size: 0.78rem;
     font-weight: 700;
     cursor: pointer;
@@ -556,13 +556,13 @@
 .nav-notif-item:hover { background: rgba(255, 106, 0, 0.05); }
 
 .nav-notif-item.nav-notif-unread {
-    border-left-color: #ff6a00;
+    border-left-color: var(--primary-orange);
     background: rgba(255, 106, 0, 0.03);
 }
 
 .nav-notif-title { font-size: 0.88rem; font-weight: 700; color: #0f172a; }
 .nav-notif-message { font-size: 0.82rem; color: #475569; }
-.nav-notif-time { font-size: 0.74rem; color: #94a3b8; margin-top: 2px; }
+.nav-notif-time { font-size: 0.75rem; color: #94a3b8; margin-top: 2px; }
 
 .nav-notif-empty {
     padding: 24px 14px;
@@ -795,11 +795,11 @@
 }
 .nav-drawer-link:hover {
     background: rgba(255, 106, 0, 0.05);
-    color: #ff6a00;
+    color: var(--primary-orange);
 }
 .nav-drawer-link.active {
     background: rgba(255, 106, 0, 0.08);
-    color: #ff6a00;
+    color: var(--primary-orange);
     font-weight: 700;
 }
 
@@ -820,7 +820,7 @@
 .nav-drawer-link:hover .nav-drawer-icon,
 .nav-drawer-link.active .nav-drawer-icon {
     background: rgba(255, 106, 0, 0.10);
-    color: #ff6a00;
+    color: var(--primary-orange);
 }
 
 /* Drawer footer — My Account / theme toggle */
@@ -909,7 +909,7 @@ body.nav-drawer-open {
     border: 0; border-radius: 10px; background: transparent;
     color: #475569; font-size: 1.25rem;
 }
-.nav-mobile-notif .nav-notif-toggle:hover { color: #ff6a00; background: rgba(255, 106, 0, 0.06); }
+.nav-mobile-notif .nav-notif-toggle:hover { color: var(--primary-orange); background: rgba(255, 106, 0, 0.06); }
 .nav-mobile-notif .nav-notif-badge { top: 2px; right: 0; }
 /* Pinned under the header across the full width (Popper anchored it off the left edge), and solid —
    the glass menu fill reads as see-through with the blur dropped on touch devices. */
@@ -930,7 +930,7 @@ body.nav-drawer-open {
 .nav-drawer-icon--wa { color: #16a34a; }
 
 .nav-mobile-account:hover {
-    color: #ff6a00;
+    color: var(--primary-orange);
     background: rgba(255, 106, 0, 0.06);
 }
 /* Drawer link with a one-line description under the label (e.g. Play with Friends) */
@@ -1031,7 +1031,7 @@ html[data-theme="dark"] .nav-login-link { color: #e2e8f0; }
     flex: none;
     width: 48px; height: 48px; border-radius: 999px;
     display: inline-flex; align-items: center; justify-content: center;
-    background: linear-gradient(135deg, #ff6a00, #ff3d81);
+    background: linear-gradient(135deg, var(--primary-orange), #ff3d81);
     color: #fff; font-size: 1.25rem; font-weight: 800;
     box-shadow: 0 6px 14px -6px rgba(255, 61, 129, 0.6);
 }
@@ -1044,11 +1044,17 @@ html[data-theme="dark"] .nav-login-link { color: #e2e8f0; }
     display: inline-flex; align-items: center; gap: 5px;
     font-size: 0.8rem; font-weight: 600; color: #64748b; text-decoration: none;
 }
+/* "Free plan · Go Pro" was a 20px-tall link: a 44px hit area, with negative margins so the
+   drawer header keeps its height. */
+a.nd-plan { min-height: 44px; margin: -12px 0; }
 a.nd-plan:hover { color: #c2410c; }
 .nd-plan strong { color: #c2410c; font-weight: 800; }
 .nd-plan .fa-chevron-right { font-size: 0.62rem; color: #c2410c; }
 .nd-plan--pro { color: #6d28d9; font-weight: 800; }
 .nd-plan--pro i { color: #7c3aed; }
+/* Pro ending within a week (QA #15): orange, with "Renew". */
+.nd-plan--pro.nd-plan--expiring, .nd-plan--pro.nd-plan--expiring i { color: #c2410c; }
+:root[data-theme="dark"] .nd-plan--pro.nd-plan--expiring, :root[data-theme="dark"] .nd-plan--pro.nd-plan--expiring i { color: #fb923c; }
 
 .nd-auth { display: flex; gap: 8px; margin-top: 14px; }
 .nd-auth-btn {
@@ -1065,7 +1071,7 @@ a.nd-plan:hover { color: #c2410c; }
 .nd-group + .nd-group { border-top: 1px solid rgba(15, 23, 42, 0.06); }
 .nd-title {
     margin: 0; padding: 8px 20px 4px;
-    font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
     color: #94a3b8;
 }
 .nd-list { list-style: none; margin: 0; padding: 0 8px; }
@@ -1086,11 +1092,11 @@ a.nd-plan:hover { color: #c2410c; }
 .nd-row.active .nd-ico { color: #ea580c; }
 .nd-row.active::before {
     content: ""; position: absolute; left: -8px; top: 10px; bottom: 10px; width: 3px;
-    border-radius: 0 3px 3px 0; background: #ff6a00;
+    border-radius: 0 3px 3px 0; background: var(--primary-orange);
 }
 .nd-pro {
     flex: none; padding: 2px 7px; border-radius: 999px;
-    font-size: 0.64rem; font-weight: 800; letter-spacing: 0.04em;
+    font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em;
     color: #6d28d9; background: rgba(124, 58, 237, 0.10);
 }
 
@@ -1128,7 +1134,7 @@ a.nd-plan:hover { color: #c2410c; }
     -webkit-tap-highlight-color: transparent;
 }
 .nav-mobile-more-toggle:hover,
-.nav-mobile-more-toggle[aria-expanded="true"] { color: #ff6a00; background: rgba(255, 106, 0, 0.06); }
+.nav-mobile-more-toggle[aria-expanded="true"] { color: var(--primary-orange); background: rgba(255, 106, 0, 0.06); }
 .nav-mobile-more-toggle:focus:not(:focus-visible) { outline: none; }
 .nav-more-menu {
     min-width: 214px;
@@ -1154,3 +1160,9 @@ a.nd-plan:hover { color: #c2410c; }
 :root[data-theme="dark"] .nav-more-item { color: #e2e8f0; }
 :root[data-theme="dark"] .nav-more-item i { color: #94a3b8; }
 :root[data-theme="dark"] .nav-more-item:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+
+/* Guest home: the hero has the big search box, so the header's box steps aside while it's on screen
+   (hero-search.js toggles the class) — two search bars stacked looked like a mistake. Hidden, not
+   removed, so the header doesn't reflow when it comes back. */
+html.hero-search-on .nav-search-form { visibility: hidden; opacity: 0; pointer-events: none; }
+.nav-search-form { transition: opacity 0.2s ease, visibility 0.2s; }

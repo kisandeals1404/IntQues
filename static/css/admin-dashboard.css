@@ -96,152 +96,6 @@
     border: 1px solid rgba(239,68,68,0.20);
 }
 
-/* ── Stat tiles ───────────────────────────────────── */
-.dash-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 14px;
-    margin-bottom: 24px;
-}
-
-.dash-stat {
-    background: #fff;
-    border: 1px solid rgba(15,23,42,0.08);
-    border-radius: 16px;
-    padding: 20px 22px 18px;
-    box-shadow: 0 1px 4px rgba(15,23,42,0.05);
-    position: relative;
-    overflow: hidden;
-    transition: transform 200ms ease, box-shadow 200ms ease;
-}
-.dash-stat:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(15,23,42,0.09); }
-
-.dash-stat-icon {
-    font-size: 1.3rem;
-    margin-bottom: 10px;
-    display: block;
-    opacity: 0.85;
-}
-.dash-stat-val {
-    font-size: 2rem;
-    font-weight: 900;
-    color: #0f172a;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    margin-bottom: 4px;
-}
-.dash-stat-label {
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: #94a3b8;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-/* Colored left accent per tile */
-.dash-stat::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 3px;
-    border-radius: 16px 0 0 16px;
-}
-.dash-stat--total::before    { background: #6366f1; }
-.dash-stat--active::before   { background: #10b981; }
-.dash-stat--workshop::before { background: #ff6a00; }
-.dash-stat--live::before     { background: #8b5cf6; }
-.dash-stat--enroll::before   { background: #0ea5e9; }
-
-.dash-stat--total .dash-stat-val    { color: #4f46e5; }
-.dash-stat--active .dash-stat-val   { color: #059669; }
-.dash-stat--workshop .dash-stat-val { color: #ff6a00; }
-.dash-stat--live .dash-stat-val     { color: #7c3aed; }
-.dash-stat--enroll .dash-stat-val   { color: #0284c7; }
-
-/* ── Quick action tiles ───────────────────────────── */
-.dash-section-label {
-    font-size: 0.72rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #94a3b8;
-    margin-bottom: 12px;
-}
-
-.dash-actions {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 14px;
-    margin-bottom: 28px;
-}
-
-.dash-action-tile {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    background: #fff;
-    border: 1px solid rgba(15,23,42,0.08);
-    border-radius: 16px;
-    padding: 20px 22px;
-    text-decoration: none;
-    box-shadow: 0 1px 4px rgba(15,23,42,0.04);
-    transition: all 200ms ease;
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-}
-.dash-action-tile:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 28px rgba(15,23,42,0.10);
-    border-color: rgba(15,23,42,0.14);
-}
-.dash-action-tile::after {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    border-radius: 16px 16px 0 0;
-    opacity: 0;
-    transition: opacity 200ms ease;
-}
-.dash-action-tile:hover::after { opacity: 1; }
-
-.dash-action-tile--add::after      { background: linear-gradient(90deg, #ff6a00, #ff8c3a); }
-.dash-action-tile--upload::after   { background: linear-gradient(90deg, #6366f1, #8b5cf6); }
-.dash-action-tile--enrolls::after  { background: linear-gradient(90deg, #0ea5e9, #38bdf8); }
-.dash-action-tile--csv::after      { background: linear-gradient(90deg, #10b981, #34d399); }
-.dash-action-tile--users::after    { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
-
-.dash-tile-icon {
-    width: 40px; height: 40px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-    flex-shrink: 0;
-}
-.dash-action-tile--add    .dash-tile-icon { background: rgba(255,106,0,0.10); color: #ff6a00; }
-.dash-action-tile--upload .dash-tile-icon { background: rgba(99,102,241,0.10); color: #6366f1; }
-.dash-action-tile--enrolls .dash-tile-icon { background: rgba(14,165,233,0.10); color: #0284c7; }
-.dash-action-tile--csv    .dash-tile-icon { background: rgba(16,185,129,0.10); color: #059669; }
-.dash-action-tile--users  .dash-tile-icon { background: rgba(245,158,11,0.10); color: #d97706; }
-
-.dash-tile-title {
-    font-size: 0.92rem;
-    font-weight: 800;
-    color: #0f172a;
-    letter-spacing: -0.01em;
-    margin: 0;
-}
-.dash-tile-desc {
-    font-size: 0.77rem;
-    color: #94a3b8;
-    margin: 0;
-    line-height: 1.4;
-}
-
 /* ── Section card ─────────────────────────────────── */
 .dash-card {
     background: #fff;
@@ -315,12 +169,6 @@
 }
 .dash-table tr:last-child td { border-bottom: none; }
 .dash-table tr:hover td { background: #f8fafc; }
-.dash-table .check-col { width: 36px; padding: 12px 10px 12px 18px; }
-
-/* dim expired/inactive rows */
-.dash-row-dim td { opacity: 0.52; }
-.dash-row-dim:hover td { opacity: 0.75; }
-.dash-row-selected td { background: rgba(255,106,0,0.04) !important; }
 
 /* ── Status badges ─────────────────────────────────── */
 .dash-badge {
@@ -348,12 +196,6 @@
 .dash-badge--premium i { font-size: 0.7em; }
 
 /* ── Row actions ──────────────────────────────────── */
-.dash-td-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: nowrap;
-}
 .dash-btn {
     display: inline-flex;
     align-items: center;
@@ -381,110 +223,12 @@
     background: rgba(99,102,241,0.06);
 }
 .dash-btn--edit:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.35); }
-.dash-btn--json {
-    border-color: rgba(16,185,129,0.22);
-    color: #059669;
-    background: rgba(16,185,129,0.06);
-}
-.dash-btn--json:hover { background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.35); }
 .dash-btn--danger {
     border-color: rgba(239,68,68,0.20);
     color: #dc2626;
     background: rgba(239,68,68,0.06);
 }
 .dash-btn--danger:hover { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.32); }
-
-/* ── Bulk toolbar ─────────────────────────────────── */
-.dash-bulk-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 18px;
-    background: linear-gradient(135deg, #0f172a, #1e293b);
-    border-radius: 12px;
-    margin: 14px 18px;
-    flex-wrap: wrap;
-}
-.dash-bulk-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #fff;
-    font-size: 0.84rem;
-    font-weight: 600;
-}
-.dash-bulk-clear {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    border: none;
-    background: rgba(255,255,255,0.12);
-    color: rgba(255,255,255,0.7);
-    cursor: pointer;
-    padding: 0;
-    font-size: 0.8rem;
-    transition: background 150ms ease;
-}
-.dash-bulk-clear:hover { background: rgba(255,255,255,0.22); }
-.dash-bulk-actions { display: flex; gap: 8px; }
-.dash-bulk-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 6px 13px;
-    border-radius: 8px;
-    border: 1px solid rgba(255,255,255,0.15);
-    background: rgba(255,255,255,0.08);
-    color: rgba(255,255,255,0.82);
-    cursor: pointer;
-    transition: all 150ms ease;
-}
-.dash-bulk-btn:hover { background: rgba(255,255,255,0.16); }
-.dash-bulk-btn--danger { border-color: rgba(239,68,68,0.35); color: #fca5a5; background: rgba(239,68,68,0.12); }
-.dash-bulk-btn--danger:hover { background: rgba(239,68,68,0.22); }
-
-/* ── Enroll count cell ────────────────────────────── */
-.dash-enroll-count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 28px;
-    height: 24px;
-    padding: 0 8px;
-    border-radius: 100px;
-    font-size: 0.78rem;
-    font-weight: 800;
-    background: rgba(14,165,233,0.10);
-    color: #0284c7;
-    border: 1px solid rgba(14,165,233,0.18);
-}
-.dash-enroll-count--zero { background: #f1f5f9; color: #94a3b8; border-color: transparent; }
-
-/* ── Revenue cell ─────────────────────────────────── */
-.dash-revenue {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: #059669;
-}
-.dash-revenue--zero { color: #cbd5e1; }
-
-/* ── Enrollments by offering table ───────────────── */
-.dash-enroll-name {
-    font-weight: 700;
-    color: #0f172a;
-}
-.dash-enroll-sub {
-    display: block;
-    font-size: 0.74rem;
-    color: #94a3b8;
-    font-weight: 500;
-    margin-top: 2px;
-}
 
 /* ── Empty state ──────────────────────────────────── */
 /* Icon moved into a soft tinted circle badge (matches .iq-empty-state in global.css — same
@@ -505,7 +249,7 @@
     align-items: center;
     justify-content: center;
     font-size: 1.3rem;
-    color: var(--primary-orange, #ff6a00);
+    color: var(--primary-orange, var(--primary-orange));
     background: linear-gradient(135deg, rgba(255, 106, 0, 0.10), rgba(255, 140, 58, 0.05));
 }
 .dash-empty p { font-size: 0.9rem; margin: 0; line-height: 1.6; }
@@ -515,16 +259,7 @@
 .dash-td-name small { font-size: 0.74rem; color: #94a3b8; }
 
 /* ── Responsive ───────────────────────────────────── */
-@media (max-width: 1100px) {
-    .dash-stats { grid-template-columns: repeat(3, 1fr); }
-}
-@media (max-width: 860px) {
-    .dash-actions { grid-template-columns: repeat(2, 1fr); }
-    .dash-stats { grid-template-columns: repeat(2, 1fr); }
-}
 @media (max-width: 560px) {
-    .dash-stats { grid-template-columns: 1fr 1fr; }
-    .dash-actions { grid-template-columns: 1fr; }
     .dash-header { flex-direction: column; align-items: flex-start; }
 }
 
@@ -555,7 +290,7 @@
     content: '';
     display: block;
     height: 2px;
-    background: linear-gradient(90deg, transparent, #ff6a00 25%, #ff3d81 50%, #7c3aed 75%, transparent);
+    background: linear-gradient(90deg, transparent, var(--primary-orange) 25%, #ff3d81 50%, #7c3aed 75%, transparent);
 }
 
 .admin-top-inner {
@@ -578,14 +313,6 @@
     transition: opacity 150ms ease;
 }
 .admin-brand:hover { opacity: 0.85; }
-
-.admin-brand-logo {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    object-fit: cover;
-    box-shadow: 0 2px 8px rgba(255,106,0,0.30);
-}
 
 .admin-brand-name {
     font-size: 0.95rem;
@@ -661,20 +388,6 @@
 }
 .admin-nav-tab:hover { color: #fff; background: rgba(255,255,255,0.08); text-decoration: none; }
 .admin-nav-tab.is-active { color: #ff8c3a; background: rgba(255,106,0,0.14); font-weight: 700; }
-.admin-nav-tab--soon { color: rgba(255,255,255,0.28); cursor: default; }
-.admin-nav-tab--soon:hover { background: none; color: rgba(255,255,255,0.28); }
-
-.admin-soon-tag {
-    font-size: 0.56rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    padding: 2px 5px;
-    border-radius: 100px;
-    background: rgba(255,255,255,0.07);
-    color: rgba(255,255,255,0.28);
-    line-height: 1.4;
-}
 
 /* ── "More" overflow menu (admin-nav.js in admin-nav.ftl) — tabs that don't fit the nav's
    width land here instead of being reachable only by horizontal-scrolling past them. ── */
@@ -836,14 +549,8 @@
     top: 0; left: 0; right: 0;
     height: 3px;
 }
-.admin-module-card--courses::before { background: linear-gradient(90deg, #ff6a00, #ff9a3a); }
-.admin-module-card--enroll::before  { background: linear-gradient(90deg, #0ea5e9, #38bdf8); }
 .admin-module-card--users::before   { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
 .admin-module-card--quizzes::before { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
-.admin-module-card--assignments::before { background: linear-gradient(90deg, #16a34a, #4ade80); }
-.admin-module-card--grading::before     { background: linear-gradient(90deg, #eab308, #fde047); }
-.admin-module-card--questions::before   { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
-.admin-module-card--resume::before      { background: linear-gradient(90deg, #0ea5e9, #38bdf8); }
 
 /* ── Card inner content ───────────────────────────── */
 .admin-module-card-inner {
@@ -872,14 +579,8 @@
 .admin-module-card:hover .admin-module-card-icon {
     transform: scale(1.1) rotate(-4deg);
 }
-.admin-module-card--courses .admin-module-card-icon { background: rgba(255,106,0,0.10); color: #ff6a00; }
-.admin-module-card--enroll  .admin-module-card-icon { background: rgba(14,165,233,0.10); color: #0284c7; }
 .admin-module-card--users   .admin-module-card-icon { background: rgba(245,158,11,0.10); color: #d97706; }
 .admin-module-card--quizzes .admin-module-card-icon { background: rgba(139,92,246,0.10); color: #7c3aed; }
-.admin-module-card--assignments .admin-module-card-icon { background: rgba(22,163,74,0.10); color: #16a34a; }
-.admin-module-card--grading     .admin-module-card-icon { background: rgba(234,179,8,0.10);  color: #a16207; }
-.admin-module-card--questions   .admin-module-card-icon { background: rgba(139,92,246,0.10); color: #7c3aed; }
-.admin-module-card--resume      .admin-module-card-icon { background: rgba(14,165,233,0.10); color: #0284c7; }
 
 .admin-module-card-info { flex: 1; min-width: 0; }
 .admin-module-card-title {
@@ -936,14 +637,8 @@
 }
 
 /* Color stat numbers by card type */
-.admin-module-card--courses .admin-module-stat-num { color: #ff6a00; }
-.admin-module-card--enroll  .admin-module-stat-num { color: #0284c7; }
 .admin-module-card--users   .admin-module-stat-num { color: #d97706; }
 .admin-module-card--quizzes .admin-module-stat-num { color: #7c3aed; }
-.admin-module-card--assignments .admin-module-stat-num { color: #16a34a; }
-.admin-module-card--grading     .admin-module-stat-num { color: #a16207; }
-.admin-module-card--questions   .admin-module-stat-num { color: #7c3aed; }
-.admin-module-card--resume      .admin-module-stat-num { color: #0284c7; }
 
 /* ── Card footer CTA ──────────────────────────────── */
 .admin-module-card-footer {
@@ -1032,7 +727,7 @@
     transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 .admin-form-input:focus {
-    border-color: #ff6a00;
+    border-color: var(--primary-orange);
     box-shadow: 0 0 0 3px rgba(255,106,0,0.10);
 }
 .admin-form-input::placeholder { color: #cbd5e1; }
@@ -1107,12 +802,12 @@
    per explicit feedback: keep the same 1200px `.container` every other page uses, at every width. */
 
 /* ── Desktop-only admin ──────────────────────────────────────────────────────────────────────
-   Admin tools are supported on desktop/laptop only. Below 1200px wide, or on any touch-first
+   Admin tools are supported on desktop/laptop only. Below 992px wide (was 1200px: laptops with a snapped or small window were locked out), or on any touch-first
    device without hover (iPad Pro landscape is 1366px), the gate from layout/admin-nav.ftl
    replaces the page: every other child of <body> is hidden so nothing half-renders behind it. */
 .admin-desktop-gate { display: none; }
 
-@media (max-width: 1199.98px), (hover: none) and (pointer: coarse) {
+@media (max-width: 991.98px), (hover: none) and (pointer: coarse) {
     body.admin-body > *:not(.admin-desktop-gate):not(script) { display: none !important; }
     body.admin-body { overflow: auto; }
     .admin-desktop-gate {
@@ -1190,4 +885,73 @@
     :root[data-theme='dark'] .admin-desktop-gate h1 { color: #f1f5f9; }
     :root[data-theme='dark'] .admin-desktop-gate p { color: #cbd5e1; }
     :root[data-theme='dark'] .admin-desktop-gate-home { color: #e2e8f0; background: #1e2740; border-color: #2c3857; }
+}
+
+/* Plans: destructive row action (same style language as .admin-btn--danger) */
+.dash-btn.asp-btn-danger { color: var(--danger-text, #b91c1c); border-color: var(--danger-border, #dc2626); background: #fff; margin-left: 8px; }
+.dash-btn.asp-btn-danger:hover { background: var(--danger-bg, #fef2f2); }
+
+/* Errors list: full text wraps instead of being cut at 150-180px; readable size and contrast. */
+.err-cell { font-size: 0.85rem; color: var(--text-muted, #475569); overflow-wrap: anywhere; word-break: break-word; }
+.err-cell--type { min-width: 110px; max-width: 200px; }
+.err-cell--msg { max-width: 360px; color: var(--text-main, #0f172a); }
+.err-cell--req { min-width: 140px; max-width: 240px; }
+.err-cell--user { max-width: 200px; }
+
+/* Coupons: search box and "Show more" under the table (first 25 shown) */
+.cp-search { padding: 0 24px 12px; }
+.cp-search .admin-form-input { max-width: 360px; }
+.cp-more { text-align: center; padding: 14px 0 18px; }
+
+/* ── Shared admin form + limits styles (used by Limits, Billing, Interview room) ── */
+.dash-alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+:root[data-theme="dark"] .dash-alert-info { background: rgba(59,130,246,0.12); border-color: rgba(96,165,250,0.35); color: #bfdbfe; }
+@media (max-width: 720px) { .dash-grid { grid-template-columns: 1fr !important; } }
+
+.lim-elsewhere { padding: 12px 16px; margin-bottom: 16px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; }
+.lim-elsewhere p { margin: 0; }
+.lim-card { margin-bottom: 16px; }
+.lim-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); }
+.lim-row { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 16px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--border-color, #e2e8f0); }
+.lim-row.is-custom { background: rgba(37, 99, 235, 0.05); }
+.lim-label { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lim-name { font-weight: 600; font-size: 0.9rem; }
+.lim-help { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+.lim-meta { font-size: 0.75rem; color: var(--text-muted); }
+.lim-tag { display: inline-block; padding: 0 6px; border-radius: 999px; background: rgba(100, 116, 139, 0.15); font-weight: 600; }
+.lim-tag--custom { background: rgba(37, 99, 235, 0.15); color: #1d4ed8; }
+.lim-input { display: flex; gap: 8px; align-items: center; }
+.lim-input input { width: 110px; padding: 6px 8px; }
+.lim-reset { font-size: 0.78rem; }
+.lim-actions { display: flex; gap: 14px; align-items: center; margin: 4px 0 32px; flex-wrap: wrap; }
+:root[data-theme="dark"] .lim-row.is-custom { background: rgba(96, 165, 250, 0.08); }
+:root[data-theme="dark"] .lim-tag--custom { color: #93c5fd; }
+@media (max-width: 560px) { .lim-row { grid-template-columns: 1fr; gap: 8px; } }
+
+/* Interview room settings form */
+.ais-form .dash-card { overflow: hidden; }
+.ais-form .dash-card > label,
+.ais-form .dash-card > fieldset { padding-left: 24px; padding-right: 24px; }
+.ais-form .dash-card > label { display: flex; flex-direction: column; gap: 6px; margin: 0; padding-top: 12px; padding-bottom: 12px; border-top: 1px solid var(--border-color, #e2e8f0); font-size: 0.9rem; font-weight: 500; color: var(--text-main, #0f172a); }
+.ais-form .dash-card > .dash-card-header + label { border-top: 0; }
+.ais-form .dash-card > label.ais-check { flex-direction: row; align-items: flex-start; gap: 12px; cursor: pointer; line-height: 1.45; }
+.ais-form .ais-check input[type="checkbox"] { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--primary-orange, #ff6a00); }
+.ais-form .ais-check .asn-hint { display: block; margin-top: 2px; }
+.ais-form label > .asn-input { max-width: 260px; }
+.ais-form fieldset { margin: 0; padding-top: 14px; padding-bottom: 16px; border: 0; border-top: 1px solid var(--border-color, #e2e8f0); min-width: 0; }
+.ais-form legend { float: none; width: auto; padding: 0; margin: 0 0 8px; font-size: 0.85rem; font-weight: 600; line-height: 1.45; color: var(--text-main, #0f172a); }
+.ais-form fieldset > label.ais-check { display: inline-flex; align-items: center; gap: 8px; margin: 0 22px 8px 0; padding: 0; font-size: 0.9rem; cursor: pointer; }
+.ais-form fieldset > small { display: block; margin-top: 6px; }
+.ais-form .dash-table td, .ais-form .dash-table th { vertical-align: middle; }
+.ais-form .dash-table .asn-input { width: 100%; min-width: 80px; padding: 8px 10px; }
+.ais-form .dash-table input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary-orange, #ff6a00); }
+.ais-form .dash-table td small { color: var(--text-muted); font-size: 0.76rem; }
+.ais-form .dash-table td:nth-child(4) .asn-input { min-width: 160px; }
+.ais-form .dash-table td:nth-child(n+5) .asn-input { max-width: 100px; }
+.ais-form .dash-card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.ais-form .admin-hint, .admin-hint { margin: 0; padding: 14px 24px 18px; font-size: 0.82rem; line-height: 1.6; color: var(--text-muted, #64748b); border-top: 1px solid var(--border-color, #e2e8f0); }
+.ais-form > .dash-btn { margin-bottom: 40px; }
+@media (max-width: 560px) {
+  .ais-form .dash-card > label, .ais-form .dash-card > fieldset { padding-left: 16px; padding-right: 16px; }
+  .ais-form label > .asn-input { max-width: none; }
 }

@@ -63,6 +63,9 @@
     function show(opts) {
         opts = opts || {};
         ensureDom();
+        // A second dialog replacing an open one: settle the first as "cancel" rather than leave
+        // its caller waiting forever on a promise that can never resolve.
+        if (resolveFn) close(false);
         titleEl.textContent    = opts.title       || 'Are you sure?';
         bodyEl.textContent     = opts.body         || 'This action cannot be undone.';
         cancelBtn.textContent  = opts.cancelText   || 'Cancel';
@@ -70,13 +73,27 @@
         confirmBtn.className   = 'iq-confirm-confirm' + (opts.danger ? ' iq-confirm-confirm--danger' : '');
 
         overlay.classList.add('open');
-        confirmBtn.focus();
+        // Trap first, focus second: the trap remembers the focused element as the one to return
+        // to on close, and after confirmBtn.focus() that was the dialog's own (now hidden) button.
         if (global.IntQuesFocusTrap) releaseTrap = global.IntQuesFocusTrap.activate(modal);
+        confirmBtn.focus();
 
         return new Promise(function (resolve) { resolveFn = resolve; });
     }
 
-    global.IntQuesConfirm = { show: show };
+    /** Replaces window.prompt('Copy this:', text) when the clipboard is blocked: the text sits selected in a field to copy by hand. */
+    function copyText(title, text) {
+        var p = show({ title: title || 'Copy this', body: 'Select it and copy.', confirmText: 'Done', cancelText: 'Close' });
+        var field = document.createElement('input');
+        field.type = 'text'; field.readOnly = true; field.value = text;
+        field.setAttribute('aria-label', title || 'Text to copy');
+        field.style.cssText = 'display:block;width:100%;margin-top:10px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;box-sizing:border-box';
+        bodyEl.appendChild(field);
+        field.focus(); field.select();
+        return p;
+    }
+
+    global.IntQuesConfirm = { show: show, copyText: copyText };
 
     /**
      * Delegated replacement for `<form onsubmit="return confirm('...')">`. Put the message
@@ -87,13 +104,26 @@
      */
     document.addEventListener('submit', function (e) {
         var form = e.target;
-        if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-confirm')) return;
+        if (!(form instanceof HTMLFormElement)) return;
+        // The same on one submit button of a form with several (data-confirm on the <button>): only that action asks.
+        var btn = e.submitter && e.submitter.hasAttribute && e.submitter.hasAttribute('data-confirm') ? e.submitter : null;
+        var src = btn || (form.hasAttribute('data-confirm') ? form : null);
+        if (!src) return;
         e.preventDefault();
         show({
-            title:       form.getAttribute('data-confirm-title') || 'Are you sure?',
-            body:        form.getAttribute('data-confirm'),
-            confirmText: form.getAttribute('data-confirm-text') || 'Confirm',
-            danger:      form.hasAttribute('data-confirm-danger')
-        }).then(function (ok) { if (ok) form.submit(); });
+            title:       src.getAttribute('data-confirm-title') || 'Are you sure?',
+            body:        src.getAttribute('data-confirm'),
+            confirmText: src.getAttribute('data-confirm-text') || 'Confirm',
+            danger:      src.hasAttribute('data-confirm-danger')
+        }).then(function (ok) {
+            if (!ok) return;
+            // form.submit() sends no submitter: carry the button's own name=value (which action it was).
+            if (btn && btn.name) {
+                var carry = document.createElement('input');
+                carry.type = 'hidden'; carry.name = btn.name; carry.value = btn.value;
+                form.appendChild(carry);
+            }
+            form.submit();
+        });
     }, true);
 })(window);

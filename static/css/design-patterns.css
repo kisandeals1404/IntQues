@@ -224,7 +224,7 @@
     border-radius: 999px;
     background: #cc4a00;
     color: #fff;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     line-height: 20px;
     text-align: center;
 }
@@ -314,11 +314,11 @@ html.fs-open, html.fs-open body { overflow: hidden; }
 }
 .fs-tab[aria-selected="true"] {
     background: var(--white);
-    border-left-color: #ff6a00;
+    border-left-color: var(--primary-orange);
     color: var(--text-main);
     font-weight: 700;
 }
-.fs-tab-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff6a00; visibility: hidden; flex: 0 0 8px; }
+.fs-tab-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary-orange); visibility: hidden; flex: 0 0 8px; }
 .fs-tab.has-value .fs-tab-dot { visibility: visible; }
 .fs-panels { flex: 1; overflow-y: auto; padding: 4px 16px 16px; }
 .fs-panel { margin: 0; padding: 0; border: 0; min-width: 0; }
@@ -341,7 +341,7 @@ html.fs-open, html.fs-open body { overflow: hidden; }
     font-size: 0.95rem;
     cursor: pointer;
 }
-.fs-opt input { width: 20px; height: 20px; accent-color: #ff6a00; flex: 0 0 20px; margin: 0; }
+.fs-opt input { width: 20px; height: 20px; accent-color: var(--primary-orange); flex: 0 0 20px; margin: 0; }
 /* Native radios follow color-scheme — without this, unchecked ones were bright white discs in dark mode. */
 :root[data-theme="dark"] .fs-sheet { color-scheme: dark; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fs-sheet { color-scheme: dark; } }
@@ -408,19 +408,6 @@ html.fs-open, html.fs-open body { overflow: hidden; }
     letter-spacing: 0.01em;
 }
 :root[data-theme="dark"] .iq-save-badge { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
-.iq-tax-note { display: block; margin-top: 2px; font-size: 0.75rem; color: var(--text-muted); }
-.iq-pay-methods {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 6px 14px;
-    margin-top: 10px;
-    color: var(--text-muted);
-    font-size: 0.8rem;
-}
-.iq-pay-methods span { display: inline-flex; align-items: center; gap: 6px; }
-.iq-pay-methods i { color: var(--text-body); }
 
 /* ── Payment confirmation (payment-status.js): confirming / success / failed / pending ──── */
 html.pay-open, html.pay-open body { overflow: hidden; }
@@ -463,7 +450,7 @@ html.pay-open, html.pay-open body { overflow: hidden; }
 }
 .pay-icon--spin {
     border: 4px solid rgba(255, 106, 0, 0.18);
-    border-top-color: #ff6a00;
+    border-top-color: var(--primary-orange);
     animation: paySpin 0.9s linear infinite;
 }
 @keyframes paySpin { to { transform: rotate(360deg); } }
@@ -491,6 +478,26 @@ html.pay-open, html.pay-open body { overflow: hidden; }
     font-size: 1rem;
 }
 .pay-btn--ghost { background: transparent; color: var(--text-main); border: 1px solid var(--border-color); }
+
+/* The result page (/payment/success, /payment/failed): the same card, standing on the page instead of over it. */
+.pay-page { display: flex; justify-content: center; align-items: flex-start; padding: 48px 16px 72px; min-height: 60vh; }
+.pay-card.pay-card--page { max-width: 460px; border: 1px solid var(--border-color); box-shadow: var(--shadow-lg, var(--shadow-xl)); }
+@media (max-width: 575.98px) {
+    .pay-page { padding: 24px 12px 48px; }
+    .pay-card.pay-card--page { max-width: 100%; border-radius: 20px; padding-bottom: 24px; }
+}
+.pay-card--page .pay-title { font-size: 1.5rem; }
+.pay-lead { margin: 0 0 14px; color: var(--text-body); line-height: 1.5; }
+a.pay-btn { display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+a.pay-btn:hover { color: #fff; }
+a.pay-btn.pay-btn--ghost:hover { color: var(--text-main); }
+.pay-link { font-size: 0.88rem; color: var(--text-muted); text-decoration: underline; }
+.pay-receipt { margin: 4px 0 14px; padding: 4px 14px; border: 1px solid var(--border-color); border-radius: 12px; text-align: left; }
+.pay-receipt-row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
+.pay-receipt-row + .pay-receipt-row { border-top: 1px solid var(--border-color); }
+.pay-receipt-row dt { color: var(--text-muted); font-weight: 600; font-size: 0.9rem; }
+.pay-receipt-row dd { margin: 0; font-weight: 800; text-align: right; word-break: break-word; }
+.pay-icon--idle { animation: none; border-top-color: rgba(255, 106, 0, 0.18); }
 
 .pay-banner {
     display: flex;
@@ -546,7 +553,7 @@ html.pay-open, html.pay-open body { overflow: hidden; }
     transition: color 150ms ease, background 150ms ease;
 }
 .iq-voice-btn:hover { color: #ea580c; background: rgba(255, 106, 0, 0.08); }
-.iq-voice-btn:focus-visible { outline: 2px solid #ff6a00; outline-offset: 2px; }
+.iq-voice-btn:focus-visible { outline: 2px solid var(--primary-orange); outline-offset: 2px; }
 .is-listening .iq-voice-btn {
     color: #fff;
     background: #dc2626;

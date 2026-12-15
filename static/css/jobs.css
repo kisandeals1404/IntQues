@@ -56,19 +56,41 @@
 .jb-row-title { font-weight: 800; color: var(--text-main); font-size: 1.02rem; margin: 0 0 4px; overflow-wrap: anywhere; }
 .jb-row-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; color: var(--text-muted); font-size: 0.84rem; }
 .jb-row-stats { display: flex; gap: 18px; text-align: center; flex-shrink: 0; }
+.jb-row-stats--summary { justify-content: space-around; flex-wrap: wrap; flex-shrink: 1; }
+.jb-stat { line-height: 1.25; }
 .jb-stat b { display: block; font-size: 1.15rem; color: var(--text-main); }
-.jb-stat span { font-size: 0.74rem; color: var(--text-muted); }
+.jb-stat span { font-size: 0.75rem; color: var(--text-muted); }
 .jb-stat--focus b { color: var(--primary-orange-solid); }
 :root[data-theme="dark"] .jb-stat--focus b { color: #ff9a4d; }
 
 .jb-empty { text-align: center; padding: 40px 16px; color: var(--text-muted); }
 .jb-empty i { font-size: 2rem; color: var(--primary-orange); margin-bottom: 10px; display: block; }
+/* Icons inside a button in an empty state keep the button's size and colour. */
+.jb-empty .jb-btn i { font-size: inherit; color: inherit; margin: 0; display: inline-block; }
 
 .jb-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .jb-filters input, .jb-filters select, .jb-input, .jb-field input, .jb-field select, .jb-field textarea {
   border: 1.5px solid var(--border-color); background: var(--white); color: var(--text-main); border-radius: 10px;
   padding: 9px 12px; font-size: 0.95rem; font-family: inherit; }
 .jb-filters input { flex: 1; min-width: 180px; }
+/* /jobs filter bar: every control 48px with the same border and radius. Desktop is one row
+   (search grows); phones stack a full-width search, the two selects side by side, then a
+   full-width Search button, so the placeholder is never cut. */
+.jb-wrap .jb-filters { align-items: stretch; gap: 10px; }
+.jb-wrap .jb-filters > input, .jb-wrap .jb-filters > select, .jb-wrap .jb-filters > button {
+  box-sizing: border-box; height: 48px; min-height: 48px; margin: 0; border-width: 1.5px; border-radius: 12px; font-size: 0.95rem; }
+.jb-wrap .jb-filters > input { flex: 1 1 260px; padding: 0 14px; }
+.jb-wrap .jb-filters > select { flex: 0 0 auto; padding: 0 34px 0 12px; }
+.jb-wrap .jb-filters > button { flex: 0 0 auto; padding: 0 20px; }
+@media (max-width: 575px) {
+  .jb-wrap .jb-filters { display: grid; grid-template-columns: 1fr 1fr; }
+  .jb-wrap .jb-filters > input, .jb-wrap .jb-filters > button { grid-column: 1 / -1; width: 100%; }
+  .jb-wrap .jb-filters > select { width: 100%; min-width: 0; padding: 0 32px 0 12px; text-overflow: ellipsis; }
+}
+/* One chevron for every job select, the same as the other dropdowns on the site (the browser's own arrow differed per OS). */
+.jb-filters select, .jb-field select { -webkit-appearance: none; appearance: none; padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='12'%20height='12'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%2394a3b8'%20stroke-width='3'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='m6%209%206%206%206-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 12px; }
 
 /* ── Form ── */
 .jb-field { margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
@@ -153,7 +175,7 @@
 
 /* ── Candidate: my applications ── */
 .jb-timeline { display: flex; gap: 0; margin: 12px 0 8px; }
-.jb-timeline span { flex: 1; text-align: center; font-size: 0.72rem; color: var(--text-muted); position: relative; padding-top: 16px; }
+.jb-timeline span { flex: 1; text-align: center; font-size: 0.75rem; color: var(--text-muted); position: relative; padding-top: 16px; }
 .jb-timeline span::before { content: ""; position: absolute; top: 4px; left: 0; right: 0; height: 3px; background: var(--border-color); }
 .jb-timeline span::after { content: ""; position: absolute; top: 0; left: 50%; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%;
   background: var(--white); border: 2px solid var(--border-color); }
@@ -182,6 +204,7 @@
   .jb-grid-2, .jb-grid-3, .jb-type-choice { grid-template-columns: 1fr; }
   .jb-row { flex-direction: column; align-items: stretch; }
   .jb-row-stats { justify-content: space-between; }
+  .jb-row-stats--summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 12px 8px; }
   .jb-hide-sm { display: none; }
   /* The bottom tab bar is fixed on phones: a sticky bar would hide behind it. */
   .jb-sticky-actions { position: static; justify-content: stretch; border-top: 0; }
@@ -208,7 +231,6 @@
 :root[data-theme="dark"] .jb-q-miss { color: #f87171; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .jb-q-miss { color: #f87171; } }
 .jb-q-text { font-weight: 700; color: var(--text-main); font-size: 0.92rem; margin: 0 0 6px; }
-.jb-q-req { color: var(--text-muted); font-weight: 400; font-size: 0.8rem; }
 .jb-resume-choice { display: grid; gap: 8px; }
 .jb-ans-ok { color: #15803d; }
 .jb-ans-bad { color: #b91c1c; }
@@ -244,7 +266,7 @@
 .jb-funnel div { background: var(--white); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px 12px; }
 .jb-funnel b { display: block; font-size: 1.3rem; color: var(--text-main); }
 .jb-funnel span { font-size: 0.78rem; color: var(--text-muted); }
-.jb-funnel em { font-style: normal; font-size: 0.74rem; color: var(--text-muted); display: block; }
+.jb-funnel em { font-style: normal; font-size: 0.75rem; color: var(--text-muted); display: block; }
 
 /* ── Badges, notices, report ── */
 .jb-verified { display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 700; color: #15803d; }
@@ -259,7 +281,6 @@
 .jb-dialog h3 { margin: 0 0 10px; font-size: 1.05rem; }
 .jb-sharebox { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .jb-sharebox input { flex: 1 1 240px; min-width: 0; }
-.jb-practice { display: flex; flex-wrap: wrap; gap: 6px; }
 
 /* ── Job form steps ── */
 .jb-stepper { list-style: none; margin: 0 0 16px; padding: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
@@ -282,7 +303,6 @@
 .jb-ready-pct.is-good { color: #047857; background: rgba(16,185,129,.12); }
 .jb-ready-pct.is-mid  { color: #b45309; background: rgba(245,158,11,.14); }
 .jb-ready-pct.is-low  { color: #b91c1c; background: rgba(239,68,68,.12); }
-.jb-chip--gap { border-color: rgba(239,68,68,.45) !important; }
 a.jb-chip { text-decoration: none; color: inherit; }
 
 /* What to practise after an application stops (job-applications.ftl). */
@@ -302,3 +322,12 @@ a.jb-chip { text-decoration: none; color: inherit; }
 .jb-slots { display: grid; gap: 6px; margin: 8px 0; }
 .jb-slot { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--border-color, #e2e8f0); border-radius: 10px; cursor: pointer; }
 .jb-slot input { accent-color: #cc4a00; }
+
+/* Phones: the small header buttons (Job alerts · My applications · Find jobs · All jobs) were ~30px
+   tall — below the 40px touch minimum. Same look, taller hit area. */
+@media (max-width: 767px) {
+    .jb-btn--sm { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; }
+}
+@media (max-width: 767px) {
+    .jb-share input#refUrl { flex: 1 1 100%; min-width: 0; text-overflow: ellipsis; }
+}

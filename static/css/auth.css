@@ -69,12 +69,12 @@
     font-size: 0.85rem;
     font-weight: 600;
     line-height: 1.45;
-    color: #dc2626;
+    color: #b91c1c;
 }
 .auth-field-error[hidden] { display: none; }
 .auth-field-error a { color: #c2410c; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
-:root[data-theme="dark"] .auth-field-error { color: #fca5a5; }
-:root[data-theme="dark"] .auth-field-error a { color: #fdba74; }
+/* No dark-mode swap: the error always sits inside the .auth-shell card, which stays light in dark
+   mode — the old pale #fca5a5 / #fdba74 were ~1.9:1 on it. */
 
 /* ── Responsive ─────────────────────────── */
 
@@ -114,6 +114,14 @@
     margin-top: 0;
     margin-bottom: 0;
 }
+/* Login: a short one-field form, so the pair is two near-equal columns centred as one unit
+   (it was a 380px panel next to a 520px card floating in a 1fr column, with a ragged gap). */
+.auth-split--login {
+    grid-template-columns: minmax(0, 480px) minmax(0, 480px);
+    justify-content: center;
+    gap: 32px;
+}
+.auth-split--login > .auth-shell--form { max-width: none; }
 
 .auth-brand-panel {
     position: relative;
@@ -147,7 +155,7 @@
     background: rgba(255,255,255,0.10);
     border: 1px solid rgba(255,255,255,0.16);
     border-radius: 100px;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -221,6 +229,7 @@
 @media (max-width: 991px) {
     .auth-split { grid-template-columns: 1fr; }
     .auth-brand-panel { display: none; }
+    .auth-split--login > .auth-shell--form { max-width: 520px; }
 }
 
 /* Centered card shell */
@@ -293,9 +302,9 @@
     gap: 6px;
     padding: 5px 14px;
     background: rgba(255, 106, 0, 0.10);
-    color: #ff6a00;
+    color: #c2410c;
     border-radius: 999px;
-    font-size: 11px;
+    font-size: 0.75rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.07em;
@@ -312,7 +321,7 @@
 
 .auth-header p {
     font-size: 0.875rem;
-    color: #64748b;
+    color: #55637a;
     margin: 0;
     line-height: 1.55;
 }
@@ -355,20 +364,20 @@
     background: #f8fafc;
     border: 1.5px solid #e2e8f0;
     border-radius: 12px;
-    font-size: 0.95rem;
+    font-size: 1rem; /* 16px: below this iOS Safari zooms the page when the field is focused */
     color: #0f172a;
     font-family: inherit;
     transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
-    min-height: 46px;
+    min-height: 48px;
     box-sizing: border-box;
 }
 
-.form-field input::placeholder { color: #94a3b8; }
+.form-field input::placeholder { color: #64748b; } /* 4.6:1 on the field background (was #94a3b8, 2.6:1) */
 
 .form-field input:focus {
     outline: none;
     background: #ffffff;
-    border-color: #ff6a00;
+    border-color: var(--primary-orange);
     box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.12);
 }
 
@@ -406,13 +415,13 @@
 }
 
 .account-type-btn:hover {
-    border-color: #ff6a00;
+    border-color: var(--primary-orange);
     color: #0f172a;
 }
 
 .account-type-btn.is-active {
     background: rgba(255, 106, 0, 0.08);
-    border-color: #ff6a00;
+    border-color: var(--primary-orange);
     color: #ea580c;
 }
 
@@ -460,41 +469,6 @@
     background: #f0fdf4;
 }
 
-/* OTP input + verify button row */
-.otp-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-}
-
-.otp-row input {
-    flex: 1;
-    padding: 11px 14px;
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 10px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #0f172a;
-    letter-spacing: 0.1em;
-    font-family: inherit;
-    min-height: 46px;
-    transition: border-color 180ms ease, box-shadow 180ms ease;
-}
-
-.otp-row input::placeholder {
-    font-size: 0.85rem;
-    font-weight: 400;
-    letter-spacing: 0;
-    color: #94a3b8;
-}
-
-.otp-row input:focus {
-    outline: none;
-    border-color: #ff6a00;
-    box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.12);
-}
-
 /* Verify badge (Pending / Verified) */
 .verify-badge {
     display: inline-flex;
@@ -502,12 +476,12 @@
     gap: 5px;
     padding: 3px 10px;
     border-radius: 999px;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     background: rgba(148, 163, 184, 0.15);
-    color: #64748b;
+    color: #55637a;
 }
 
 .verify-badge.verified {
@@ -549,7 +523,7 @@
     gap: 9px;
     width: 100%;
     padding: 13px 24px;
-    /* Was a hand-rolled linear-gradient(135deg, #ff6a00, #ff7a1a) — a different endpoint
+    /* Was a hand-rolled linear-gradient(135deg, var(--primary-orange), #ff7a1a) — a different endpoint
        (#ff7a1a) than the shared --primary-gradient token (#ff8c3a) every other primary CTA
        site-wide actually uses, so this button's orange was visibly a slightly different shade.
        Token, not a redefinition, so it can never drift again. */
@@ -621,7 +595,7 @@
     gap: 8px;
     padding: 11px 20px;
     background: transparent;
-    color: #64748b;
+    color: #55637a;
     border: 1.5px solid #e2e8f0;
     border-radius: 12px;
     font-size: 0.875rem;
@@ -645,7 +619,7 @@
     gap: 5px;
     background: none;
     border: none;
-    color: #ff6a00;
+    color: #c2410c;
     font-size: 0.82rem;
     font-weight: 600;
     font-family: inherit;
@@ -655,7 +629,7 @@
     text-decoration: none;
 }
 
-.link-btn:hover { color: #e65f00; text-decoration: underline; }
+.link-btn:hover { color: #9a3412; text-decoration: underline; }
 
 .link-btn:disabled {
     color: #94a3b8;
@@ -670,7 +644,7 @@
     gap: 8px;
     font-size: 0.88rem;
     font-weight: 600;
-    color: #64748b;
+    color: #55637a;
 }
 
 /* Overlays the button absolutely so the row doesn't widen */
@@ -700,21 +674,12 @@
 }
 
 /* Small spinner variants */
-.spinner-small {
-    width: 16px;
-    height: 16px;
-    border: 2px solid rgba(15, 23, 42, 0.15);
-    border-top-color: #0f172a;
-    border-radius: 50%;
-    animation: spinnerSpin 0.7s linear infinite;
-    flex-shrink: 0;
-}
 
 .spinner-tiny {
     width: 12px;
     height: 12px;
     border: 2px solid rgba(255, 106, 0, 0.2);
-    border-top-color: #ff6a00;
+    border-top-color: var(--primary-orange);
     border-radius: 50%;
     animation: spinnerSpin 0.7s linear infinite;
     flex-shrink: 0;
@@ -725,13 +690,13 @@
 /* ── Hint text ── */
 .form-hint {
     font-size: 0.84rem;
-    color: #64748b;
+    color: #55637a;
     line-height: 1.55;
     margin: 0;
 }
 
 .form-hint a {
-    color: #ff6a00;
+    color: #c2410c;
     font-weight: 600;
     text-decoration: none;
 }
@@ -739,12 +704,9 @@
 .form-hint a:hover { text-decoration: underline; }
 
 /* ── Login/signup step containers ── */
-.login-step,
 .signup-step {
     width: 100%;
 }
-
-.login-step-actions { margin-top: 20px; }
 
 /* OTP verification form layout */
 .otp-verification-form { width: 100%; }
@@ -766,7 +728,7 @@
     font-size: 0.9rem;
     color: #334155;
 }
-.login-who i { color: #ff6a00; font-size: 1.1rem; flex-shrink: 0; }
+.login-who i { color: var(--primary-orange); font-size: 1.1rem; flex-shrink: 0; }
 .login-who-email { font-weight: 700; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .login-who-change {
     background: none;
@@ -774,7 +736,7 @@
     padding: 2px 6px;
     font-size: 0.8rem;
     font-weight: 700;
-    color: #ff6a00;
+    color: #c2410c;
     cursor: pointer;
     flex-shrink: 0;
     border-radius: 6px;
@@ -789,13 +751,13 @@
     padding: 0;
     font: inherit;
     font-weight: 700;
-    color: #ff6a00;
+    color: #c2410c;
     cursor: pointer;
     text-decoration: underline;
     text-decoration-style: dotted;
     text-underline-offset: 2px;
 }
-.login-text-btn:hover { color: #d45a00; }
+.login-text-btn:hover { color: #9a3412; }
 
 /* ── OTP digit boxes ─────────────────────────────────────────────── */
 .otp-boxes {
@@ -827,7 +789,7 @@
 }
 
 .otp-box:focus {
-    border-color: #ff6a00;
+    border-color: var(--primary-orange);
     box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.12);
 }
 
@@ -842,13 +804,13 @@
     text-align: center;
     font-size: 0.9rem;
     font-weight: 600;
-    color: #dc2626;
+    color: #b91c1c;
 }
 
 .otp-box.otp-error {
     border-color: #dc2626;
     background: #fef2f2;
-    color: #dc2626;
+    color: #b91c1c;
     animation: otp-shake 0.4s ease;
 }
 
@@ -883,7 +845,7 @@
     gap: 6px;
     font-size: 0.78rem;
     font-weight: 600;
-    color: #64748b;
+    color: #55637a;
 }
 
 .otp-loader[hidden] { display: none !important; }
@@ -898,7 +860,7 @@
 /* Business sign-up: hiring vs teaching — two-line buttons. */
 .account-type-btn .account-type-sub {
     display: block;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 500;
     opacity: 0.75;
     margin-top: 2px;

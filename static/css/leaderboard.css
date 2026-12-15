@@ -69,32 +69,6 @@
     letter-spacing: 0.03em;
 }
 
-/* ── Period tabs ── */
-
-.lbrd-tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
-    border-bottom: 1.5px solid var(--border-color);
-}
-
-.lbrd-tab {
-    padding: 10px 16px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    text-decoration: none;
-    border-bottom: 2.5px solid transparent;
-    margin-bottom: -1.5px;
-}
-
-.lbrd-tab:hover { color: var(--text-main); text-decoration: none; }
-
-.lbrd-tab.active {
-    color: var(--primary-orange);
-    border-bottom-color: var(--primary-orange);
-}
-
 /* ── Ranked list ── */
 
 .lbrd-list {
@@ -145,9 +119,9 @@
 }
 
 .lbrd-you-tag {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 700;
-    color: var(--primary-orange);
+    color: #c2410c; /* AA on white; --primary-orange (#ff6a00) was 2.87:1 */
     margin-left: 6px;
     letter-spacing: 0.03em;
 }
@@ -162,12 +136,12 @@
     flex-shrink: 0;
     font-size: 1.15rem;
     font-weight: 900;
-    color: var(--primary-orange);
+    color: #c2410c;
     text-align: right;
 }
 
 .lbrd-points span {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: var(--text-muted);
     display: block;
@@ -253,8 +227,53 @@
     .lbrd-mystat-value { font-size: 1.2rem; }
     .lbrd-item { padding: 12px 14px; gap: 12px; }
     .lbrd-points { font-size: 1rem; }
-    /* .lbrd-tabs has no flex-wrap, so its default nowrap lets the three period tabs overflow
-       (not wrap) past the viewport edge on narrow phones or with larger system font sizes —
-       flex:1 here mirrors the same fix already used for .qmode-count-pill in quiz.css. */
-    .lbrd-tab { flex: 1; text-align: center; padding: 10px 8px; }
+}
+
+/* ── UX review (learner): shared page gutter ── */
+@media (max-width: 575px) {
+    body:not(.admin-body) main.lbrd-page .container { padding-left: var(--page-gutter) !important; padding-right: var(--page-gutter) !important; }
+}
+
+/* Dark: the AA light-theme orange is too dark on navy rows. */
+:root[data-theme="dark"] .lbrd-you-tag,
+:root[data-theme="dark"] .lbrd-points { color: #fdba74; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .lbrd-you-tag,
+    :root:not([data-theme="light"]) .lbrd-points { color: #fdba74; }
+}
+.lbrd-period { margin: 0 0 16px; max-width: 280px; }
+
+/* QA 2026-12-11 #20: your own rank stays visible while the list scrolls. */
+.lbrd-list--sticky-me,
+.lbrd-sticky-me {
+    position: sticky;
+    bottom: 12px;
+    z-index: 5;
+}
+.lbrd-list--sticky-me .lbrd-item--me {
+    background: var(--white, #fff);
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.14);
+}
+html[data-theme="dark"] .lbrd-list--sticky-me .lbrd-item--me { background: #0f172a; }
+.lbrd-sticky-me {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: max-content;
+    max-width: 100%;
+    margin: 12px auto 0;
+    padding: 10px 18px;
+    min-height: 44px;
+    border-radius: 999px;
+    background: var(--primary-orange, #ff6a00);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(255, 106, 0, 0.35);
+}
+.lbrd-sticky-me .lbrd-you-tag { background: rgba(255, 255, 255, 0.22); color: #fff; }
+@media (max-width: 768px) {
+    .lbrd-list--sticky-me,
+    .lbrd-sticky-me { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
 }

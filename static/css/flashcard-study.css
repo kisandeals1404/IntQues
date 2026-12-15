@@ -45,8 +45,8 @@
     transition: all 0.15s;
 }
 .fc-study-back:hover {
-    border-color: #ff6a00;
-    color: #ff6a00;
+    border-color: var(--primary-orange);
+    color: var(--primary-orange);
     background: rgba(255,106,0,0.12);
     text-decoration: none;
 }
@@ -57,7 +57,7 @@
     min-width: 0;
 }
 .fc-study-course-label {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: #b0a090;
     letter-spacing: 0.08em;
@@ -84,7 +84,7 @@
     right: 0;
     font-size: 0.76rem;
     font-weight: 800;
-    color: #ff6a00;
+    color: var(--primary-orange);
     background: rgba(255,106,0,0.08);
     border: 1.5px solid rgba(255,106,0,0.18);
     padding: 4px 13px;
@@ -110,7 +110,7 @@
 }
 .fc-seg--done    { background: #ff8c3a; }
 .fc-seg--current {
-    background: linear-gradient(90deg, #ff6a00, #ff8c3a);
+    background: linear-gradient(90deg, var(--primary-orange), #ff8c3a);
     position: relative;
     overflow: hidden;
 }
@@ -149,7 +149,7 @@
     cursor: pointer;
     transition: border-color 0.15s, color 0.15s, background 0.15s, box-shadow 0.15s;
 }
-.fc-mode-btn:hover { border-color: #ff6a00; color: #ff6a00; }
+.fc-mode-btn:hover { border-color: var(--primary-orange); color: var(--primary-orange); }
 .fc-mode-btn.is-active {
     background: linear-gradient(135deg, #cc4a00 0%, #ff8c3a 100%);
     border-color: transparent;
@@ -176,7 +176,7 @@
 }
 .fc-read-card:hover { border-color: rgba(255,106,0,0.3); }
 .fc-read-card.is-current {
-    border-color: #ff6a00;
+    border-color: var(--primary-orange);
     box-shadow: 0 6px 20px rgba(255,106,0,0.14);
 }
 .fc-read-card-head {
@@ -186,30 +186,13 @@
     margin-bottom: 10px;
 }
 .fc-read-card-num {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 800;
-    color: #ff6a00;
+    color: var(--primary-orange);
     background: rgba(255,106,0,0.08);
     border-radius: 999px;
     padding: 3px 11px;
 }
-.fc-read-listen-btn {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 1.5px solid #e5ddd4;
-    background: #fdfaf6;
-    color: #ff6a00;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-size: 0.85rem;
-    transition: all 0.15s;
-    flex-shrink: 0;
-}
-.fc-read-listen-btn:hover { border-color: #ff6a00; background: rgba(255,106,0,0.08); }
-.fc-read-listen-btn.is-speaking { background: #cc4a00; border-color: #ff6a00; color: #fff; }
 
 .fc-read-q {
     font-size: 0.98rem;
@@ -249,7 +232,7 @@
     border-radius: 50%;
     border: none;
     background: rgba(255,106,0,0.08);
-    color: #ff6a00;
+    color: var(--primary-orange);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -350,7 +333,7 @@
 .fc-card-top {
     flex: 0 0 auto;
     padding: 22px 26px 20px;
-    background: linear-gradient(155deg, #ffa060 0%, #ff8040 55%, #ff6a00 100%);
+    background: linear-gradient(155deg, #ffa060 0%, #ff8040 55%, var(--primary-orange) 100%);
     position: relative;
     overflow: hidden;
 }
@@ -376,7 +359,7 @@
 
 /* "QUESTION" micro-label */
 .fc-card-q-label {
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -428,7 +411,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -439,7 +422,7 @@
     content: '';
     display: block;
     width: 16px; height: 2px;
-    background: linear-gradient(90deg, #ff6a00, #ff8c3a);
+    background: linear-gradient(90deg, var(--primary-orange), #ff8c3a);
     border-radius: 1px;
     flex-shrink: 0;
 }
@@ -462,7 +445,7 @@
     background: #fdfaf6;
 }
 .fc-card-foot-topic {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 600;
     color: #c4aa88;
     white-space: nowrap;
@@ -471,9 +454,9 @@
     max-width: 60%;
 }
 .fc-card-foot-num {
-    font-size: 0.73rem;
+    font-size: 0.75rem;
     font-weight: 800;
-    color: #ff6a00;
+    color: var(--primary-orange);
     flex-shrink: 0;
 }
 
@@ -545,8 +528,8 @@
     white-space: nowrap;
 }
 .fc-nav-prev:not(:disabled):hover {
-    border-color: #ff6a00;
-    color: #ff6a00;
+    border-color: var(--primary-orange);
+    color: var(--primary-orange);
     box-shadow: 0 2px 8px rgba(255,106,0,0.12);
 }
 .fc-nav-prev:disabled { opacity: 0.3; cursor: default; }
@@ -579,7 +562,7 @@
 /* ── Keyboard hint ────────────────────────────────────────────────────── */
 .fc-kbd-hint {
     margin-top: 12px;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     color: #b0a090;
     text-align: center;
     display: flex;
@@ -594,7 +577,7 @@
     border: 1px solid #ddd5c8;
     border-radius: 4px;
     background: #faf5f0;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-family: monospace;
 }
 
@@ -709,7 +692,7 @@
     background: rgba(255, 255, 255, 0.2);
     border: 1px solid rgba(255, 255, 255, 0.32);
     color: #fff;
-    font-size: 0.66rem;
+    font-size: 0.75rem;
     font-weight: 900;
     letter-spacing: 0.12em;
 }
@@ -762,7 +745,7 @@
 .fc-swipe-hint {
     display: none;
     margin: 10px 0 0;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     color: #b0a090;
     text-align: center;
     letter-spacing: 0.02em;
@@ -939,9 +922,54 @@
 .fc-howto-close { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #64748b; cursor: pointer; }
 .fc-howto-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .fc-howto-list li { display: flex; gap: 10px; align-items: baseline; color: #334155; font-size: 0.88rem; line-height: 1.45; }
-.fc-howto-list i { color: #ff6a00; width: 16px; text-align: center; flex: none; }
+.fc-howto-list i { color: var(--primary-orange); width: 16px; text-align: center; flex: none; }
 .fc-howto-foot { margin: 10px 0 0; color: #64748b; font-size: 0.8rem; }
 :root[data-theme="dark"] .fc-howto-toggle { background: #1a2332; border-color: rgba(255, 255, 255, 0.1); color: #cbd5e1; }
 :root[data-theme="dark"] .fc-howto { background: linear-gradient(135deg, rgba(255, 138, 61, 0.1), rgba(167, 139, 250, 0.08)); border-color: rgba(255, 138, 61, 0.25); }
 :root[data-theme="dark"] .fc-howto-list li { color: #e2e8f0; }
 :root[data-theme="dark"] .fc-howto-foot, :root[data-theme="dark"] .fc-howto-close { color: #94a3b8; }
+
+/* ── Difficulty badge on AI-levelled cards: Basic (green) → Medium (amber) → Hard (red) ── */
+.fc-level-badge {
+  display: inline-flex; align-self: flex-start; align-items: center;
+  font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 999px; line-height: 1.2; white-space: nowrap; margin-bottom: 8px;
+}
+.fc-level-badge[hidden] { display: none; }
+.fc-level-badge--basic  { color: #15803d; background: #dcfce7; }
+.fc-level-badge--medium { color: #b45309; background: #fef3c7; }
+.fc-level-badge--hard   { color: #b91c1c; background: #fee2e2; }
+.fc-read-card-head .fc-level-badge { margin: 0 0 0 8px; }
+html[data-theme="dark"] .fc-read-card .fc-level-badge--basic  { color: #86efac; background: rgba(34, 197, 94, 0.16); }
+html[data-theme="dark"] .fc-read-card .fc-level-badge--medium { color: #fcd34d; background: rgba(245, 158, 11, 0.16); }
+html[data-theme="dark"] .fc-read-card .fc-level-badge--hard   { color: #fca5a5; background: rgba(239, 68, 68, 0.16); }
+
+/* One-line note above a levelled topic's deck: "Cards 1–50 are Basic, 51–75 are Medium and 76–100 are Hard." */
+.fc-level-note {
+  display: flex; align-items: flex-start; gap: 8px; margin: 0 auto 12px; max-width: 640px;
+  padding: 8px 12px; border-radius: 10px; font-size: 0.84rem; line-height: 1.45;
+  color: #475569; background: rgba(255, 106, 0, 0.07); border: 1px solid rgba(255, 106, 0, 0.18);
+}
+.fc-level-note i { color: #cc4a00; margin-top: 2px; }
+html[data-theme="dark"] .fc-level-note { color: #cbd5e1; background: rgba(255, 138, 0, 0.08); border-color: rgba(255, 138, 0, 0.22); }
+html[data-theme="dark"] .fc-level-note i { color: #fdba74; }
+.fc-level-note[hidden] { display: none; }
+/* Level names in the note jump to that level's first card. */
+.fc-level-jump {
+  border: 0; padding: 0 2px; margin: 0; background: none; font: inherit; font-weight: 700; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 2px; color: #15803d;
+}
+.fc-level-jump--medium { color: #b45309; }
+.fc-level-jump--hard   { color: #b91c1c; }
+.fc-level-jump:focus-visible { outline: 2px solid var(--primary-orange); outline-offset: 2px; border-radius: 3px; }
+html[data-theme="dark"] .fc-level-jump--basic  { color: #86efac; }
+html[data-theme="dark"] .fc-level-jump--medium { color: #fcd34d; }
+html[data-theme="dark"] .fc-level-jump--hard   { color: #fca5a5; }
+
+/* Study options (sliders) button: 44px tap target — flashcard-boost.css shrank it to 36px in the hero. */
+body .fc-study-hero-right .fc-options-btn { width: 44px; height: 44px; }
+/* Touch screens have no ↓/Space keys: never show the keyboard hint there (or on phone widths). */
+@media (hover: none), (max-width: 640px) {
+    .fc-coach .fc-coach-keys, .fc-kbd-hint { display: none !important; }
+    .fc-coach .fc-coach-touch { display: inline !important; }
+}

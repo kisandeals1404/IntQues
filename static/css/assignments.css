@@ -53,7 +53,7 @@
     display: inline-block;
     padding: 2px 9px;
     border-radius: 999px;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 700;
     background: #f1f5f9;
     color: #475569;
@@ -366,9 +366,9 @@
 .cmp-name { display: block; font-weight: 800; font-size: 0.98rem; color: var(--text-heading, var(--text-body)); text-decoration: none; }
 a.cmp-name:hover { text-decoration: underline; }
 .cmp-email { display: block; font-weight: 500; font-size: 0.76rem; color: var(--text-muted); overflow-wrap: anywhere; }
-.cmp-best { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: #dcfce7; color: #15803d; font-size: 0.72rem; font-weight: 800; }
+.cmp-best { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: #dcfce7; color: #15803d; font-size: 0.75rem; font-weight: 800; }
 .cmp-score { font-size: 1.25rem; font-weight: 800; color: var(--text-heading, var(--text-body)); }
-.cmp-sub { display: block; font-size: 0.74rem; color: var(--text-muted); }
+.cmp-sub { display: block; font-size: 0.75rem; color: var(--text-muted); }
 .cmp-o { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 30px; height: 26px; padding: 0 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; }
 .cmp-o--correct { background: #dcfce7; color: #15803d; }
 .cmp-o--wrong { background: #fee2e2; color: #b91c1c; }
@@ -391,7 +391,7 @@ a.cmp-name:hover { text-decoration: underline; }
     .cmp-tools { padding: 12px 14px 0; }
     .cmp-legend { margin-left: 0; }
 }
-@media print { .cmp-tools, .dash-header-actions, .nav, .site-footer { display: none !important; } }
+@media print { .cmp-tools, .dash-header-actions, .nav { display: none !important; } }
 /* Class report (business-assignment-detail "Print / PDF report"): page chrome and controls stay off paper. */
 .asn-print-only { display: none; }
 @media print {
@@ -461,6 +461,7 @@ a.cmp-name:hover { text-decoration: underline; }
     font-weight: 700;
     color: var(--text-muted);
     cursor: pointer;
+    min-height: 44px;
 }
 .asn-tab-btn.is-active { border-color: var(--primary-orange); background: rgba(255,106,0,0.08); color: #ea580c; }
 
@@ -629,7 +630,7 @@ body:has(#proctor-badge) .asn-play-body { padding-bottom: 140px; }
     padding: 20px 22px;
     margin-bottom: 16px;
 }
-.asn-play-qnum { font-size: 0.8rem; font-weight: 700; color: var(--primary-orange); margin-bottom: 8px; }
+.asn-play-qnum { font-size: 0.8rem; font-weight: 700; color: #c2410c; margin-bottom: 8px; } /* AA; --primary-orange was 2.68:1 */
 .asn-play-qtext { font-size: 1rem; font-weight: 600; color: var(--text-main); margin-bottom: 16px; line-height: 1.5; }
 
 .asn-play-options { display: flex; flex-direction: column; gap: 10px; }
@@ -711,7 +712,10 @@ body:has(#proctor-badge) .asn-play-body { padding-bottom: 140px; }
     border-radius: 16px;
     margin-bottom: 24px;
 }
-.asn-result-score { font-size: 2.6rem; font-weight: 800; color: var(--primary-orange); }
+.asn-result-score { font-size: 2.6rem; font-weight: 800; color: #c2410c; }
+/* A status word ("Submitted", "Not submitted") next to its own coloured icon reads in the text colour,
+   not orange beside a green check. */
+.asn-result-score--status { display: inline-flex; align-items: center; gap: 12px; font-size: 2rem; color: var(--text-main); }
 .asn-result-note { font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; }
 
 .asn-result-qitem {
@@ -833,7 +837,7 @@ body:has(#proctor-badge) .asn-play-body { padding-bottom: 140px; }
 .aiq-usage-fill {
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #ff6a00, #ea580c);
+    background: linear-gradient(90deg, var(--primary-orange), #ea580c);
     transition: width 0.3s ease;
 }
 
@@ -859,7 +863,7 @@ body:has(#proctor-badge) .asn-play-body { padding-bottom: 140px; }
     display: inline-block;
     padding: 1px 8px;
     border-radius: 999px;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 700;
     background: #f1f5f9;
     color: #475569;
@@ -938,14 +942,14 @@ body.asn-exam-page:has(#proctor-badge) .qplay-panel { padding-bottom: 140px; }
 @media (min-width: 900px) { .asn-review-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
 .asn-review-card { margin: 0; }
 .asn-review-card .admin-card-header h2 { display: flex; align-items: center; gap: 8px; }
-.asn-review-card .admin-card-header h2 i { color: var(--primary-orange, #ff6a00); font-size: 0.9em; }
+.asn-review-card .admin-card-header h2 i { color: var(--primary-orange, var(--primary-orange)); font-size: 0.9em; }
 .asn-review-hint { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font-size: 0.82rem; color: var(--text-muted); }
 .asn-review-card textarea {
     width: 100%; box-sizing: border-box; resize: vertical; min-height: 64px;
     padding: 10px 12px; border: 1.5px solid var(--border-color); border-radius: var(--radius-md, 10px);
     background: var(--white, #fff); color: var(--text-main); font: inherit; font-size: 0.92rem; line-height: 1.5;
 }
-.asn-review-card textarea:focus { outline: none; border-color: var(--primary-orange, #ff6a00); box-shadow: 0 0 0 4px rgba(255, 106, 0, 0.12); }
+.asn-review-card textarea:focus { outline: none; border-color: var(--primary-orange, var(--primary-orange)); box-shadow: 0 0 0 4px rgba(255, 106, 0, 0.12); }
 .asn-review-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
 .asn-review-meta { font-size: 0.78rem; color: var(--text-muted); margin-right: auto; }
 .asn-notes { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -971,3 +975,29 @@ body.asn-exam-page:has(#proctor-badge) .qplay-panel { padding-bottom: 140px; }
 .asn-feedback-by { margin-top: 8px !important; font-size: 0.8rem !important; color: var(--text-muted) !important; }
 html[data-theme="dark"] .asn-feedback { background: rgba(255, 106, 0, 0.1); border-color: rgba(253, 186, 116, 0.3); }
 html[data-theme="dark"] .asn-feedback-title i { color: #fdba74; }
+
+/* Team page: the role pill must never be clipped (the global chip-row rule scrolls/no-wraps
+   .asn-qbank-item-meta; here the long email wraps instead and the pill keeps its width). */
+.asn-qbank-item-meta.asn-team-meta { flex-wrap: wrap !important; overflow: visible !important; gap: 4px 10px; }
+.asn-qbank-item-meta.asn-team-meta > * { white-space: normal !important; min-width: 0; overflow-wrap: anywhere; }
+.asn-qbank-item-meta.asn-team-meta > .asn-type-pill { flex: 0 0 auto !important; white-space: nowrap !important; }
+
+/* ── UX review (learner): scrollable-tab edge room, shared 16px page gutter ── */
+@media (max-width: 640px) {
+    .asn-tabs { padding-right: var(--page-gutter); scroll-padding-inline: var(--page-gutter); }
+}
+@media (max-width: 575px) {
+    /* ux-overrides.css forces 10px container padding at <=375px; learner pages use the shared gutter. */
+    body:not(.admin-body) main.qhist-page .container,
+    body:not(.admin-body) main.dash-main .container { padding-left: var(--page-gutter) !important; padding-right: var(--page-gutter) !important; }
+}
+
+/* Dark: AA orange variants for the question number and the score. */
+:root[data-theme="dark"] .asn-play-qnum { color: #fdba74; }
+:root[data-theme="dark"] .asn-result-score:not(.asn-result-score--status) { color: #fb923c; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .asn-play-qnum { color: #fdba74; }
+    :root:not([data-theme="light"]) .asn-result-score:not(.asn-result-score--status) { color: #fb923c; }
+}
+/* Learner "My assignments": one filter dropdown (see engage-pages.css .eg-select). */
+.asn-filter { max-width: 280px; margin: 0 0 18px; }

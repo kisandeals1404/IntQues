@@ -38,7 +38,6 @@
           (add ripple-btn + btn-glow classes)
     ───────────────────────────────────────── */
     var CTA_SELECTORS = [
-        '.hp-btn-shiny',
         '.pricing-btn-primary',
         '.cp-main-button',
         '.certificate-btn-primary',
@@ -65,13 +64,14 @@
     function initScrollReveal() {
         var REVEAL_SELECTOR = '.section-reveal, .stagger-children, .reveal-left, .reveal-right, .reveal-scale';
 
-        if (!('IntersectionObserver' in window)) {
+        if (!('IntersectionObserver' in window) || !document.documentElement.classList.contains('js-anim')) {
             document.querySelectorAll(REVEAL_SELECTOR).forEach(function (el) {
                 el.classList.add('is-visible');
             });
             return;
         }
 
+        var pending = [];
         var observer = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 if (entry.isIntersecting) {
@@ -79,11 +79,39 @@
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.10, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0, rootMargin: '0px 0px 80px 0px' });
 
         document.querySelectorAll(REVEAL_SELECTOR).forEach(function (el) {
+            pending.push(el);
             observer.observe(el);
         });
+
+        // A jump (anchor link, find-in-page, restored scroll position) skips past sections without
+        // them ever intersecting, so anything already above the fold is shown at once.
+        var ticking = false;
+        function revealPassed() {
+            ticking = false;
+            var vh = window.innerHeight;
+            pending = pending.filter(function (el) {
+                if (el.classList.contains('is-visible')) return false;
+                if (el.getBoundingClientRect().top < vh) {
+                    el.classList.add('is-visible');
+                    observer.unobserve(el);
+                    return false;
+                }
+                return true;
+            });
+            if (!pending.length) {
+                window.removeEventListener('scroll', onScroll);
+                window.removeEventListener('hashchange', revealPassed);
+            }
+        }
+        function onScroll() {
+            if (!ticking) { ticking = true; requestAnimationFrame(revealPassed); }
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('hashchange', revealPassed);
+        revealPassed();
     }
 
     /* ─────────────────────────────────────────
@@ -125,8 +153,6 @@
             '  0%,100% { transform: translateY(0px) scale(1); }',
             '  50%      { transform: translateY(-18px) scale(1.04); }',
             '}',
-            '.hp-orb-1 { animation: uxFloat 7s ease-in-out infinite !important; }',
-            '.hp-orb-2 { animation: uxFloat 9s ease-in-out infinite 1.5s !important; }',
             '.cp-bg-glow { animation: uxFloat 11s ease-in-out infinite 3s !important; }',
         ].join('\n');
         document.head.appendChild(style);
@@ -231,7 +257,13 @@
           Advances automatically, pauses on
           hover or touch, loops back to start.
     ───────────────────────────────────────── */
+    /* Content that moves by itself stays still for people who asked for less motion (WCAG 2.2.2). */
+    function prefersReducedMotion() {
+        try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+    }
+
     function initAutoPlay() {
+        if (prefersReducedMotion()) return;
         var INTERVAL  = 3800; /* ms between advances */
         var TOUCH_RESUME = 3000; /* ms after touch to resume */
 
@@ -257,7 +289,8 @@
                 }
             }
 
-            function start() { timer = setInterval(advance, INTERVAL); }
+            // Clears first: mouseleave and touchend could each start one, and two timers ran it double speed.
+            function start() { clearInterval(timer); timer = setInterval(advance, INTERVAL); }
             function stop()  { clearInterval(timer); }
 
             track.addEventListener('mouseenter', function () { paused = true;  stop(); });
@@ -328,7 +361,7 @@
     ───────────────────────────────────────── */
     function initHeroWordRotate() {
         var el = document.querySelector('.h1-rotate');
-        if (!el) return;
+        if (!el || prefersReducedMotion()) return;
 
         var words   = ['Hired.', 'Interview-Ready.', 'Noticed.', 'Job-Ready.'];
         var current = 0;

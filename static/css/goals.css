@@ -2,15 +2,17 @@
 
 :root {
     --gl-done: #15803d;   --gl-done-bg: #dcfce7;
-    --gl-on: #0369a1;     --gl-on-bg: #e0f2fe;
-    --gl-behind: #b45309; --gl-behind-bg: #fef3c7;
+    --gl-on: #c2410c;     --gl-on-bg: #ffedd5;   /* brand orange, AA on white */
+    --gl-behind: #c2410c; --gl-behind-bg: #ffedd5;
+    --gl-bar: #ea580c;
     --gl-missed: #b91c1c; --gl-missed-bg: #fee2e2;
     --gl-track: #e2e8f0;
 }
 html[data-theme="dark"] {
     --gl-done: #4ade80;   --gl-done-bg: rgba(74, 222, 128, 0.14);
-    --gl-on: #38bdf8;     --gl-on-bg: rgba(56, 189, 248, 0.14);
-    --gl-behind: #fbbf24; --gl-behind-bg: rgba(251, 191, 36, 0.14);
+    --gl-on: #fdba74;     --gl-on-bg: rgba(251, 146, 60, 0.14);
+    --gl-behind: #fdba74; --gl-behind-bg: rgba(251, 146, 60, 0.14);
+    --gl-bar: #fb923c;
     --gl-missed: #f87171; --gl-missed-bg: rgba(248, 113, 113, 0.14);
     --gl-track: rgba(255, 255, 255, 0.1);
 }
@@ -26,9 +28,9 @@ html[data-theme="dark"] {
 .gl-sub { font-size: 1rem; font-weight: 800; margin: 0 0 12px; color: var(--text-main); }
 
 /* Status */
-.gl-status { border-top: 4px solid var(--gl-on); }
+.gl-status { border-top: 4px solid var(--gl-bar); }
 .gl-status--done { border-top-color: var(--gl-done); }
-.gl-status--behind { border-top-color: var(--gl-behind); }
+.gl-status--behind { border-top-color: var(--gl-bar); }
 .gl-status--missed { border-top-color: var(--gl-missed); }
 .gl-status-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .gl-pill {
@@ -51,19 +53,19 @@ html[data-theme="dark"] .gl-focus i { color: #fb923c; }
 .gl-metric-num { color: var(--text-muted); white-space: nowrap; }
 .gl-metric-num strong { color: var(--text-main); }
 .gl-bar { display: block; height: 10px; border-radius: 999px; background: var(--gl-track); overflow: hidden; }
-.gl-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--gl-on); transition: width 0.4s ease; }
+.gl-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--gl-bar); transition: width 0.4s ease; }
 .gl-metric--done .gl-bar > span { background: var(--gl-done); }
-.gl-metric--behind .gl-bar > span { background: var(--gl-behind); }
+.gl-metric--behind .gl-bar > span { background: var(--gl-bar); }
 .gl-metric--missed .gl-bar > span { background: var(--gl-missed); }
 @media (prefers-reduced-motion: reduce) { .gl-bar > span { transition: none; } }
 
 .gl-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .gl-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px;
-    border-radius: 999px; border: 1px solid var(--border-color, #e2e8f0); background: transparent;
-    color: var(--text-main); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+    border-radius: 12px; border: 1.5px solid rgba(194, 65, 12, 0.45); background: transparent;
+    color: #c2410c; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
 }
-.gl-btn:hover { text-decoration: none; border-color: #cc4a00; color: var(--text-main); }
+.gl-btn:hover { text-decoration: none; border-color: #c2410c; color: #9a3412; background: rgba(234, 88, 12, 0.06); }
 .gl-btn--primary { background: #cc4a00; border-color: #cc4a00; color: #fff; }
 .gl-btn--primary:hover { background: #b34100; color: #fff; }
 .gl-btn:disabled { opacity: 0.6; cursor: default; }
@@ -99,6 +101,9 @@ html[data-theme="dark"] .gl-focus i { color: #fb923c; }
 .gl-preset span { font-size: 0.75rem; color: var(--text-muted); }
 .gl-preset.is-active, .gl-preset:hover { border-color: #cc4a00; }
 .gl-preset.is-active { box-shadow: 0 0 0 1px #cc4a00 inset; }
+.gl-preset.is-active { background: rgba(255, 106, 0, 0.08); }
+.gl-preset.is-active strong::after { content: " \2713"; color: #cc4a00; }
+html[data-theme="dark"] .gl-preset.is-active strong::after { color: #ff8a3d; }
 
 .gl-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .gl-field { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin: 0; }
@@ -136,7 +141,18 @@ html[data-theme="dark"] .gl-error { color: #f87171; }
     .gl-preset { flex-direction: row; align-items: baseline; gap: 8px; }
     .gl-fields { grid-template-columns: 1fr; gap: 10px; }
     .gl-field--date { max-width: none; }
-    .gl-cta .gl-btn { flex: 1 1 100%; }
+    /* One primary + one secondary side by side, not two stacked full-width buttons. */
+    .gl-cta { flex-wrap: nowrap; }
+    .gl-cta .gl-btn { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0 12px; }
 }
 
 /* Home "Your progress" goal row (home-individual.ftl) lives in ux-overrides.css with the other hm-* rules. */
+
+/* Touch: the whole label row is the target (the 20px checkbox alone was too small to hit). */
+@media (max-width: 767px) {
+    .gl-toggle { min-height: 44px; padding: 8px 0; align-items: center; }
+}
+
+html[data-theme="dark"] .gl-btn:not(.gl-btn--primary) { color: #fdba74; border-color: rgba(251, 146, 60, 0.5); }
+html[data-theme="dark"] .gl-btn:not(.gl-btn--primary):hover { color: #fed7aa; background: rgba(251, 146, 60, 0.1); }
+.gl-cta .gl-btn { min-height: 48px; }

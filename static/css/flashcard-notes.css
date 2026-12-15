@@ -41,7 +41,7 @@ html[data-theme="dark"] {
 .fc-note-view:focus-visible, .fc-note-inline:focus-visible { outline: 2px solid var(--fcn-accent); outline-offset: 2px; }
 .fc-note-label {
     display: inline-flex; align-items: center; gap: 6px;
-    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--fcn-label);
+    font-size: 0.75rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--fcn-label);
 }
 .fc-note-text { font-size: 0.95rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
 
@@ -82,10 +82,12 @@ html[data-theme="dark"] .fc-note-delete { color: #f87171; }
 .fcn-tools { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .fcn-search {
     flex: 1; display: flex; align-items: center; gap: 10px;
-    min-height: 44px; padding: 0 14px; border-radius: 12px;
-    border: 1px solid var(--border-color, #e2e8f0); background: var(--white, #fff); color: var(--text-muted);
+    min-height: 48px; padding: 0 14px; border-radius: 12px;
+    border: 1.5px solid var(--border-color, #e2e8f0); background: var(--white, #fff); color: var(--text-muted);
 }
-.fcn-search input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--text-main); font: inherit; }
+/* The input itself fills the 48px field (it was a 26px strip inside it — a small tap target). */
+.fcn-search input { flex: 1; min-width: 0; height: 46px; padding: 0; border: 0; outline: none; background: transparent; color: var(--text-main); font: inherit; font-size: 1rem; }
+.fcn-search:focus-within { box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18); }
 .fcn-search:focus-within { border-color: var(--fcn-accent); }
 .fcn-count { font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; }
 

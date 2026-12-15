@@ -129,16 +129,6 @@
     color: var(--an-muted);
     font-weight: 600;
 }
-.an-kpi-delta {
-    font-size: 0.74rem;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    margin-top: 2px;
-}
-.an-kpi-delta--up { color: var(--an-good); }
-.an-kpi-delta--down { color: var(--an-critical); }
 
 /* ── Chart / content cards ────────────────────────────── */
 .an-grid {
@@ -148,7 +138,6 @@
     margin-bottom: 16px;
 }
 .an-grid--2 { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
-.an-grid--wide { grid-template-columns: 1fr; }
 
 .an-card {
     background: #fff;
@@ -217,55 +206,7 @@
     justify-content: center;
     border-radius: 50%;
     background: linear-gradient(135deg, rgba(255,106,0,0.12), rgba(255,140,58,0.06));
-    color: var(--primary-orange, #ff6a00);
-}
-
-/* ── "Fix my weak spots" CTA — turns the topic-proficiency chart above it from a report
-   into an action (see home-individual.ftl / QuizController#practiceWeakSpot) ── */
-.an-weakspot-cta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 16px;
-    padding: 14px 16px;
-    background: linear-gradient(135deg, rgba(255, 106, 0, 0.06), rgba(255, 140, 58, 0.03));
-    border: 1px solid rgba(255, 106, 0, 0.16);
-    border-radius: var(--radius-lg, 14px);
-}
-.an-weakspot-cta-text {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--text-main, #1e293b);
-}
-.an-weakspot-cta-text i { color: var(--primary-orange, #ff6a00); }
-.an-weakspot-cta-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 16px;
-    background: var(--primary-gradient, linear-gradient(135deg, #cc4a00, #ff8c3a));
-    color: #ffffff;
-    font-weight: 700;
-    font-size: 0.85rem;
-    border-radius: var(--radius-md, 12px);
-    text-decoration: none;
-    white-space: nowrap;
-    box-shadow: var(--shadow-orange-sm, 0 6px 18px rgba(255, 106, 0, 0.18));
-    transition: var(--transition-smooth, all 280ms cubic-bezier(0.4, 0, 0.2, 1));
-}
-.an-weakspot-cta-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-orange-md, 0 12px 32px rgba(255, 106, 0, 0.22));
-    color: #ffffff;
-}
-@media (max-width: 480px) {
-    .an-weakspot-cta { flex-direction: column; align-items: stretch; text-align: center; }
-    .an-weakspot-cta-text { justify-content: center; }
+    color: var(--primary-orange, var(--primary-orange));
 }
 
 /* ── Radial progress rings ─────────────────────────────── */
@@ -315,41 +256,12 @@
     font-weight: 700;
     color: var(--an-muted);
 }
-
-/* ── Topic proficiency bars (strong/moderate/weak) ─────── */
-.an-topic-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 0;
-}
-.an-topic-label {
-    flex: 0 0 130px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--an-ink);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.an-topic-track {
-    flex: 1;
-    height: 9px;
-    border-radius: 999px;
-    background: var(--an-grid);
-    overflow: hidden;
-}
-.an-topic-fill { height: 100%; border-radius: 999px; }
-.an-topic-fill--strong { background: var(--an-good); }
-.an-topic-fill--moderate { background: var(--an-warning); }
-.an-topic-fill--weak { background: var(--an-critical); }
-.an-topic-pct {
-    flex: 0 0 42px;
-    text-align: right;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--an-muted);
-}
+/* No goal set (QA 2026-12-11 #12): the ring links to /goals instead of showing a made-up percentage. */
+a.an-radial-card--unset { text-decoration: none; color: inherit; }
+a.an-radial-card--unset:hover .an-radial-set, a.an-radial-card--unset:focus-visible .an-radial-set { text-decoration: underline; }
+.an-ring-value--unset { color: var(--text-muted, #64748b); font-size: 1rem; }
+.an-radial-set { margin-top: 2px; font-size: 0.75rem; font-weight: 600; color: #c2410c; }
+html[data-theme="dark"] .an-radial-set { color: #fb923c; }
 
 /* ── Heatmap ──────────────────────────────────────────── */
 /* Fixed-size square cells packed from the left (GitHub-style). The implicit columns used to
@@ -377,7 +289,7 @@
 }
 .an-heat-cell[data-level="1"] { background: #ffe0c7; }
 .an-heat-cell[data-level="2"] { background: #ffa463; }
-.an-heat-cell[data-level="3"] { background: #ff6a00; }
+.an-heat-cell[data-level="3"] { background: var(--primary-orange); }
 .an-heat-cell[data-level="4"] { background: #c2185b; }
 
 /* ── Leaderboard / list widgets ───────────────────────── */
@@ -463,7 +375,7 @@
 }
 .an-timeline-detail { font-size: 0.78rem; color: var(--an-muted); }
 .an-timeline-when {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     color: var(--an-muted);
     white-space: nowrap;
 }
@@ -495,7 +407,7 @@
     flex-shrink: 0;
 }
 .an-badge-title { font-size: 0.8rem; font-weight: 700; color: var(--an-ink); }
-.an-badge-desc { font-size: 0.72rem; color: var(--an-muted); }
+.an-badge-desc { font-size: 0.75rem; color: var(--an-muted); }
 
 /* ── AI insights panel ────────────────────────────────── */
 .an-insight {
@@ -543,7 +455,7 @@
 }
 .an-linkitem:hover { background: #eef2f7; }
 .an-linkitem-title { font-size: 0.84rem; font-weight: 700; color: var(--an-ink); }
-.an-linkitem-sub { font-size: 0.74rem; color: var(--an-muted); }
+.an-linkitem-sub { font-size: 0.75rem; color: var(--an-muted); }
 
 /* ── Responsive ───────────────────────────────────────── */
 @media (max-width: 640px) {
@@ -551,7 +463,6 @@
     .an-radial-grid { grid-template-columns: repeat(2, 1fr); }
     .an-grid, .an-grid--2 { grid-template-columns: 1fr; }
     .an-card { padding: 14px 16px; }
-    .an-topic-label { flex-basis: 90px; }
 }
 
 /* ── Insight action link ("Review <topic>" etc.) ───────────── */
@@ -574,7 +485,7 @@
     transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
 }
 .an-insight-action:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(15, 23, 42, 0.10); border-color: rgba(15, 23, 42, 0.18); color: var(--an-ink); }
-.an-insight-action:focus-visible { outline: 2.5px solid #ff6a00; outline-offset: 2px; }
+.an-insight-action:focus-visible { outline: 2.5px solid var(--primary-orange); outline-offset: 2px; }
 @media (max-width: 560px) {
     /* icon (30px) + gap (12px) = 42px: give the text the full remaining row so the action button wraps
        onto its own line underneath it, instead of the text being squeezed into a narrow column */
@@ -602,7 +513,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -651,7 +562,7 @@
 }
 .an-next-stat i { color: #ea580c; font-size: 1.1rem; margin-bottom: 2px; }
 .an-next-stat strong { font-size: 1.6rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; color: var(--an-ink); }
-.an-next-stat span { font-size: 0.74rem; font-weight: 700; color: var(--an-muted); }
+.an-next-stat span { font-size: 0.75rem; font-weight: 700; color: var(--an-muted); }
 @media (max-width: 560px) {
     .an-next { padding: 18px; }
     .an-next-stats { width: 100%; }
@@ -677,7 +588,7 @@
     display: grid;
     place-items: center;
     font-size: 1.35rem;
-    color: #ff6a00;
+    color: var(--primary-orange);
     background: rgba(255, 106, 0, 0.1);
 }
 
@@ -688,22 +599,24 @@
     padding: 22px 24px;
     border-radius: 20px;
     background:
-        linear-gradient(90deg, #ff6a00, #ff3d81 55%, #7c3aed) top / 100% 3px no-repeat,
+        linear-gradient(90deg, var(--primary-orange), #ff3d81 55%, #7c3aed) top / 100% 3px no-repeat,
         radial-gradient(ellipse 60% 120% at 100% 0%, rgba(124, 58, 237, 0.07), transparent 60%),
         #ffffff;
     border: 1px solid rgba(124, 58, 237, 0.12);
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 16px 36px rgba(124, 58, 237, 0.08), 0 6px 14px rgba(255, 106, 0, 0.06);
 }
 .gs-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
-.gs-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #ea580c; }
+.gs-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #ea580c; }
 .gs-title { margin: 4px 0 0; font-size: 1.2rem; font-weight: 900; letter-spacing: -0.02em; color: #0f172a; }
 .gs-progress { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 160px; }
 .gs-progress-text { font-size: 0.82rem; color: #64748b; }
 .gs-progress-text strong { color: #0f172a; font-weight: 900; }
 .gs-progress-track { display: block; width: 160px; height: 8px; border-radius: 999px; background: rgba(15, 23, 42, 0.07); overflow: hidden; }
-.gs-progress-fill { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff6a00, #ff3d81); transition: width 600ms ease; }
+.gs-progress-fill { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--primary-orange), #ff3d81); transition: width 600ms ease; }
 
 .gs-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.gs-steps--single { grid-template-columns: 1fr; }
+.gs-steps--single .gs-step--done { display: none; }
 .gs-step {
     display: grid;
     grid-template-columns: 40px minmax(0, 1fr) auto;
@@ -753,7 +666,7 @@
 
 :root[data-theme="dark"] .gs-card {
     background:
-        linear-gradient(90deg, #ff6a00, #ff3d81 55%, #7c3aed) top / 100% 3px no-repeat,
+        linear-gradient(90deg, var(--primary-orange), #ff3d81 55%, #7c3aed) top / 100% 3px no-repeat,
         radial-gradient(ellipse 60% 120% at 100% 0%, rgba(124, 58, 237, 0.16), transparent 60%),
         var(--white, #1a2332);
     border-color: rgba(255, 255, 255, 0.08);
@@ -786,31 +699,85 @@
 @media (max-width: 575.98px) { .iv-dash-cta { display: none; } }
 
 /* ── Learner home: "Your assignments" (home-individual.ftl) — what's due and results that are out ── */
-.an-asg { margin: 0 0 18px; padding: 18px; border-radius: 20px; background: #fff; border: 1.5px solid rgba(8, 145, 178, 0.28);
-    box-shadow: 0 12px 30px -20px rgba(8, 145, 178, 0.6); }
+.an-asg { margin: 0 0 18px; padding: 18px; border-radius: 20px; background: #fff; border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 24px -18px rgba(15, 23, 42, 0.25); }
 .an-asg-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
 .an-asg-ico { width: 36px; height: 36px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center;
-    background: linear-gradient(135deg, #0891b2, #22d3ee); color: #fff; }
+    background: rgba(255, 106, 0, 0.12); color: #c2410c; }
 .an-asg-title { margin: 0; font-size: 1.1rem; font-weight: 900; color: #0f172a; }
-.an-asg-all { margin-left: auto; font-size: 0.88rem; font-weight: 700; color: #0e7490; text-decoration: none; white-space: nowrap; }
+.an-asg-all { margin-left: auto; font-size: 0.88rem; font-weight: 700; color: #c2410c; text-decoration: none; white-space: nowrap; }
 .an-asg-next { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; text-decoration: none;
-    background: linear-gradient(120deg, rgba(8, 145, 178, 0.1), rgba(34, 211, 238, 0.06)); border: 1px solid rgba(8, 145, 178, 0.25); }
+    background: rgba(255, 106, 0, 0.06); border: 1px solid rgba(255, 106, 0, 0.22); }
 .an-asg-next-main { display: grid; gap: 2px; min-width: 0; flex: 1; }
 .an-asg-next-main strong { color: #0f172a; font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .an-asg-next-main small { color: #475569; font-size: 0.82rem; }
 .an-asg-cta { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
-    background: #0891b2; color: #fff; font-weight: 800; font-size: 0.88rem; }
+    background: #c2410c; color: #fff; font-weight: 800; font-size: 0.88rem; }
 .an-asg-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .an-asg-stat { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #f1f5f9;
     color: #334155; font-size: 0.85rem; text-decoration: none; }
 .an-asg-stat strong { font-weight: 900; color: #0f172a; }
-.an-asg-stat--todo { background: rgba(8, 145, 178, 0.12); color: #0e7490; }
+.an-asg-stat--todo { background: rgba(255, 106, 0, 0.1); color: #c2410c; }
 .an-asg-stat--ready { background: rgba(22, 163, 74, 0.12); color: #15803d; font-weight: 700; }
 .an-asg-stat--ready strong { color: #15803d; }
-:root[data-theme="dark"] .an-asg { background: #1a2332; border-color: rgba(34, 211, 238, 0.3); }
+:root[data-theme="dark"] .an-asg { background: #1a2332; border-color: rgba(148, 163, 184, 0.18); }
+:root[data-theme="dark"] .an-asg-ico { background: rgba(255, 138, 61, 0.16); color: #fdba74; }
+:root[data-theme="dark"] .an-asg-next { background: rgba(255, 138, 61, 0.08); border-color: rgba(255, 138, 61, 0.25); }
 :root[data-theme="dark"] .an-asg-title, :root[data-theme="dark"] .an-asg-next-main strong, :root[data-theme="dark"] .an-asg-stat strong { color: #f1f5f9; }
 :root[data-theme="dark"] .an-asg-next-main small { color: #94a3b8; }
-:root[data-theme="dark"] .an-asg-all { color: #67e8f9; }
+:root[data-theme="dark"] .an-asg-all { color: #fdba74; }
 :root[data-theme="dark"] .an-asg-stat { background: #111827; color: #cbd5e1; }
-:root[data-theme="dark"] .an-asg-stat--todo { background: rgba(34, 211, 238, 0.12); color: #67e8f9; }
+:root[data-theme="dark"] .an-asg-stat--todo { background: rgba(255, 138, 61, 0.12); color: #fdba74; }
 :root[data-theme="dark"] .an-asg-stat--ready, :root[data-theme="dark"] .an-asg-stat--ready strong { background: rgba(74, 222, 128, 0.12); color: #86efac; }
+
+/* ── Learner home, trimmed (2026-12-08) ─────────────────────────────────────────────────────────
+   One focal card (the interview hero), then one quiet list (review due + continue), with Level,
+   progress and the Question of the day in the right rail so both columns end near each other.
+   Selectors carry .an-root so they outrank app-shell.css / ux-overrides.css, which load later. */
+
+/* Wide screens: the rail now holds three cards and is taller than a laptop screen, so it scrolls
+   with the page instead of sticking (a sticky rail that tall hides its own bottom). In the rail the
+   question's options stack in one column. */
+/* One stacked column (phones, tablets, or no rail): hero, assignments, the list and today's
+   question first, then progress, then the browse sections (quick actions, courses, activity).
+   (Before the wide-screen block so its rail order wins there.) */
+.an-root .hm-layout .hm-side > .hm-progress { order: 1; }
+.an-root .hm-layout .hm-later { order: 2; }
+@media (min-width: 1200px) {
+    .an-root .hm-layout--split > .hm-side { position: static; }
+    .an-root .hm-layout--split > .hm-side > .hm-progress { order: 0; }
+}
+.an-root .hm-side .dq-opts { grid-template-columns: 1fr; }
+
+/* Get started in the learner's main column: one step per row. Two columns beside a rail squeezed
+   each step's text into a ~60px strip next to its button. */
+.an-root .hm-main .gs-steps { grid-template-columns: 1fr; }
+
+/* Review due, as a row in the list: the count is the title, "Review" a quiet orange label. */
+.an-root .hm-row--review .hm-row-ico { background: rgba(255, 106, 0, 0.12); color: #ea580c; }
+.an-root .hm-row-due { flex: none; font-size: 0.8rem; font-weight: 800; color: #c2410c; }
+:root[data-theme="dark"] .an-root .hm-row-due { color: #fdba74; }
+@media (max-width: 420px) { .an-root .hm-row-due { display: none; } }
+
+/* Level, as a row inside "Your progress" (sections/xp-level.ftl with xpCompact). */
+.an-root .hm-xp .hm-xp-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.an-root .hm-xp .hm-xp-next { margin-left: 6px; font-size: 0.75rem; color: var(--text-muted); }
+.an-root .hm-xp .hm-xp-bar { height: 5px; }
+
+/* "See full progress": a 44px tap target (was 40px). */
+.an-root .hm-more-btn { min-height: 44px; }
+
+/* Quick-action tiles and course icons: brand orange tints instead of sky blue / violet / amber
+   (pink is the brand gradient's other end). */
+.an-root .hm-quick .hm-qa--fc { --qa: #ea580c; --qa-bg: rgba(255, 106, 0, 0.10); }
+.an-root .hm-quick .hm-qa--qz { --qa: #c2410c; --qa-bg: rgba(194, 65, 12, 0.10); }
+.an-root .hm-quick .hm-qa--iv { --qa: #db2777; --qa-bg: rgba(225, 29, 107, 0.09); }
+.an-root .hm-quick .hm-qa--ct { --qa: #d97706; --qa-bg: rgba(245, 158, 11, 0.12); }
+:root[data-theme="dark"] .an-root .hm-quick .hm-qa--fc { --qa: #fdba74; --qa-bg: rgba(255, 106, 0, 0.16); }
+:root[data-theme="dark"] .an-root .hm-quick .hm-qa--qz { --qa: #fb923c; --qa-bg: rgba(251, 146, 60, 0.14); }
+:root[data-theme="dark"] .an-root .hm-quick .hm-qa--iv { --qa: #f9a8d4; --qa-bg: rgba(225, 29, 107, 0.16); }
+:root[data-theme="dark"] .an-root .hm-quick .hm-qa--ct { --qa: #fcd34d; --qa-bg: rgba(245, 158, 11, 0.16); }
+.an-root .hm-course .hm-course-ico { background: rgba(194, 65, 12, 0.10); color: #c2410c; }
+.an-root .hm-course .hm-course-ico--fc { background: rgba(255, 106, 0, 0.10); color: var(--primary-orange); }
+:root[data-theme="dark"] .an-root .hm-course .hm-course-ico { background: rgba(251, 146, 60, 0.14); color: #fb923c; }
+:root[data-theme="dark"] .an-root .hm-course .hm-course-ico--fc { background: rgba(255, 106, 0, 0.16); color: #fdba74; }

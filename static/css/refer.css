@@ -47,13 +47,26 @@
 .refer-copy-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-orange-sm, 0 4px 14px rgba(255,106,0,0.24)); }
 .refer-copy-btn:active { transform: translateY(0); }
 .refer-code-sub { margin-top: 12px; font-size: var(--text-sm); color: var(--text-muted); }
-
-.refer-stat-card {
-    margin-top: 28px;
-    background: var(--white);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-xs);
-    padding: 24px;
-}
-.refer-stat-num { font-size: 2.4rem; font-weight: 800; color: var(--primary-orange); }
+.refer-stat-num { font-size: 2.4rem; font-weight: 800; color: #c2410c; line-height: 1.1; }
 .refer-stat-label { color: var(--text-muted); font-size: var(--text-sm); }
+
+/* ── 2026-12-09: full-width invite link, and the reward programmes as one card with sections ── */
+.refer-code-label { display: block; }
+.refer-link-row { flex-wrap: wrap; }
+.refer-link-input { flex: 1 1 100%; width: 100%; min-width: 0; min-height: 48px; font-size: 0.95rem; border-radius: 12px; }
+.refer-copy-btn { flex: 1 1 100%; min-height: 48px; border-radius: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+@media (min-width: 600px) {
+    .refer-link-input { flex: 1 1 0; }
+    .refer-copy-btn { flex: 0 0 auto; padding: 0 22px; }
+}
+.refer-rewards { padding: 0; margin-top: 24px; text-align: center; overflow: hidden; }
+.refer-reward { padding: 22px 24px; }
+.refer-reward + .refer-reward { border-top: 1px solid var(--border-color, #e2e8f0); }
+.refer-reward h2.refer-code-label { margin: 0 0 6px; }
+.refer-reward-text { color: var(--text-muted); margin: 0 auto; max-width: 560px; font-size: 0.95rem; }
+.refer-earned-num { font-size: 1.8rem; font-weight: 800; color: var(--text-main); line-height: 1.2; }
+:root[data-theme="dark"] .refer-stat-num { color: #fdba74; }
+:root[data-theme="dark"] .refer-reward + .refer-reward { border-top-color: rgba(148, 163, 184, 0.16); }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .refer-stat-num { color: #fdba74; }
+}

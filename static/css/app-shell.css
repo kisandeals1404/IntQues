@@ -58,7 +58,8 @@ html[data-auth] body:not(.admin-body) .footer-section .footer-bottom p {
     font-size: 0.8rem;
     color: var(--text-muted, #64748b);
 }
-html[data-auth] body:not(.admin-body) .footer-section .footer-bottom-links { gap: 16px; }
+html[data-auth] body:not(.admin-body) .footer-section .footer-bottom-links { gap: 8px 16px; flex-wrap: wrap; justify-content: center; }
+html[data-auth] body:not(.admin-body) .footer-section .footer-bottom-links .footer-auth-link { font-weight: 600; }
 html[data-auth] body:not(.admin-body) .footer-section .footer-bottom-links a {
     font-size: 0.8rem;
     color: var(--text-muted, #64748b);
@@ -276,7 +277,7 @@ html[data-theme][data-theme] body:not(.admin-body) :is(.qz-list-hero, .fc-list-h
         font-size: 0.8rem;
         line-height: 1.35;
         display: -webkit-box;
-        -webkit-line-clamp: 1;
+        -webkit-line-clamp: 2; /* 1 line cut "Plans & Credits", "Refer & Earn"… mid-sentence at 375px */
         -webkit-box-orient: vertical;
         overflow: hidden;
     }
@@ -291,7 +292,7 @@ html[data-theme][data-theme] body:not(.admin-body) :is(.qz-list-hero, .fc-list-h
     }
     /* The profile row's pill just repeated the name already shown in the header above. */
     html[data-theme][data-theme] body:not(.admin-body) .ac-hub-grid .ac-hub-pill.slate { display: none; }
-    html[data-theme][data-theme] body:not(.admin-body) .ac-hub-grid .ac-hub-pill { font-size: 0.7rem; padding: 3px 8px; }
+    html[data-theme][data-theme] body:not(.admin-body) .ac-hub-grid .ac-hub-pill { font-size: 0.75rem; padding: 3px 8px; }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────────────────
@@ -323,10 +324,6 @@ body:not(.admin-body) .iv-history .pr-section-title { margin-top: 24px; }
     html[data-theme][data-theme] body:not(.admin-body) .account-hero #account-title {
         grid-column: 2; grid-row: 1; margin: 0 !important; font-size: 1.2rem; text-align: left;
     }
-    html[data-theme][data-theme] body:not(.admin-body) .account-hero .account-actions {
-        grid-column: 1 / -1; margin: 8px 0 0; justify-content: stretch;
-    }
-    html[data-theme][data-theme] body:not(.admin-body) .account-hero .account-actions .btn { min-height: 44px; padding-top: 8px; padding-bottom: 8px; font-size: 0.92rem; flex: 1; }
 }
 
 /* Phone fixes found in review: the hub arrow is absolutely positioned by an earlier layer
@@ -405,12 +402,11 @@ html[data-auth] body:not(.admin-body) .an-empty > div {
    • The 3 AI-interview steps sit right above the 5-step "How it works": tighter rows.
    ───────────────────────────────────────────────────────────────────────────────────────── */
 @media (max-width: 767px) {
-    html:not([data-auth]) .cmp-section { display: none; }
     html:not([data-auth]) .aiv-cmp { font-size: 0.84rem; }
     html:not([data-auth]) .aiv-cmp :is(th, td) { padding: 8px 6px; }
-    html:not([data-auth]) .aiv-cmp td { width: 46px; padding-left: 2px; padding-right: 2px; }
-    html:not([data-auth]) .aiv-cmp thead th { font-size: 0.62rem; letter-spacing: 0.02em; line-height: 1.2; padding-left: 2px; padding-right: 2px; }
-    html:not([data-auth]) .aiv-cmp .aiv-maybe { font-size: 0.66rem; line-height: 1.2; display: inline-block; }
+    html:not([data-auth]) .aiv-cmp td { width: 84px; min-width: 84px; padding-left: 2px; padding-right: 2px; }
+    html:not([data-auth]) .aiv-cmp thead th { font-size: 0.75rem; letter-spacing: 0.02em; line-height: 1.2; padding-left: 2px; padding-right: 2px; }
+    html:not([data-auth]) .aiv-cmp .aiv-maybe { font-size: 0.75rem; line-height: 1.2; display: inline-block; }
     html:not([data-auth]) .aiv-why { padding: 14px 12px; }
     html:not([data-auth]) .aiv-cmp tbody th { line-height: 1.35; }
     html:not([data-auth]) .aiv-steps { gap: 8px; }
@@ -461,14 +457,14 @@ a.hm-more-btn:hover { text-decoration: none; }
    ───────────────────────────────────────────────────────────────────────────────────────── */
 .hm-date {
     display: block; min-height: 1em; margin-bottom: 2px;
-    font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
     color: var(--text-muted);
 }
 
 /* Quick actions */
 .hm-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 var(--as-gap); }
 .hm-qa {
-    --qa: #ff6a00; --qa-bg: rgba(255, 106, 0, .1);
+    --qa: var(--primary-orange); --qa-bg: rgba(255, 106, 0, .1);
     display: flex; align-items: center; gap: 10px; min-width: 0;
     padding: 12px; border-radius: var(--as-radius); text-decoration: none;
     background: var(--white); border: 1px solid var(--border-color); color: var(--text-main);
@@ -488,7 +484,7 @@ a.hm-more-btn:hover { text-decoration: none; }
 }
 .hm-qa-text { display: flex; flex-direction: column; min-width: 0; }
 .hm-qa-text strong { font-size: .88rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hm-qa-text span { font-size: .74rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hm-qa-text span { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Your courses */
 .hm-courses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -504,10 +500,10 @@ a.hm-more-btn:hover { text-decoration: none; }
     display: flex; align-items: center; justify-content: center; font-size: .85rem;
     background: rgba(14, 165, 233, .12); color: #0284c7;
 }
-.hm-course-ico--fc { background: rgba(255, 106, 0, .1); color: #ff6a00; }
+.hm-course-ico--fc { background: rgba(255, 106, 0, .1); color: var(--primary-orange); }
 .hm-course-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .hm-course-name strong { font-size: .9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: capitalize; }
-.hm-course-name span { font-size: .74rem; color: var(--text-muted); }
+.hm-course-name span { font-size: 0.75rem; color: var(--text-muted); }
 .hm-course-pct { font-size: .95rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .hm-bar { display: block; height: 6px; border-radius: 99px; background: var(--surface-subtle, #f1f5f9); overflow: hidden; }
 .hm-bar > span { display: block; height: 100%; min-width: 4px; border-radius: inherit; background: linear-gradient(90deg, #ff8a00, #e52e71); }
@@ -538,13 +534,9 @@ a.hm-more-btn:hover { text-decoration: none; }
     display: flex; align-items: center; justify-content: center;
     background: var(--surface-subtle, #f1f5f9); color: #fff; font-size: .7rem;
 }
-.hm-day--l1 .hm-day-dot { background: #fdba74; }
-.hm-day--l2 .hm-day-dot { background: #fb923c; }
-.hm-day--l3 .hm-day-dot { background: #f97316; }
-.hm-day--l4 .hm-day-dot { background: linear-gradient(135deg, #ff8a00, #e52e71); }
 .hm-day.is-today .hm-day-dot { box-shadow: 0 0 0 2px var(--white), 0 0 0 4px rgba(255, 106, 0, .45); }
-.hm-day-lbl { font-size: .68rem; font-weight: 700; color: var(--text-muted); }
-.hm-day.is-today .hm-day-lbl { color: #ff6a00; }
+.hm-day-lbl { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+.hm-day.is-today .hm-day-lbl { color: var(--primary-orange); }
 .hm-week-sum { margin: 8px 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); font-size: .8rem; color: var(--text-muted); }
 .hm-week-sum strong { color: var(--text-main); }
 
@@ -553,7 +545,7 @@ a.hm-more-btn:hover { text-decoration: none; }
     .hm-quick { gap: 6px; }
     .hm-qa { flex-direction: column; gap: 6px; padding: 10px 4px; text-align: center; }
     .hm-qa-text { align-items: center; width: 100%; }
-    .hm-qa-text strong { font-size: .74rem; font-weight: 700; }
+    .hm-qa-text strong { font-size: 0.75rem; font-weight: 700; }
     .hm-qa-text span { display: none; }
     .hm-courses { grid-template-columns: 1fr; gap: 8px; }
     .hm-course { gap: 10px; padding: 12px; }
@@ -621,13 +613,13 @@ html[data-theme][data-theme] body:not(.admin-body) .lbrd-list > .lbrd-item {
 }
 html[data-theme][data-theme] body:not(.admin-body) .lbrd-list > .lbrd-item + .lbrd-item { border-top: 1px solid var(--as-hair); }
 html[data-theme][data-theme] body:not(.admin-body) .lbrd-list > .lbrd-item--me {
-    box-shadow: inset 3px 0 0 var(--primary-orange, #ff6a00); background: rgba(255, 106, 0, .06);
+    box-shadow: inset 3px 0 0 var(--primary-orange, var(--primary-orange)); background: rgba(255, 106, 0, .06);
 }
 .lbrd-list .lbrd-rank { width: 32px; height: 32px; font-size: .85rem; }
 .lbrd-list .lbrd-name { font-size: .92rem; }
 .lbrd-list .lbrd-meta { font-size: .76rem; margin-top: 0; }
 .lbrd-list .lbrd-points { font-size: 1rem; display: flex; align-items: baseline; gap: 4px; }
-.lbrd-list .lbrd-points span { display: inline; font-size: .68rem; }
+.lbrd-list .lbrd-points span { display: inline; font-size: 0.75rem; }
 
 /* Account hub on tablets/desktop: Sign Out is a slim full-width row under the grid instead of a
    card as big as Profile or Plans. The "My account" eyebrow repeated the page's purpose. */
@@ -690,37 +682,18 @@ html[data-auth] body:not(.admin-body) :is(.dash-title, .admin-title)::after { di
     html[data-auth] body:not(.admin-body) :is(.ach-page, .cert-page) { padding-top: 76px; }
 }
 
-/* Search results: each group is one list card (hairline dividers), with a result count. */
-.search-section-count {
-    display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 20px; padding: 0 6px;
-    margin-left: 4px; border-radius: 999px; background: var(--surface-subtle, #f1f5f9); color: var(--text-muted);
-    font-size: .72rem; font-weight: 700;
-}
-html[data-theme][data-theme] body:not(.admin-body) .search-results-list {
-    display: flex; flex-direction: column; gap: 0 !important; background: var(--white);
-    border: 1px solid var(--border-color); border-radius: var(--as-radius); overflow: hidden;
-}
-html[data-theme][data-theme] body:not(.admin-body) .search-results-list > .search-result-item {
-    border: 0 !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important;
-}
-html[data-theme][data-theme] body:not(.admin-body) .search-results-list > .search-result-item + .search-result-item { border-top: 1px solid var(--as-hair) !important; }
-html[data-theme][data-theme] body:not(.admin-body) .search-results-list > .search-result-item:hover { background: var(--surface-subtle, #f8fafc); transform: none; }
-
 /* Progress › Learning heatmap: grid + legend on the left, the three numbers it adds up to on the right. */
 .an-heat-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; }
-.an-heat-legend { display: flex; align-items: center; gap: 4px; margin-top: 6px; font-size: .72rem; color: var(--text-muted); }
+.an-heat-legend { display: flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 0.75rem; color: var(--text-muted); }
 .an-heat-legend .an-heat-cell { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
 .an-heat-legend .an-heat-cell:first-of-type { margin-left: 4px; }
 .an-heat-legend .an-heat-cell:last-of-type { margin-right: 4px; }
 .an-heat-stats { display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 0; }
-.an-heat-stats dt { font-size: .74rem; font-weight: 600; color: var(--text-muted); }
+.an-heat-stats dt { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
 .an-heat-stats dd { margin: 2px 0 0; font-size: 1.6rem; font-weight: 900; line-height: 1.1; color: var(--text-main); }
 .an-heat-stats dd small { font-size: .78rem; font-weight: 600; color: var(--text-muted); }
 
 /* Refer: "0 friends joined" was a 130px card of its own; now a slim one-line stat. */
-html[data-auth] .refer-stat-card { display: flex; align-items: baseline; justify-content: center; gap: 10px; padding: 14px 18px; }
-html[data-auth] .refer-stat-card .refer-stat-num { font-size: 1.6rem; line-height: 1; }
-html[data-auth] .refer-stat-card .refer-stat-label { margin: 0; }
 @media (min-width: 992px) { html[data-auth] .refer-page { padding-top: 76px; } }
 
 /* Pricing: 72px top + 72px bottom on every section put ~150px of blank page between plans,
@@ -786,7 +759,6 @@ html[data-theme][data-theme] body:not(.admin-body) :is(#mycPanelFlashcards, #myc
 /* Pro paywall: the "Best value" ribbon sat in the plan card's grid flow, so the selected plan's
    name column was squeezed and its text no longer lined up with the 1-month card. */
 .qsub-plan { position: relative; }
-.qsub-plan > .qsub-plan-popular { position: absolute !important; top: -11px; left: 50%; transform: translateX(-50%); margin: 0 !important; white-space: nowrap; }
 .qsub-plan > .iq-save-badge { grid-column: 2 / -1; justify-self: start; }
 
 /* Resume builder: "Save" is the secondary action next to "Save & Preview" — outlined, not a
@@ -840,5 +812,215 @@ html[data-theme][data-theme] body:not(.admin-body) a.qlb-back:hover { color: var
     .iv-delivery-stats { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
     .iv-delivery-stats .iv-stat { padding: 10px 8px; min-width: 0; }
     .iv-delivery-stats .iv-stat-val { font-size: 1.3rem; }
-    .iv-delivery-stats .iv-stat-label { font-size: .7rem; line-height: 1.3; }
+    .iv-delivery-stats .iv-stat-label { font-size: 0.75rem; line-height: 1.3; }
+}
+
+/* ── Course catalogs, phones & tablets (review 2026-11-17) ──────────────────────────────────────
+   Phones: each course is one ~76px row — name and chips on the left, a round arrow on the right —
+   so 6–7 courses fit a screen instead of 2–3. The whole row is still the tap target (.of-card-link);
+   the arrow is the same "Study {course}" link, its text kept for screen readers. Description hidden.
+   Tablets (768–991px): three across with a short banner instead of two full 16:9 images. */
+@media (max-width: 767px) {
+    html[data-theme][data-theme] body:not(.admin-body) .of-list--compact:not(.list-view) .of-card-body {
+        flex-direction: row; align-items: center; gap: 12px; padding: 12px 12px 12px 16px;
+    }
+    html[data-theme][data-theme] body:not(.admin-body) .of-list--compact:not(.list-view) .of-card-main { min-width: 0; gap: 6px; }
+    html[data-theme][data-theme] body:not(.admin-body) .of-list--compact:not(.list-view) .of-name { order: -1; margin: 0; font-size: 1rem; line-height: 1.3; }
+    html[data-theme][data-theme] body:not(.admin-body) .of-list--compact:not(.list-view) :is(.qz-card-desc, .of-desc, .of-topics) { display: none; }
+    html[data-theme][data-theme] body:not(.admin-body) .of-list--compact:not(.list-view) .of-card-footer {
+        flex: 0 0 auto; margin: 0; padding: 0; border: 0; display: flex; align-items: center; gap: 10px;
+    }
+    html[data-theme][data-theme] body:not(.admin-body) .of-list--compact:not(.list-view) .of-card-footer > :not(.of-btn-enroll):not(.fc-course-progress-wrap) { display: none; }
+    html[data-theme][data-theme] body:not(.admin-body) .of-list--compact:not(.list-view) .fc-course-progress-wrap { width: 56px; }
+    html[data-theme][data-theme] body:not(.admin-body) .of-list--compact:not(.list-view) .of-btn-enroll {
+        width: 44px !important; height: 44px; min-height: 44px; padding: 0 !important; border-radius: 50% !important;
+        display: inline-flex; align-items: center; justify-content: center; align-self: center !important;
+    }
+    html[data-theme][data-theme] body:not(.admin-body) .of-list--compact:not(.list-view) .of-btn-enroll > span {
+        position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+    html[data-theme][data-theme] body:not(.admin-body) .of-list--compact:not(.list-view) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    html[data-theme][data-theme] body:not(.admin-body) .of-list--compact:not(.list-view) .of-thumb { aspect-ratio: auto; height: 96px; }
+    html[data-theme][data-theme] body:not(.admin-body) .of-list--compact:not(.list-view) .of-thumb-course-name { display: none; }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────────────
+   Header "AI Video Interview" pill — readable in every state (owner bug 2026-12-08).
+   ux-overrides.css §11 gives every nav link a pale hover fill with !important, which beat the pill's
+   own (non-important) gradient hover, while the pill's hover/active text rule turned the text white:
+   white text and icon on a pale pink pill, plus the generic orange hover underline. One look now in
+   every state: a light orange tint with dark orange #c2410c text and icon (about 5:1); hover, focus
+   and the current page only deepen the tint. No white text, no underline.
+   ───────────────────────────────────────────────────────────────────────────────────────── */
+html[data-theme][data-theme] body:not(.admin-body) .navbar .navbar-nav .nav-link.nav-link--iv,
+html[data-theme][data-theme] body:not(.admin-body) .navbar .navbar-nav .nav-link.nav-link--iv:hover,
+html[data-theme][data-theme] body:not(.admin-body) .navbar .navbar-nav .nav-link.nav-link--iv:focus,
+html[data-theme][data-theme] body:not(.admin-body) .navbar .navbar-nav .nav-link.nav-link--iv.active {
+    color: #c2410c !important;
+    background: rgba(255, 106, 0, 0.10) !important;
+    box-shadow: inset 0 0 0 1px rgba(194, 65, 12, 0.22);
+    opacity: 1;
+    transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+html[data-theme][data-theme] body:not(.admin-body) .navbar .navbar-nav .nav-link.nav-link--iv:hover,
+html[data-theme][data-theme] body:not(.admin-body) .navbar .navbar-nav .nav-link.nav-link--iv:focus-visible {
+    background: rgba(255, 106, 0, 0.16) !important;
+    box-shadow: inset 0 0 0 1px rgba(194, 65, 12, 0.38);
+}
+html[data-theme][data-theme] body:not(.admin-body) .navbar .navbar-nav .nav-link.nav-link--iv.active {
+    background: rgba(255, 106, 0, 0.18) !important;
+    box-shadow: inset 0 0 0 1.5px rgba(194, 65, 12, 0.55);
+}
+html[data-theme][data-theme] body:not(.admin-body) .navbar .navbar-nav .nav-link.nav-link--iv i { color: #c2410c !important; }
+html[data-theme][data-theme] body:not(.admin-body) .navbar .navbar-nav .nav-link.nav-link--iv::after { display: none; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .navbar .navbar-nav .nav-link.nav-link--iv,
+html[data-theme="dark"][data-theme] body:not(.admin-body) .navbar .navbar-nav .nav-link.nav-link--iv:hover,
+html[data-theme="dark"][data-theme] body:not(.admin-body) .navbar .navbar-nav .nav-link.nav-link--iv:focus,
+html[data-theme="dark"][data-theme] body:not(.admin-body) .navbar .navbar-nav .nav-link.nav-link--iv.active {
+    color: #fdba74 !important;
+    background: rgba(255, 138, 61, 0.12) !important;
+    box-shadow: inset 0 0 0 1px rgba(253, 186, 116, 0.28);
+}
+html[data-theme="dark"][data-theme] body:not(.admin-body) .navbar .navbar-nav .nav-link.nav-link--iv:hover,
+html[data-theme="dark"][data-theme] body:not(.admin-body) .navbar .navbar-nav .nav-link.nav-link--iv:focus-visible { background: rgba(255, 138, 61, 0.20) !important; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .navbar .navbar-nav .nav-link.nav-link--iv.active {
+    background: rgba(255, 138, 61, 0.22) !important;
+    box-shadow: inset 0 0 0 1.5px rgba(253, 186, 116, 0.55);
+}
+html[data-theme="dark"][data-theme] body:not(.admin-body) .navbar .navbar-nav .nav-link.nav-link--iv i { color: #fdba74 !important; }
+
+/* ─────────────────────────────────────────────────────────────────────────────────────────
+   Desktop header: one focal accent (UX review 2026-12-08).
+   The AI Video Interview pill is the header's one accent. The credits chip is a quiet neutral
+   outline and Go Pro a plain text link with a small crown (both still one click away), and the
+   brand gradient line under the bar is toned down so it no longer competes.
+   ───────────────────────────────────────────────────────────────────────────────────────── */
+html[data-theme][data-theme] body:not(.admin-body) .nav-wallet-chip {
+    background: transparent;
+    border-color: rgba(15, 23, 42, 0.14);
+    color: #334155;
+    font-weight: 700;
+}
+html[data-theme][data-theme] body:not(.admin-body) .nav-wallet-chip i { color: #64748b; }
+html[data-theme][data-theme] body:not(.admin-body) .nav-wallet-chip:hover {
+    background: rgba(15, 23, 42, 0.04);
+    border-color: rgba(15, 23, 42, 0.26);
+    color: #0f172a;
+}
+html[data-theme="dark"][data-theme] body:not(.admin-body) .nav-wallet-chip { border-color: rgba(255, 255, 255, 0.16); color: #e2e8f0; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .nav-wallet-chip i { color: #94a3b8; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .nav-wallet-chip:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.28); color: #fff; }
+
+html[data-theme][data-theme] body:not(.admin-body) .nav-gopro-btn {
+    min-height: 38px; padding: 0 8px; gap: 6px;
+    background: none; box-shadow: none;
+    color: #334155; font-weight: 700;
+}
+html[data-theme][data-theme] body:not(.admin-body) .nav-gopro-btn i { color: #7c3aed; font-size: 0.8rem; }
+html[data-theme][data-theme] body:not(.admin-body) .nav-gopro-btn:hover {
+    transform: none; box-shadow: none;
+    color: #6d28d9; text-decoration: underline; text-underline-offset: 3px;
+}
+html[data-theme="dark"][data-theme] body:not(.admin-body) .nav-gopro-btn { color: #e2e8f0; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .nav-gopro-btn i { color: #c4b5fd; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .nav-gopro-btn:hover { color: #ddd6fe; }
+
+html body:not(.admin-body) .navbar::after { opacity: 0.35; height: 1px; }
+
+/* ─────────────────────────────────────────────────────────────────────────────────────────
+   Phone header: real 44×44 tap targets, one look for the icon buttons in both themes.
+   The credits chip (was a 34px-tall box) and the ⋮ button (was 32px wide) now measure 44px
+   themselves; the chip keeps its slim look through a transparent top/bottom border with the
+   outline drawn inside it. The hamburger had a box in light mode only and the bell one in dark
+   mode only: both are plain borderless icon buttons now, in either theme.
+   ───────────────────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 991.98px) {
+    html[data-theme][data-theme] body:not(.admin-body) .nav-hamburger {
+        width: 44px; height: 44px; margin-right: 0;
+        border: 0; border-radius: 10px; background: transparent;
+    }
+    html[data-theme][data-theme] body:not(.admin-body) .nav-hamburger:hover { background: rgba(15, 23, 42, 0.05); }
+    html[data-theme="dark"][data-theme] body:not(.admin-body) .nav-hamburger:hover { background: rgba(255, 255, 255, 0.06); }
+    html[data-theme][data-theme] body:not(.admin-body) .navbar .navbar-brand { margin-left: 6px; }
+    html[data-theme][data-theme] body:not(.admin-body) .nav-mobile-notif .nav-notif-toggle { border: 0; background: transparent; }
+    html[data-theme][data-theme] body:not(.admin-body) .nav-mobile-notif .nav-notif-toggle:hover { background: rgba(255, 106, 0, 0.06); }
+
+    html[data-theme][data-theme] body:not(.admin-body) .nav-wallet-chip.nav-wallet-chip--mobile {
+        box-sizing: border-box;
+        min-height: 44px;
+        border: 5px solid transparent; border-left-width: 0; border-right-width: 0;
+        background-clip: padding-box;
+        box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.16);
+    }
+    html[data-theme="dark"][data-theme] body:not(.admin-body) .nav-wallet-chip.nav-wallet-chip--mobile {
+        border-color: transparent;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+    html[data-theme][data-theme] body:not(.admin-body) .nav-mobile-more-toggle { width: 44px; height: 44px; margin-right: -6px; }
+}
+/* 360–400px phones: the extra width for the ⋮ button comes from the chip's icon ("10 credits" says it). */
+@media (max-width: 400px) {
+    html[data-theme][data-theme] body:not(.admin-body) .nav-wallet-chip.nav-wallet-chip--mobile { padding: 0 9px; }
+    html[data-theme][data-theme] body:not(.admin-body) .nav-wallet-chip.nav-wallet-chip--mobile i { display: none; }
+}
+/* 360px with a four-digit balance ("1,250 credits"): a little less padding so ⋮ stays on screen. */
+@media (max-width: 380px) {
+    html[data-theme][data-theme] body:not(.admin-body) .nav-wallet-chip.nav-wallet-chip--mobile { padding: 0 6px; }
+    html[data-theme][data-theme] body:not(.admin-body) .navbar .navbar-brand { margin-left: 2px; }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────────────
+   Phones: room for the bottom tab bar's raised centre button.
+   The body kept 70px for the bar itself (≈63px), but the round Interview button rises ~30px above
+   it, so the last line of a page ("Already have an account? Login here", "Still have questions?")
+   could only be read with the button sitting on it. Pages with the centre button reserve
+   bar + overhang + the home-indicator inset; the guest footer, which runs under the bar on
+   purpose, pulls itself down by the same amount so no white strip shows below it.
+   ───────────────────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    html body:not(.admin-body):has(.mobile-tab-bar .mtb-tab--center) {
+        --iq-tabbar-room: calc(100px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: var(--iq-tabbar-room);
+        scroll-padding-bottom: var(--iq-tabbar-room);
+    }
+    html:not([data-auth]) body:not(.admin-body):has(.mobile-tab-bar .mtb-tab--center) .footer-section {
+        margin-bottom: calc(-1 * var(--iq-tabbar-room));
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────────────
+   Phone footer: clean two-column link lists, left-aligned (UX review 2026-12-08).
+   Centred chips wrapped unevenly (2+3, 2+3+1, legal 2+2+1). Now plain text links, 44px tall, in two
+   equal columns under a left-aligned heading; Contact is one column (the email is long); the legal
+   row is the same two-column grid, signed in or not. Desktop is unchanged.
+   ───────────────────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+    html[data-theme][data-theme] body:not(.admin-body) .footer-section .footer-grid { text-align: left; }
+    html[data-theme][data-theme] body:not(.admin-body) .footer-section .footer-brand { align-items: flex-start; }
+    html[data-theme][data-theme] body:not(.admin-body) .footer-section .footer-brand-name,
+    html[data-theme][data-theme] body:not(.admin-body) .footer-section .footer-social { justify-content: flex-start; }
+    html[data-theme][data-theme] body:not(.admin-body) .footer-section .footer-links h3 { text-align: left; }
+    html[data-theme][data-theme] body:not(.admin-body) .footer-section .footer-links ul {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; justify-content: stretch;
+    }
+    html[data-theme][data-theme] body:not(.admin-body) .footer-section .footer-links li { display: block; min-height: 0; margin: 0; }
+    html[data-theme][data-theme] body:not(.admin-body) .footer-section .footer-links a {
+        display: flex; align-items: center; justify-content: flex-start;
+        min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none;
+        font-size: 0.9rem; color: #cbd5e1; text-align: left;
+    }
+    html[data-theme][data-theme] body:not(.admin-body) .footer-section .footer-links a:hover { background: none; color: #fff; transform: none; }
+    html[data-theme][data-theme] body:not(.admin-body) .footer-section .footer-links:last-child ul { grid-template-columns: 1fr; font-size: 0.9rem; }
+    html[data-theme][data-theme] body:not(.admin-body) .footer-section .footer-links:last-child li { display: flex; align-items: center; gap: 6px; min-height: 44px; }
+    html[data-theme][data-theme] body:not(.admin-body) .footer-section .footer-links:last-child a { display: inline-flex; }
+    /* Phones kept Contact to email + WhatsApp (ux-overrides.css); the row rule above must not bring the rest back. */
+    html[data-theme][data-theme] body:not(.admin-body) .footer-section .footer-links:last-child li:nth-last-child(-n+2) { display: none; }
+
+    html[data-theme][data-theme] body:not(.admin-body) .footer-section .footer-bottom { align-items: stretch; text-align: left; }
+    html[data-theme][data-theme] body:not(.admin-body) .footer-section .footer-bottom .footer-bottom-links {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; width: 100%;
+    }
+    html[data-theme][data-theme] body:not(.admin-body) .footer-section .footer-bottom .footer-bottom-links a { justify-content: flex-start; padding: 0; }
 }

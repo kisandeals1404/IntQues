@@ -82,6 +82,16 @@ html[data-theme="dark"] .sp-alert--err { background: rgba(248, 113, 113, 0.14); 
 .pf-form legend { font-size: .85rem; font-weight: 800; color: var(--text-muted); margin-bottom: 6px; }
 .pf-check { display: flex; gap: 10px; align-items: center; color: var(--text-main); cursor: pointer; }
 .pf-check input { width: 18px; height: 18px; accent-color: var(--sp-accent); }
+/* Skill profile score filter (QA #18). */
+.pf-field { display: block; font-weight: 600; margin: 4px 0 6px; color: var(--text-main); }
+.pf-score { color: var(--text-muted); font-size: .85rem; }
+.pf-check { flex-wrap: wrap; overflow-wrap: anywhere; }
 .pf-form .sp-btn { margin-top: 12px; }
 .pf-link { display: flex; gap: 8px; flex-wrap: wrap; }
 .pf-link .sp-input { flex: 1; min-width: 200px; }
+
+/* Touch: the whole label row is the target (the 18px checkbox alone was too small to hit). */
+@media (max-width: 767px) {
+    .pf-check { min-height: 44px; padding: 6px 0; }
+    .pf-check input { width: 22px; height: 22px; flex-shrink: 0; } /* QA 2026-12-11 #35 */
+}

@@ -65,6 +65,18 @@
 }
 .share-cta-band p { color: var(--text-muted); margin: 0 0 14px; }
 
+/* Shared result / certificate as the sharer's invite (ShareController#addInvite) */
+.share-levels { margin-top: -16px; font-weight: 700; color: var(--text-main); }
+.share-invite {
+    margin: 8px 0 28px;
+    padding: 20px 24px;
+    background: var(--white);
+    border: 1px solid rgba(255, 106, 0, 0.35);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-xs);
+}
+.share-invite-text { color: var(--text-main); margin: 0 0 14px; line-height: 1.5; }
+
 /* ── Challenge landing page ─────────────────────────── */
 .challenge-vs {
     display: flex;
@@ -119,7 +131,7 @@
 }
 .verify-card .verify-title { font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 800; margin-bottom: 8px; }
 .verify-note { margin: 8px 0 0; font-size: 0.82rem; color: var(--text-muted, #64748b); }
-.verify-note i { color: var(--primary-orange, #ff6a00); margin-right: 4px; }
+.verify-note i { color: var(--primary-orange, var(--primary-orange)); margin-right: 4px; }
 @media (max-width: 480px) { .verify-card { padding: 28px 18px 22px; border-radius: 16px; } }
 /* Narrow phones: the ID field was squeezed beside the Verify button ("e.g. 66f1a2b3c4…").
    Stack them, both full width. */
@@ -127,3 +139,8 @@
     .verify-card form > input, .verify-card form > button { flex: 1 1 100%; }
     .verify-card form > button { justify-content: center; min-height: 46px; }
 }
+
+/* UX: /verify field follows the theme tokens (it had no background/colour, so it stayed white with
+   inherited light text in dark mode) and keeps a 44px height. */
+.verify-card input[type="text"], .verify-card input:not([type]) { background: var(--white); color: var(--text-main); min-height: 44px; box-sizing: border-box; }
+.verify-card input::placeholder { color: var(--text-muted); opacity: 1; }

@@ -36,7 +36,7 @@
        see home.css's .hero-v3 for the matching rule. */
     background:
         radial-gradient(ellipse 55% 50% at 8% -12%, rgba(255,106,0,0.20) 0%, transparent 65%),
-        radial-gradient(ellipse 50% 45% at 106% 10%, rgba(14,165,233,0.15) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 45% at 106% 10%, rgba(255,61,129,0.10) 0%, transparent 65%),
         radial-gradient(ellipse 45% 40% at 48% 118%, rgba(124,58,237,0.10) 0%, transparent 65%),
         linear-gradient(165deg, #fff8f1 0%, #fffefc 50%, #f5fbff 100%);
 }
@@ -57,7 +57,7 @@
 }
 
 .bz-hero-glow--a {
-    width: 560px;
+    width: min(560px, 100%);
     height: 560px;
     top: -180px;
     left: -140px;
@@ -65,11 +65,11 @@
 }
 
 .bz-hero-glow--b {
-    width: 460px;
+    width: min(460px, 100%);
     height: 460px;
     bottom: -200px;
     right: -120px;
-    background: radial-gradient(circle, rgba(14,165,233,0.20) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(255,61,129,0.14) 0%, transparent 70%);
     animation-duration: 13s;
     animation-direction: reverse;
 }
@@ -100,41 +100,11 @@
     display: block;
 }
 
-.bz-hero-visual-float {
-    position: absolute;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 16px;
-    background: #ffffff;
-    border-radius: var(--radius-full, 999px);
-    box-shadow: var(--shadow-lg, 0 20px 48px rgba(15, 23, 42, 0.12));
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: #0f172a;
-    white-space: nowrap;
-    animation: floatSlow 6s ease-in-out infinite;
-}
-
-.bz-hero-visual-float--a {
-    top: 6%;
-    right: -4%;
-}
-.bz-hero-visual-float--a i { color: #16a34a; }
-
-.bz-hero-visual-float--b {
-    bottom: 10%;
-    left: -6%;
-    animation-delay: -3s;
-}
-.bz-hero-visual-float--b i { color: var(--primary-orange, #ff6a00); }
-
 @media (max-width: 991px) {
     .bz-hero-grid { grid-template-columns: 1fr; gap: 36px; text-align: center; }
     .bz-hero-copy { text-align: center; }
     .bz-hero-actions { justify-content: center; }
     .bz-hero-visual { max-width: 460px; margin: 0 auto; }
-    .bz-hero-visual-float { display: none; }
 }
 
 .bz-hero-badge {
@@ -236,7 +206,7 @@
 }
 
 .bz-btn-secondary:hover {
-    border-color: #ff6a00;
+    border-color: var(--primary-orange);
     color: #ea580c;
     transform: translateY(-2px);
 }
@@ -251,101 +221,6 @@
 .bz-hero-note i {
     color: #16a34a;
     margin-right: 4px;
-}
-
-/* ── Trust strip ── */
-.bz-trust-strip {
-    padding: 22px 16px;
-    background: #0f172a;
-}
-
-.bz-trust-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 28px;
-    row-gap: 12px;
-}
-
-.bz-trust-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: #e2e8f0;
-    font-size: 0.88rem;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.bz-trust-item i {
-    color: #ff8c3a;
-}
-
-/* ── Why not spreadsheets (comparison) ── */
-.bz-compare {
-    padding: 84px 16px;
-    background: #f8fafc;
-}
-
-.bz-compare-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    max-width: 880px;
-    margin: 0 auto;
-}
-
-.bz-compare-col {
-    border-radius: 20px;
-    padding: 28px 30px;
-    min-width: 0;
-}
-
-.bz-compare-col--old {
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
-}
-
-.bz-compare-col--new {
-    background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
-    box-shadow: var(--shadow-lg, 0 20px 48px rgba(15, 23, 42, 0.12));
-}
-
-.bz-compare-col-label {
-    font-size: 0.76rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    margin-bottom: 16px;
-}
-.bz-compare-col--old .bz-compare-col-label { color: #94a3b8; }
-.bz-compare-col--new .bz-compare-col-label { color: #ff9f5a; }
-
-.bz-compare-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.bz-compare-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 0.9rem;
-    line-height: 1.5;
-}
-
-.bz-compare-col--old .bz-compare-list li { color: #475569; }
-.bz-compare-col--old .bz-compare-list li i { color: #cbd5e1; margin-top: 3px; }
-
-.bz-compare-col--new .bz-compare-list li { color: #e2e8f0; font-weight: 600; }
-.bz-compare-col--new .bz-compare-list li i { color: #22c55e; margin-top: 3px; }
-
-@media (max-width: 700px) {
-    .bz-compare-grid { grid-template-columns: 1fr; }
 }
 
 /* ── Features ── */
@@ -402,67 +277,10 @@
     margin: 0;
 }
 
-/* ── How it works ── */
-.bz-how {
-    padding: 84px 16px;
-    background: #f8fafc;
-}
-
-.bz-how-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-
-.bz-how-step {
-    background: #fff;
-    border: 1px solid #eef2f7;
-    border-radius: 18px;
-    padding: 30px 26px;
-    text-align: center;
-}
-
-.bz-how-num {
-    width: 42px;
-    height: 42px;
-    margin: 0 auto 16px;
-    border-radius: 50%;
-    background: var(--primary-gradient, linear-gradient(135deg, #cc4a00, #cc4a00));
-    color: #fff;
-    font-weight: 900;
-    font-size: 1.1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.bz-how-step h3 {
-    font-size: 1.05rem;
-    font-weight: 800;
-    color: #0f172a;
-    margin: 0 0 8px;
-}
-
-.bz-how-step p {
-    font-size: 0.9rem;
-    color: #64748b;
-    line-height: 1.6;
-    margin: 0;
-}
-
 /* ── Pricing ── */
 .bz-pricing {
     padding: 84px 16px;
     background: #fff;
-}
-/* business-plans.ftl put .bz-page-header directly above this section —
-   its own 32px bottom padding plus this section's full 84px top padding stacked into ~116px of
-   dead space between the subtitle and the content below (the active-plan banner or pricing
-   grid), reading as a broken gap rather than intentional breathing room. .bz-pricing's full top
-   padding is still correct when it's the first section on a page (business.ftl's #pricing, right
-   under .bz-hero). */
-.bz-page-header + .bz-pricing {
-    padding-top: 24px;
 }
 
 /* Teaser CTAs on the marketing page's #pricing anchor — the actual plan grids/checkout now
@@ -473,200 +291,7 @@
     gap: 14px;
     flex-wrap: wrap;
 }
-
-/* ── Compact header for the dedicated /business/plans and /business/ai-credits pages —
-   same top clearance as .bz-hero (this site's only other "first section on the page" block)
-   but short, since these pages get straight to the plan grid instead of a full marketing pitch. */
-.bz-page-header {
-    padding: 128px 16px 32px;
-    text-align: center;
-    background:
-        radial-gradient(ellipse 55% 60% at 50% -20%, rgba(255,106,0,0.10) 0%, transparent 65%),
-        #fff;
-}
-.bz-back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: #64748b;
-    text-decoration: none;
-    margin-bottom: 18px;
-    /* Was 22px tall — below the 44px touch-target minimum on phones/tablets. */
-    min-height: 44px;
-    padding: 0 4px;
-    margin-left: -4px;
-}
-.bz-back-link:hover { color: #ff6a00; text-decoration: none; }
-@media (max-width: 560px) {
-    .bz-page-header { padding: 108px 16px 28px; }
-}
-
-.bz-active-plan-banner {
-    max-width: 720px;
-    margin: 0 auto 32px;
-    background: linear-gradient(135deg, rgba(22,163,74,0.08) 0%, rgba(22,163,74,0.04) 100%);
-    border: 1.5px solid rgba(22,163,74,0.25);
-    border-radius: var(--radius-card);
-    padding: 14px 20px;
-    text-align: center;
-    color: #15803d;
-    font-size: 0.9rem;
-    font-weight: 600;
-}
-
-.bz-active-plan-banner i {
-    margin-right: 6px;
-}
-
-.bz-credit-bar {
-    height: 6px;
-    margin-top: 10px;
-    background: rgba(22,163,74,0.14);
-    border-radius: 999px;
-    overflow: hidden;
-}
-.bz-credit-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #16a34a, #4ade80);
-    border-radius: 999px;
-    transition: width 400ms ease;
-}
-
-.bz-plan-grid {
-    /* Flex + justify-content:center rather than a fixed-column grid — plans are now admin-
-       configurable (see /admin/plans), so the count here is never guaranteed to be 4. A rigid
-       repeat(4, 1fr) grid left 2-3 cards stuck against the left edge with dead space on the
-       right instead of centered as a group; flex-wrap centers whatever number actually exists
-       and still fills a row edge-to-edge (grow:1 on the card, below) when there are enough of
-       them to need it. */
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-    align-items: stretch;
-    /* .bz-plan-popular-tag sits at top:-13px relative to its own card (see below) — without this,
-       it has nothing above it to clear and overlaps whatever precedes the grid (the coupon box). */
-    margin-top: 28px;
-}
-
-.bz-plan-card {
-    position: relative;
-    background: #fff;
-    border: 2px solid #e2e8f0;
-    border-radius: 20px;
-    padding: 30px 24px;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    flex: 1 1 260px;
-    max-width: 300px;
-    transition: border-color 200ms ease, box-shadow 200ms ease, transform 180ms ease;
-}
-/* Wide screens: four plans (Free/Growth/Scale/Enterprise) fit on one row — at 300px max they
-   wrapped 3 + 1 and left Enterprise stranded alone on a second row. */
-@media (min-width: 1100px) {
-    .bz-plan-card { flex: 1 1 220px; max-width: 268px; padding-left: 20px; padding-right: 20px; }
-}
 /* Tablets: three plans fit one row (AI Credits wrapped 2 + 1, leaving Scale alone). */
-@media (min-width: 700px) and (max-width: 1099px) {
-    .bz-plan-card { flex: 1 1 200px; max-width: 250px; padding-left: 18px; padding-right: 18px; }
-}
-
-.bz-plan-card:hover {
-    border-color: #ff6a00;
-    box-shadow: 0 8px 32px rgba(255,106,0,0.10);
-    transform: translateY(-2px);
-}
-
-.bz-plan-card--popular {
-    border-color: #ff6a00;
-    box-shadow: 0 8px 32px rgba(255,106,0,0.14);
-}
-
-.bz-plan-card--current {
-    border-color: #16a34a;
-    background: rgba(22,163,74,0.02);
-}
-
-.bz-plan-popular-tag {
-    position: absolute;
-    top: -13px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #cc4a00;
-    color: #fff;
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 4px 14px;
-    border-radius: 999px;
-    white-space: nowrap;
-}
-
-.bz-plan-name {
-    font-size: 0.82rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #64748b;
-    margin-bottom: 10px;
-}
-
-.bz-plan-price {
-    display: flex;
-    align-items: flex-end;
-    gap: 3px;
-    line-height: 1;
-    margin-bottom: 22px;
-}
-
-.bz-plan-currency {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 5px;
-}
-
-.bz-plan-amount {
-    font-size: 2.3rem;
-    font-weight: 900;
-    color: #0f172a;
-    letter-spacing: -0.03em;
-}
-
-.bz-plan-period {
-    font-size: 0.82rem;
-    color: #94a3b8;
-    font-weight: 600;
-    margin-bottom: 6px;
-}
-
-.bz-plan-features {
-    list-style: none;
-    margin: 0 0 26px;
-    padding: 0;
-    flex-grow: 1;
-}
-
-.bz-plan-features li {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    font-size: 0.86rem;
-    color: #334155;
-    margin-bottom: 11px;
-    line-height: 1.4;
-}
-
-.bz-plan-features i {
-    color: #16a34a;
-    font-size: 0.8rem;
-    margin-top: 3px;
-    flex-shrink: 0;
-}
 
 .bz-plan-btn {
     display: inline-flex;
@@ -684,18 +309,6 @@
     width: 100%;
 }
 
-.bz-plan-btn--primary {
-    background: var(--primary-gradient, linear-gradient(135deg, #cc4a00, #ff8c3a));
-    color: #fff;
-    box-shadow: 0 6px 20px rgba(255,106,0,0.28);
-}
-
-.bz-plan-btn--primary:hover:not(:disabled) {
-    transform: translateY(-1px);
-    box-shadow: 0 10px 28px rgba(255,106,0,0.34);
-    color: #fff;
-}
-
 .bz-plan-btn--outline {
     background: #fff;
     color: #0f172a;
@@ -703,14 +316,8 @@
 }
 
 .bz-plan-btn--outline:hover {
-    border-color: #ff6a00;
+    border-color: var(--primary-orange);
     color: #ea580c;
-}
-
-.bz-plan-btn--current {
-    background: rgba(22,163,74,0.10);
-    color: #15803d;
-    cursor: default;
 }
 
 .bz-plan-btn:disabled {
@@ -718,47 +325,6 @@
     cursor: not-allowed;
     transform: none;
 }
-
-.bz-btn-spinner {
-    display: inline-block;
-    width: 15px;
-    height: 15px;
-    border: 2.5px solid rgba(255,255,255,0.4);
-    border-top-color: #fff;
-    border-radius: 50%;
-    animation: bz-spin 0.7s linear infinite;
-    vertical-align: -2px;
-}
-
-@keyframes bz-spin { to { transform: rotate(360deg); } }
-
-.bz-pricing-note {
-    text-align: center;
-    margin: 32px 0 0;
-    font-size: 0.85rem;
-    color: #94a3b8;
-    font-weight: 600;
-}
-
-.bz-pricing-note i {
-    margin-right: 6px;
-}
-
-.bz-pricing-error {
-    max-width: 480px;
-    margin: 16px auto 0;
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    color: #dc2626;
-    border-radius: 10px;
-    padding: 12px 16px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    display: none;
-    text-align: center;
-}
-
-.bz-pricing-error.show { display: block; }
 
 /* ── Coupon code ── */
 .bz-coupon-wrap {
@@ -784,15 +350,15 @@
 }
 
 .bz-coupon-input:focus {
-    border-color: #ff6a00;
+    border-color: var(--primary-orange);
 }
 
 .bz-coupon-btn {
     padding: 11px 18px;
     border-radius: 10px;
-    border: 1.5px solid #ff6a00;
+    border: 1.5px solid var(--primary-orange);
     background: #fff;
-    color: #ff6a00;
+    color: var(--primary-orange);
     font-weight: 700;
     font-size: 0.85rem;
     cursor: pointer;
@@ -854,7 +420,6 @@
 /* ── Responsive ── */
 @media (max-width: 992px) {
     .bz-feature-grid { grid-template-columns: repeat(2, 1fr); }
-    .bz-how-grid { grid-template-columns: 1fr; }
     /* .bz-plan-grid needs no override — it's flex-wrap now (see above), so it already reflows
        to fewer per row as width shrinks, still centered, with no fixed column count to update. */
 }
@@ -862,12 +427,10 @@
 @media (max-width: 560px) {
     .bz-hero { padding: 108px 16px 56px; }
     .bz-feature-grid { grid-template-columns: 1fr; }
-    .bz-plan-card { max-width: 100%; }
-    .bz-trust-grid { gap: 18px; }
 }
 
 /* =========================================================================================
-   RICH LAYER — /business, /business/plans, /business/ai-credits
+   RICH LAYER — /business, /business/plans, /business/wallet
    Brings the public sales pages up to the same "bold multi-hue" finish as the home hero and the
    signed-in app (auth-vibrant.css): radial-glow section canvases, gradient-edged cards with
    coloured ambient shadows, gradient icon chips, and evenly sized, centred CTA groups on phones
@@ -877,7 +440,7 @@
 
 :root {
     --bz-grad: linear-gradient(120deg, #cc4a00 0%, #e11d6b 100%);
-    --bz-grad-3: linear-gradient(90deg, #ff6a00 0%, #ff3d81 55%, #7c3aed 100%);
+    --bz-grad-3: linear-gradient(90deg, var(--primary-orange) 0%, #ff3d81 55%, #7c3aed 100%);
     --bz-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 14px 32px rgba(124, 58, 237, 0.07), 0 6px 14px rgba(255, 106, 0, 0.05);
     --bz-card-shadow-hover: 0 2px 4px rgba(15, 23, 42, 0.05), 0 24px 48px rgba(255, 61, 129, 0.14), 0 10px 22px rgba(124, 58, 237, 0.10);
 }
@@ -937,7 +500,6 @@
     border-radius: 18px;
     filter: drop-shadow(0 24px 40px rgba(15, 23, 42, 0.16));
 }
-.bz-hero-visual-float { z-index: 2; }
 
 @media (max-width: 991px) {
     .bz-hero-note { text-align: center; }
@@ -963,46 +525,6 @@
     .bz-hero-desc { font-size: 1rem; }
     .bz-hero-note { font-size: 0.82rem; line-height: 1.5; }
     .bz-hero-visual { max-width: 340px; }
-}
-
-/* ── Trust strip: dark band with a brand glow instead of flat navy ── */
-.bz-trust-strip {
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse 40% 140% at 10% 50%, rgba(255, 106, 0, 0.22), transparent 70%),
-        radial-gradient(ellipse 40% 140% at 90% 50%, rgba(124, 58, 237, 0.28), transparent 70%),
-        linear-gradient(90deg, #0f172a, #1e1b4b 50%, #0f172a);
-}
-.bz-trust-item i {
-    background: var(--bz-grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-}
-/* Phones: an even two-column grid of glass chips rather than a ragged centred wrap */
-@media (max-width: 560px) {
-    .bz-trust-strip { padding: 20px 16px; }
-    .bz-trust-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-    }
-    .bz-trust-item {
-        flex-direction: column;
-        justify-content: center;
-        gap: 6px;
-        white-space: normal;
-        text-align: center;
-        line-height: 1.3;
-        font-size: 0.8rem;
-        padding: 12px 8px;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.10);
-    }
-    .bz-trust-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* ── Features ── */
@@ -1039,17 +561,15 @@
     box-shadow: var(--bz-card-shadow-hover);
 }
 .bz-feature-card:hover::before { transform: scaleX(1); }
+/* One quiet orange tint for every feature/step icon. The colour moments are the hero badge and the
+   "Post a job" buttons; a grid of gradient chips cycling violet/sky/teal only competed with them. */
 .bz-feature-icon {
-    background: var(--bz-grad);
-    color: #ffffff;
-    box-shadow: 0 8px 18px rgba(255, 61, 129, 0.28);
+    background: rgba(255, 106, 0, 0.12);
+    color: #c2410c;
     transition: transform 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
 }
 .bz-feature-card:hover .bz-feature-icon { transform: scale(1.08) rotate(-4deg); }
-/* Cycle a few brand hues so a grid of eight reads as a colourful set, not eight orange squares */
-.bz-feature-card:nth-child(4n+2) .bz-feature-icon { background: linear-gradient(135deg, #7c3aed, #c026d3); box-shadow: 0 8px 18px rgba(124, 58, 237, 0.28); }
-.bz-feature-card:nth-child(4n+3) .bz-feature-icon { background: linear-gradient(135deg, #0ea5e9, #6366f1); box-shadow: 0 8px 18px rgba(14, 165, 233, 0.28); }
-.bz-feature-card:nth-child(4n+4) .bz-feature-icon { background: linear-gradient(135deg, #10b981, #0ea5e9); box-shadow: 0 8px 18px rgba(16, 185, 129, 0.26); }
+:root[data-theme="dark"] .bz-feature-icon { background: rgba(255, 138, 61, 0.16); color: #ffb27a; }
 
 /* Phones: icon beside the title so eight cards aren't a very long scroll */
 @media (max-width: 560px) {
@@ -1065,88 +585,6 @@
     .bz-feature-icon { margin-bottom: 0; grid-row: 1; }
     .bz-feature-card h3 { margin: 0; grid-row: 1; grid-column: 2; }
     .bz-feature-card p { grid-column: 1 / -1; margin-top: 12px; }
-}
-
-/* ── Comparison ── */
-.bz-compare {
-    background:
-        radial-gradient(ellipse 45% 50% at 85% 30%, rgba(124, 58, 237, 0.08), transparent 70%),
-        radial-gradient(ellipse 45% 50% at 10% 80%, rgba(255, 106, 0, 0.07), transparent 70%),
-        #f8fafc;
-}
-.bz-compare-col--old { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04); }
-.bz-compare-col--new {
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse 70% 60% at 100% 0%, rgba(124, 58, 237, 0.35), transparent 65%),
-        radial-gradient(ellipse 60% 60% at 0% 100%, rgba(255, 106, 0, 0.22), transparent 65%),
-        linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
-    box-shadow: 0 24px 50px rgba(124, 58, 237, 0.22), 0 10px 24px rgba(15, 23, 42, 0.18);
-    transform: translateY(-6px);
-}
-.bz-compare-col--new::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--bz-grad-3);
-}
-@media (max-width: 700px) {
-    .bz-compare-col--new { transform: none; }
-    .bz-compare-col { padding: 24px 22px; }
-}
-
-/* ── How it works ── */
-.bz-how {
-    background:
-        radial-gradient(ellipse 50% 50% at 50% 0%, rgba(255, 106, 0, 0.07), transparent 70%),
-        #f8fafc;
-}
-.bz-how-grid { position: relative; }
-.bz-how-step {
-    position: relative;
-    border-color: rgba(124, 58, 237, 0.10);
-    box-shadow: var(--bz-card-shadow);
-    transition: transform 260ms cubic-bezier(0.2, 0.9, 0.2, 1), box-shadow 260ms ease;
-}
-.bz-how-step:hover { transform: translateY(-5px); box-shadow: var(--bz-card-shadow-hover); }
-.bz-how-num {
-    width: 48px;
-    height: 48px;
-    background: var(--bz-grad);
-    box-shadow: 0 0 0 6px rgba(255, 106, 0, 0.10), 0 10px 22px rgba(255, 61, 129, 0.30);
-}
-/* Desktop: a dashed gradient rail linking the three numbered steps */
-@media (min-width: 993px) {
-    .bz-how-grid::before {
-        content: '';
-        position: absolute;
-        top: 54px;
-        left: 17%;
-        right: 17%;
-        height: 2px;
-        background: repeating-linear-gradient(90deg, rgba(255, 106, 0, 0.45) 0 8px, transparent 8px 16px);
-        z-index: 0;
-    }
-    .bz-how-step { z-index: 1; }
-}
-/* Phones: number on the left, copy on the right — a compact vertical timeline */
-@media (max-width: 560px) {
-    .bz-how { padding: 64px 16px; }
-    .bz-how-grid { gap: 14px; }
-    .bz-how-step {
-        display: grid;
-        grid-template-columns: 48px 1fr;
-        column-gap: 16px;
-        text-align: left;
-        padding: 20px 18px;
-    }
-    .bz-how-num { margin: 0; grid-row: 1 / span 2; align-self: start; }
-    .bz-how-step h3 { grid-column: 2; margin-top: 2px; }
-    .bz-how-step p { grid-column: 2; }
 }
 
 /* ── Pricing teaser ── */
@@ -1165,29 +603,6 @@
         margin: 0 auto;
     }
     .bz-pricing-teaser-ctas .bz-plan-btn { min-width: 0; width: 100%; }
-}
-
-/* ── Plans page cards ── */
-.bz-plan-card {
-    box-shadow: var(--bz-card-shadow);
-    transition: transform 260ms cubic-bezier(0.2, 0.9, 0.2, 1), box-shadow 260ms ease, border-color 260ms ease;
-}
-.bz-plan-card:hover { box-shadow: var(--bz-card-shadow-hover); }
-.bz-plan-card--popular {
-    box-shadow: 0 24px 54px rgba(255, 61, 129, 0.18), 0 10px 24px rgba(124, 58, 237, 0.12);
-}
-
-/* Plans / AI-credits page header: brand glow, and centred on phones like every other public page
-   title (ux-overrides.css left-aligns it; that sheet loads later, hence the extra `body`). */
-.bz-page-header {
-    background:
-        radial-gradient(ellipse 60% 70% at 15% -10%, rgba(255, 106, 0, 0.14), transparent 65%),
-        radial-gradient(ellipse 55% 70% at 95% 0%, rgba(124, 58, 237, 0.12), transparent 65%);
-}
-@media (max-width: 575px) {
-    body .bz-page-header,
-    body .bz-page-header .bz-section-header { text-align: center; }
-    body .bz-page-header .bz-section-header p { margin-left: auto; margin-right: auto; }
 }
 
 /* ── Final CTA ── */
@@ -1214,14 +629,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .bz-feature-card, .bz-how-step, .bz-plan-card, .bz-feature-icon { transition: none; }
-    .bz-feature-card:hover, .bz-how-step:hover, .bz-feature-card:hover .bz-feature-icon { transform: none; }
+    .bz-feature-card, .bz-feature-icon { transition: none; }
+    .bz-feature-card:hover, .bz-feature-card:hover .bz-feature-icon { transform: none; }
 }
 
 /* ── Book a demo (business.ftl #demo) ── */
-.bz-hero-demo { margin: 8px 0 0; font-size: 0.92rem; }
-.bz-hero-demo a { color: #c2410c; font-weight: 800; text-decoration: none; }
-.bz-hero-demo a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .bz-demo { padding: 72px 0; background: radial-gradient(50% 60% at 0% 0%, rgba(255, 106, 0, 0.08), transparent 70%), #fff; }
 .bz-demo-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; align-items: start; }
 @media (max-width: 900px) { .bz-demo-inner { grid-template-columns: 1fr; gap: 24px; } }
@@ -1237,19 +649,13 @@
 .bz-demo-form small { font-weight: 500; color: #64748b; }
 .bz-demo-form input, .bz-demo-form select, .bz-demo-form textarea { font: inherit; font-weight: 500; min-height: 46px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid rgba(15, 23, 42, 0.12); background: #fff; color: #0f172a; }
 .bz-demo-form textarea { min-height: 84px; resize: vertical; }
-.bz-demo-form input:focus, .bz-demo-form select:focus, .bz-demo-form textarea:focus { outline: none; border-color: #ff6a00; box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.15); }
+.bz-demo-form input:focus, .bz-demo-form select:focus, .bz-demo-form textarea:focus { outline: none; border-color: var(--primary-orange); box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.15); }
 .bz-demo-full { margin-top: 14px; }
 .bz-demo-hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .bz-demo-form .bz-btn-primary { margin-top: 16px; width: 100%; justify-content: center; border: 0; cursor: pointer; }
 .bz-demo-msg { margin: 12px 0 0; font-weight: 700; font-size: 0.92rem; }
 .bz-demo-msg.is-ok { color: #15803d; }
 .bz-demo-msg.is-error { color: #dc2626; }
-
-/* /business/plans → the business Plans & Credits page (AI credits, usage, receipts). */
-.bz-plans-hub-link { margin: 0 0 22px; padding: 12px 16px; border-radius: 14px; background: rgba(255, 106, 0, 0.07); border: 1px solid rgba(255, 106, 0, 0.22); color: #334155; font-size: 0.92rem; text-align: center; }
-.bz-plans-hub-link i { color: #ff6a00; margin-right: 6px; }
-.bz-plans-hub-link a { font-weight: 700; }
-:root[data-theme="dark"] .bz-plans-hub-link { background: rgba(255, 106, 0, 0.12); border-color: rgba(255, 138, 61, 0.3); color: #cbd5e1; }
 
 /* ── Promo pages: the old way vs with IntQues ── */
 .bz-vs { padding: 56px 0 24px; }
@@ -1272,4 +678,70 @@
   :root:not([data-theme="light"]) .bz-vs-col--new { border-color: #4ade80; box-shadow: none; }
   :root:not([data-theme="light"]) .bz-vs-col--new h3 i, :root:not([data-theme="light"]) .bz-vs-col--new li i { color: #4ade80; }
   :root:not([data-theme="light"]) .bz-vs-col--old h3 i, :root:not([data-theme="light"]) .bz-vs-col--old li i { color: #f87171; }
+}
+
+/* Wallet: compact payments list (details collapsed), billing form and Download hit areas */
+.pw-details { margin-top: 4px; font-size: 0.85rem; }
+.pw-details summary { cursor: pointer; color: var(--text-muted); min-height: 32px; display: inline-flex; align-items: center; }
+.pw-details > div { margin: 2px 0; }
+.pw-more-btn { margin-top: 12px; min-height: 44px; }
+.pw-invoice { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.bz-billing-save { min-height: 44px; font-size: 1rem; }
+@media (max-width: 575px) {
+  .bz-billing-save, .pw-more-btn { width: 100%; justify-self: stretch; }
+  .bz-billing-form input, .bz-billing-form textarea { font-size: 1rem; }
+}
+
+/* ── Dark mode for pages that opt in with <main class="bz-themed"> (/for-recruiters) ──
+   The sections above paint fixed-light canvases and ux-overrides.css pins their headings to
+   #0f172a, so in dark mode the page used to stay a bright white sheet. Opted-in pages get dark
+   surfaces and light text; the !important + extra specificity beats that heading pin. */
+:root[data-theme="dark"] .bz-themed .bz-hero {
+    background:
+        radial-gradient(ellipse 55% 50% at 8% -12%, rgba(255, 106, 0, 0.22) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 45% at 106% 10%, rgba(255, 61, 129, 0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 40% at 48% 118%, rgba(124, 58, 237, 0.14) 0%, transparent 65%),
+        linear-gradient(165deg, #141c2e 0%, #0f172a 60%, #121a2c 100%);
+}
+:root[data-theme="dark"] .bz-themed .bz-hero-glow { opacity: 0.55; }
+:root[data-theme="dark"] .bz-themed .bz-hero h1,
+:root[data-theme="dark"] .bz-themed .bz-section-header h2,
+:root[data-theme="dark"] .bz-themed .bz-feature-card h3 { color: #f1f5f9 !important; }
+:root[data-theme="dark"] .bz-themed .bz-hero-desc,
+:root[data-theme="dark"] .bz-themed .bz-section-header p { color: #b6c2d3; }
+:root[data-theme="dark"] .bz-themed .bz-btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #f1f5f9;
+    box-shadow: none;
+}
+:root[data-theme="dark"] .bz-themed .bz-btn-secondary:hover {
+    background: rgba(255, 138, 61, 0.12);
+    border-color: rgba(255, 138, 61, 0.5);
+    color: #ffb27a;
+}
+:root[data-theme="dark"] .bz-themed .bz-hero-visual img { filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.45)); }
+
+:root[data-theme="dark"] .bz-themed .bz-features,
+:root[data-theme="dark"] .bz-themed .bz-pricing,
+:root[data-theme="dark"] .bz-themed .bz-final-cta {
+    background:
+        radial-gradient(ellipse 50% 40% at 0% 10%, rgba(255, 106, 0, 0.06), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 100% 90%, rgba(124, 58, 237, 0.07), transparent 70%),
+        #0f172a;
+}
+:root[data-theme="dark"] .bz-themed .bz-feature-card {
+    background: linear-gradient(170deg, #1a2332 55%, #1e2536 100%);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 32px rgba(0, 0, 0, 0.25);
+}
+:root[data-theme="dark"] .bz-themed .bz-feature-card:hover {
+    border-color: rgba(255, 138, 61, 0.35);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+:root[data-theme="dark"] .bz-themed .bz-feature-card p { color: #b6c2d3; }
+/* The CTA panel is already a dark card: an edge keeps it from melting into the dark section. */
+:root[data-theme="dark"] .bz-themed .bz-final-cta-panel {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
 }

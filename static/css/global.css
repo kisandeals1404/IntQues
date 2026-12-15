@@ -5,6 +5,9 @@
 
 /* ── Design Tokens ─────────────────────── */
 :root {
+    --danger-text: #b91c1c;
+    --danger-border: #dc2626;
+    --danger-bg: #fef2f2;
 
     /* Brand */
     --primary-orange: #ff6a00;
@@ -16,7 +19,7 @@
     --primary-orange-solid-hover: #b34100;
     /* Brand CTA gradient (orange → pink) — same as the home hero and the signed-in skin, so guests and
        members see identical buttons. Was orange → light orange for guests only. */
-    --primary-gradient: linear-gradient(120deg, #cc4a00 0%, #e11d6b 100%); /* AA with white text; was #ff6a00 → #ff3d81 (2.9–3.4:1) */
+    --primary-gradient: linear-gradient(135deg, #cc4a00 0%, #e11d6b 100%); /* AA with white text; was #ff6a00 → #ff3d81 (2.9–3.4:1) */
 
     /* Dark palette */
     --dark-950: #07090d; /* footer's deliberately-deeper-than-navbar dark, tokenized */
@@ -39,9 +42,10 @@
     --section-overlay: linear-gradient(180deg, rgba(255,106,0,0.03) 0%, rgba(255,179,71,0.015) 100%);
 
     /* Text */
-    --text-main: #1e293b;
+    --text-main: #0f172a;
     --text-body: #334155;
-    --text-muted: #64748b;
+    --text-muted: #55637a; /* was #64748b: 4.5:1 only on pure white, ~3.8 on the peach/lavender tints */
+    --page-gutter: 16px; /* side padding of the page container on phones */
     --text-subtle: #94a3b8;
 
     /* Borders */
@@ -63,9 +67,7 @@
     --radius-xs:  6px;
     --radius-sm:  8px;
     --radius-md:  12px;
-    --radius-card: 14px; /* de-facto card radius used across the site — tokenized rather
-                             than changed, since 14px (between --radius-md and --radius-lg)
-                             is already what's shipped on ~28 cards/panels */
+    --radius-card: 16px; /* settled at 16px to match the apps (was 14px on the web, 20px in the apps) */
     --radius-lg:  16px;
     --radius-xl:  20px;
     --radius-2xl: 24px;
@@ -210,7 +212,6 @@ input.is-invalid:focus, select.is-invalid:focus, textarea.is-invalid:focus {
 ========================================= */
 @supports (content-visibility: auto) {
     #curriculum,
-    .cp-premium-wrapper,
     #instructors,
     #testimonials,
     #certificate {
@@ -241,7 +242,7 @@ input.is-invalid:focus, select.is-invalid:focus, textarea.is-invalid:focus {
    static — this is the site's one deliberately vibrant, multi-hue accent; used
    sparingly (headline highlight words only), not as a general text-color utility. */
 .h1-highlight {
-    background: linear-gradient(120deg, #ff6a00 0%, #ff3d81 50%, #7c3aed 100%);
+    background: linear-gradient(120deg, var(--primary-orange) 0%, #ff3d81 50%, #7c3aed 100%);
     background-size: 220% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -345,9 +346,7 @@ section::before {
     mix-blend-mode: screen;
 }
 
-section > .container,
-section > .cp-container,
-section > .curr-container {
+section > .container {
     position: relative;
     z-index: 1;
 }
@@ -362,13 +361,6 @@ section > .curr-container {
     .container { padding-left: var(--space-4); padding-right: var(--space-4); }
     section { padding: var(--section-padding-sm) 0; }
 }
-
-/* =========================================
-   BACKGROUNDS
-========================================= */
-.bg-light-custom  { background: var(--light-bg); }
-.bg-dark-custom   { background: var(--dark-900); color: white; }
-.bg-surface       { background: var(--surface-subtle); }
 
 /* =========================================
    BUTTONS — Unified System
@@ -436,30 +428,12 @@ section > .curr-container {
     box-shadow: var(--shadow-lg);
 }
 
-/* =========================================
-   UTILITIES
-========================================= */
-.text-primary-custom { color: var(--primary-orange) !important; }
-.text-muted-custom   { color: var(--text-muted) !important; }
-.border-custom       { border: 1px solid var(--border-color) !important; }
-
 /* Gradient text */
 .text-gradient-orange {
-    background: linear-gradient(135deg, #ff6a00 0%, #ff9f1c 100%);
+    background: linear-gradient(135deg, var(--primary-orange) 0%, #ff9f1c 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-}
-
-/* Animated section divider */
-.section-divider-wave {
-    width: 64px;
-    height: 3px;
-    border-radius: var(--radius-full);
-    background: linear-gradient(90deg, #ff6a00, #ff9f1c, #ff6a00);
-    background-size: 200% auto;
-    animation: shimmerSlide 2.4s linear infinite;
-    margin: 10px auto 0;
 }
 
 /* Badge / pill */
@@ -477,24 +451,6 @@ section > .curr-container {
     letter-spacing: 0.06em;
 }
 
-/* Live pulse dot */
-.live-badge-pulse {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.hp-orb {
-    transition: opacity 0.6s ease;
-}
-
-/* =========================================
-   SPACING HELPERS
-========================================= */
-.mt-40  { margin-top:  40px; }
-.mb-40  { margin-bottom: 40px; }
-.py-100 { padding-top: 100px; padding-bottom: 100px; }
-
 /* =========================================
    ANIMATIONS — single canonical set
 ========================================= */
@@ -503,20 +459,9 @@ section > .curr-container {
     to   { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes floatSlow {
-    0%   { transform: translateY(0px); }
-    50%  { transform: translateY(-6px); }
-    100% { transform: translateY(0px); }
-}
-
 @keyframes shimmerSlide {
     0%   { background-position: -200% center; }
     100% { background-position:  200% center; }
-}
-
-@keyframes gradientShift {
-    0%, 100% { background-position: 0% 50%; }
-    50%       { background-position: 100% 50%; }
 }
 
 @keyframes pulseBadge {
@@ -528,10 +473,6 @@ section > .curr-container {
 @keyframes spinnerSpin {
     to { transform: rotate(360deg); }
 }
-
-/* Utility class */
-.fade-up   { animation: fadeUp 520ms cubic-bezier(0.2, 0.9, 0.2, 1) both; }
-.float-slow { animation: floatSlow 6s ease-in-out infinite; }
 
 /* =========================================
    SKELETON / SHIMMER LOADING
@@ -562,64 +503,7 @@ section > .curr-container {
     animation: shimmerSlide 1.4s ease-in-out infinite;
 }
 .skeleton-line:last-child { margin-bottom: 0; }
-.skeleton-line--title { height: 18px; width: 60%; }
 .skeleton-line--short { width: 40%; }
-
-.skeleton-card {
-    background: var(--white);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-xs);
-    padding: var(--space-5);
-}
-
-/* =========================================
-   SHARED EMPTY STATE
-   The site had 20+ independently hand-rolled empty-state treatments (.dash-empty, .of-empty,
-   .an-empty, .asn-empty, .fc-empty-state, ...) — most just an icon + one line of muted text, no
-   two quite alike. This is a single, slightly more considered version (icon in a soft tinted
-   badge, title + description, optional CTA slot) for anywhere that's building a NEW empty state
-   or doing a real pass on an existing one — not a mandate to rename the other 20 today. Markup:
-   <div class="iq-empty-state">
-     <div class="iq-empty-icon"><i class="fa-solid fa-inbox" aria-hidden="true"></i></div>
-     <h3 class="iq-empty-title">…</h3>
-     <p class="iq-empty-desc">…</p>
-     <a class="admin-btn admin-btn-primary" href="…">…</a> <!-- optional -->
-   </div>
-========================================= */
-.iq-empty-state {
-    text-align: center;
-    padding: var(--space-12) var(--space-6);
-    max-width: 420px;
-    margin: 0 auto;
-}
-.iq-empty-icon {
-    width: 64px;
-    height: 64px;
-    margin: 0 auto var(--space-4);
-    border-radius: var(--radius-full);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    color: var(--primary-orange);
-    background: linear-gradient(135deg, rgba(255, 106, 0, 0.10), rgba(255, 140, 58, 0.05));
-}
-.iq-empty-title {
-    font-size: var(--text-lg);
-    font-weight: 800;
-    color: var(--dark-900);
-    margin: 0 0 6px;
-    letter-spacing: -0.01em;
-}
-.iq-empty-desc {
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    line-height: 1.6;
-    margin: 0 0 var(--space-5);
-}
-.iq-empty-state > .admin-btn,
-.iq-empty-state > a.admin-btn { margin-top: var(--space-1); }
 
 /* =========================================
    CONFIRM DIALOG — shared accessible replacement for confirm()
@@ -748,11 +632,6 @@ section > .curr-container {
     padding: var(--space-5) 0;
     flex-wrap: wrap;
 }
-.admin-pager-status {
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    padding: 0 8px;
-}
 .admin-pager-disabled { opacity: 0.4; pointer-events: none; }
 
 /* Self-contained (no .admin-btn dependency) so the same <@pager> macro renders identically on
@@ -772,7 +651,7 @@ section > .curr-container {
     text-decoration: none;
     transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
 }
-.admin-pager-nav:hover { border-color: #ff6a00; color: #ff6a00; }
+.admin-pager-nav:hover { border-color: var(--primary-orange); color: var(--primary-orange); }
 .admin-pager-num {
     display: inline-flex;
     align-items: center;
@@ -792,7 +671,7 @@ section > .curr-container {
     background: #cc4a00;
     color: #fff;
 }
-.admin-pager-num--active:hover { background: #ff6a00; }
+.admin-pager-num--active:hover { background: var(--primary-orange); }
 .admin-pager-ellipsis {
     display: inline-flex;
     align-items: center;
@@ -834,7 +713,7 @@ section > .curr-container {
         --text-main: #f1f5f9;
         --text-body: #cbd5e1;
         --text-muted: #94a3b8;
-        --text-subtle: #64748b;
+        --text-subtle: #8b9ab0; /* was #64748b: ~3.3:1 on the dark surfaces; 5.1:1+ now */
         --border-color: #2d3b52;
         --border-subtle: rgba(255, 255, 255, 0.08);
     }
@@ -849,7 +728,7 @@ section > .curr-container {
     --text-main: #f1f5f9;
     --text-body: #cbd5e1;
     --text-muted: #94a3b8;
-    --text-subtle: #64748b;
+    --text-subtle: #8b9ab0; /* was #64748b: ~3.3:1 on the dark surfaces; 5.1:1+ now */
     --border-color: #2d3b52;
     --border-subtle: rgba(255, 255, 255, 0.08);
 }
@@ -902,3 +781,18 @@ section > .curr-container {
 .iq-ac-option { padding: 9px 12px; border-radius: 8px; cursor: pointer; font-size: 0.92rem; line-height: 1.3; }
 .iq-ac-option:hover, .iq-ac-option.is-active { background: var(--surface-subtle); color: var(--primary-orange-solid, var(--primary-orange)); }
 .iq-ac-empty { padding: 9px 12px; font-size: 0.88rem; color: var(--text-muted); }
+
+/* ── UX review (learner): placeholders, pager and checkbox hit areas on touch screens ── */
+::placeholder { color: #64748b; opacity: 1; }
+@media (max-width: 575px) {
+    /* One row, 44px targets. Only the active page and its direct neighbours stay; the jump-to
+       first/last links and the "..." markers go (prev/next still reach every page). */
+    .admin-pager { flex-wrap: nowrap; gap: 6px; }
+    .admin-pager .admin-pager-edge, .admin-pager .admin-pager-far, .admin-pager .admin-pager-ellipsis { display: none; }
+    html[data-theme][data-theme] body:not(.admin-body) .admin-pager .admin-pager-num,
+    html[data-theme][data-theme] body:not(.admin-body) .admin-pager .admin-pager-nav { min-width: 44px; height: 44px; }
+}
+@media (pointer: coarse) {
+    /* A 17px box is too small to hit: the whole label row becomes the 44px target. */
+    label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) { display: flex; align-items: center; min-height: 44px; }
+}

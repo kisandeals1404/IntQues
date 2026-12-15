@@ -1,31 +1,163 @@
-/* ── Global search page (search.ftl) ────────────────────────────────────── */
+/* ── Search results page (search.ftl) ───────────────────────────────────────────────────────
+   2026-12-08 redesign: one centred 860px column — title + count, a normal 48px search field
+   (with a Type dropdown when both kinds matched), then results as a plain list of rows.
+   Replaces the giant pill search bar, the All/Quizzes pill tabs and the catalogue cards with
+   their orange banners, which left one small card stranded in an empty gradient page. */
 
-.search-page {
+/* A plain page surface instead of the site's decorative gradient mesh. The id outranks the
+   premium.css / auth-vibrant.css rules that make page shells transparent over the mesh. */
+#main-content.search-page {
     min-height: calc(100vh - 70px);
-    background: var(--surface-subtle);
-    padding: 40px 0 80px;
+    background: var(--light-bg);
+    padding: 40px 0 72px;
 }
 
-.search-container {
-    max-width: 680px;
+.sr-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
-.search-form {
-    position: relative; /* anchors #search-suggest-list below the bar — see its own rule */
+/* ── Header ── */
+.sr-header { margin-bottom: 20px; }
+.sr-title {
+    margin: 0;
+    font-size: 1.6rem;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--text-main);
+    overflow-wrap: anywhere;
+}
+.sr-sub {
+    margin: 6px 0 0;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* ── Search field row: [ field ............ (mic) ] [ Type ▾ ] [ Search ] ──
+   A grid so the voice button (voice-search.js inserts it after .sr-field) can sit inside the
+   field's right end, and so phones can move the Type dropdown onto its own line. */
+.sr-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    margin: 0 0 24px;
+}
+.sr-form--typed { grid-template-columns: minmax(0, 1fr) auto auto; }
+.sr-field { position: relative; grid-column: 1; grid-row: 1; }
+.sr-field-icon,
+.sr-field .search-form-spinner {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    pointer-events: none;
+}
+.sr-field .search-form-spinner { margin-top: -7.5px; transform: none; }
+.sr-field [hidden] { display: none; }
+
+.sr-input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 16px 0 44px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 1rem; /* 16px: no iOS zoom on focus */
+    box-shadow: var(--shadow-xs);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.sr-input::placeholder { color: var(--text-muted); opacity: 1; }
+.sr-input:hover { border-color: #cbd5e1; }
+.sr-input:focus {
+    outline: none;
+    border-color: var(--primary-orange-solid);
+    box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.18);
+}
+.sr-form.has-voice .sr-input { padding-right: 52px; }
+.sr-form .iq-voice-btn {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+    width: 40px;
+    height: 40px;
+    margin-right: 4px;
+    position: relative;
+    z-index: 1;
+}
+
+.sr-type {
+    position: relative;
+    grid-row: 1;
     display: flex;
     align-items: center;
-    gap: 10px;
-    background: #fff;
-    border: 1.5px solid var(--border-color);
-    border-radius: 999px;
-    padding: 6px 8px 6px 20px;
-    margin-bottom: 32px;
+    height: 48px;
+    padding-left: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--white);
+    box-shadow: var(--shadow-xs);
+}
+.sr-type:hover { border-color: #cbd5e1; }
+.sr-type:focus-within { border-color: var(--primary-orange-solid); box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.18); }
+.sr-type-label {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+.sr-type-select {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 100%;
+    min-width: 150px;
+    padding: 0 38px 0 8px;
+    border: 0;
+    background: transparent;
+    color: var(--text-main);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.sr-type-select:focus { outline: none; }
+.sr-type-select option { background: var(--white); color: var(--text-main); }
+.sr-type-chevron {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    pointer-events: none;
 }
 
-/* Suggestions-as-you-type dropdown — reuses course-combobox.css's option/empty-state look
-   (course-combobox.js isn't used here directly since this needs two grouped sections —
-   Quizzes and Flashcards — from one query against /api/search, not one flat list from a
-   single-product suggest endpoint). */
+.sr-submit {
+    grid-row: 1;
+    height: 48px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--primary-orange-solid);
+    color: #fff;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease;
+}
+.sr-submit:hover { background: var(--primary-orange-solid-hover); }
+.sr-submit:focus-visible { outline: 3px solid rgba(255, 106, 0, 0.4); outline-offset: 2px; }
+
+/* Suggestions-as-you-type dropdown, under the field — reuses course-combobox.css's option look. */
 #search-suggest-list {
     position: absolute;
     top: calc(100% + 6px);
@@ -34,229 +166,218 @@
     z-index: 1550;
     max-height: 340px;
     overflow-y: auto;
-    background: #fff;
-    border: 1.5px solid var(--border-color);
-    border-radius: 14px;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
     box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
     padding: 6px;
 }
-
+#search-suggest-list[hidden] { display: none; }
 .search-suggest-group-title {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--text-muted);
     padding: 8px 10px 4px;
 }
-
-.search-form-icon {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-}
-
-/* Swaps in for #search-form-icon while a suggest request is in flight — the magnifying glass
-   itself becomes the loading indicator (same spot, same size) rather than adding a second
-   element elsewhere in the bar. Reuses course-combobox.css's spin keyframes (already loaded —
-   see pageStyles in search.ftl) instead of redefining them. */
+/* Swaps in for the magnifier while a suggest request is in flight (course-combobox.css keyframes). */
 .search-form-spinner {
-    flex-shrink: 0;
     width: 15px;
     height: 15px;
-    border: 2px solid rgba(255,106,0,0.18);
+    border: 2px solid rgba(255, 106, 0, 0.18);
     border-top-color: var(--primary-orange);
     border-radius: 50%;
     animation: course-combobox-spin 700ms linear infinite;
 }
 
-.search-form-input {
-    flex: 1;
-    /* min-width: 0 lets this actually shrink below its placeholder's intrinsic width inside the
-       flex row (the default `auto` floor was fighting text-overflow below); without it, a long
-       placeholder on a narrow phone just got hard-clipped mid-word instead of ellipsized. */
-    min-width: 0;
-    border: none;
-    outline: none;
-    font-size: 1rem;
+/* ── Results list ── */
+.sr-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-xs);
+    overflow: hidden;
+}
+.sr-item + .sr-item { border-top: 1px solid var(--border-color); }
+.sr-list[data-sr-active="quizzes"] > [data-sr-kind="flashcards"],
+.sr-list[data-sr-active="flashcards"] > [data-sr-kind="quizzes"] { display: none; }
+/* The first visible row after filtering shouldn't keep a divider on top. */
+.sr-list[data-sr-active="flashcards"] > [data-sr-kind="flashcards"]:first-of-type,
+.sr-list[data-sr-active="flashcards"] > [data-sr-kind="quizzes"] + [data-sr-kind="flashcards"] { border-top: 0; }
+
+.sr-row,
+.sr-callout {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 68px;
+    padding: 12px 18px;
     color: var(--text-main);
-    background: transparent;
-    padding: 10px 0;
+    text-decoration: none;
+    transition: background-color 140ms ease;
+}
+.sr-row:hover,
+.sr-callout:hover { background: #fff7f0; color: var(--text-main); text-decoration: none; }
+.sr-row:focus-visible,
+.sr-callout:focus-visible { outline: 2px solid var(--primary-orange-solid); outline-offset: -2px; }
+
+.sr-tile {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 106, 0, 0.10);
+    color: #c2410c;
+    font-size: 1.05rem;
+}
+.sr-tile--lg { width: 44px; height: 44px; font-size: 1.1rem; }
+
+.sr-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.sr-name {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-main);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-
-.search-form-btn {
-    background: var(--primary-orange-solid);
-    color: #fff;
-    border: none;
-    border-radius: 999px;
-    padding: 10px 22px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: background 0.15s;
-}
-
-.search-form-btn:hover {
-    background: var(--primary-orange-dark);
-}
-
-/* Was min-height:58vh centered on the bare page background — on a typical viewport that's
-   400px+ of empty space around one icon and one line of text, reading as broken rather than
-   as an intentional "nothing to show yet" state. A modest, content-driven height with a dashed
-   "empty slot" card reads as deliberate instead (same fix as assignments/certificates.css). */
-.search-empty {
-    text-align: center;
-    padding: 48px 24px;
+.sr-line {
+    font-size: 0.875rem;
+    line-height: 1.4;
     color: var(--text-muted);
-    min-height: 220px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: #fafafa;
-    border: 1.5px dashed rgba(15, 23, 42, 0.12);
-    border-radius: 16px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
+.sr-meta { font-weight: 600; }
+.sr-desc::before { content: "\00a0\00b7\00a0"; }
 
-.search-empty-icon {
-    font-size: 2.2rem;
-    opacity: 0.35;
-    margin-bottom: 14px;
-    display: block;
-}
-
-.search-section {
-    /* Resets the 72px top+bottom padding every bare <section> gets from global.css's marketing-page
-       rhythm — this is a compact utility list, not a marketing section. */
-    padding: 0;
-    margin-bottom: 28px;
-}
-
-/* Also drop global.css's decorative section::before tint — it's meant for marketing sections,
-   not this plain results list. */
-.search-section::before {
-    content: none;
-}
-
-.search-section-title {
-    font-size: 1rem;
-    font-weight: 800;
-    color: var(--text-main);
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.search-section-title i {
-    color: var(--primary-orange);
-}
-
-.search-results-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.search-result-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    background: #fff;
-    border: 1.5px solid var(--border-color);
-    border-radius: 14px;
-    padding: 16px 18px;
-    text-decoration: none;
-    color: inherit;
-    transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
-}
-
-.search-result-item:hover {
-    border-color: var(--primary-orange);
-    box-shadow: 0 4px 16px rgba(255, 106, 0, 0.1);
-    transform: translateY(-1px);
-    color: inherit;
-    text-decoration: none;
-}
-
-.search-result-name {
-    flex: 1;
-    min-width: 0;
-    font-weight: 700;
-    color: var(--text-main);
-}
-
-.search-result-meta {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    flex-shrink: 0;
-}
-
-.search-result-arrow {
-    color: var(--primary-orange);
-    flex-shrink: 0;
-}
-
-@media (max-width: 576px) {
-    .search-result-item { flex-wrap: wrap; }
-    .search-result-meta { width: 100%; order: 3; }
-}
-
-/* Popular-topic chips in the empty / no-results states (search.ftl) */
-/* One line that swipes sideways when the topics don't fit (the site's chip-row rule), centred
-   while they do: max-content width, capped at the container, centred by auto margins. */
-.search-popular {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 8px;
-    margin: 18px auto 0;
-    width: max-content;
-    max-width: 100%;
-    overflow-x: auto;
-    padding: 2px 2px 6px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-}
-.search-popular::-webkit-scrollbar { display: none; }
-/* Phones: the chips scroll sideways. Fade the right edge so a cut-off chip reads as "more this way";
-   the end padding lets the last chip scroll fully clear of the fade. */
-@media (max-width: 640px) {
-    .search-popular {
-        padding-right: 32px;
-        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
-        mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
-    }
-}
-.search-popular > * { flex: none; }
-.search-popular-label {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--text-muted, #64748b);
-    margin-right: 2px;
-}
-.search-popular-chip {
+.sr-action {
+    flex: none;
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
+    gap: 6px;
+    height: 36px;
     padding: 0 14px;
-    border-radius: 999px;
-    background: var(--white, #fff);
-    border: 1px solid rgba(255, 106, 0, 0.22);
-    color: #c2410c;
-    font-size: 0.85rem;
+    border: 1px solid rgba(204, 74, 0, 0.35);
+    border-radius: 8px;
+    color: #b93f00;
+    font-size: 0.9rem;
     font-weight: 700;
+    white-space: nowrap;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.sr-action i { font-size: 0.8rem; }
+.sr-row:hover .sr-action,
+.sr-callout:hover .sr-action { background: var(--primary-orange-solid); border-color: var(--primary-orange-solid); color: #fff; }
+
+/* ── Empty / no-results suggestions ── */
+.sr-section { margin: 0 0 20px; padding: 0; }
+.sr-section::before { content: none; } /* global.css's decorative section tint */
+.sr-section-title {
+    margin: 0 0 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+.sr-popular-terms { margin: 0 0 20px; color: var(--text-muted); font-size: 0.95rem; }
+.sr-popular-terms a,
+.sr-request a { color: #b93f00; font-weight: 600; }
+
+.sr-browse { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 24px; }
+.sr-browse-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: #b93f00;
+    font-weight: 600;
     text-decoration: none;
-    box-shadow: 0 2px 8px rgba(255, 106, 0, 0.08);
-    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, color 180ms ease;
 }
-.search-popular-chip:hover {
-    background: linear-gradient(120deg, #cc4a00 0%, #e11d6b 100%);
-    color: #fff;
-    border-color: transparent;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(255, 61, 129, 0.25);
+.sr-browse-link:hover { text-decoration: underline; color: #9a3412; }
+
+.sr-callout {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-xs);
+    min-height: 76px;
 }
-:root[data-theme="dark"] .search-popular-chip { color: #fdba74; border-color: rgba(255, 140, 58, 0.3); }
+.sr-callout-text {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+.sr-request { margin: 20px 0 0; color: var(--text-muted); font-size: 0.95rem; }
+
+/* Recent searches (nav-search.js fills #searchRecent with .search-popular-chip links). */
+.sr-recent {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 20px;
+}
+.sr-recent[hidden] { display: none; }
+.sr-recent .search-popular-label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+.sr-recent .search-popular-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text-main);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+.sr-recent .search-popular-chip:hover { border-color: rgba(204, 74, 0, 0.45); color: #b93f00; }
+
+/* ── Dark ── */
+:root[data-theme="dark"] .sr-input:hover,
+:root[data-theme="dark"] .sr-type:hover { border-color: #475569; }
+:root[data-theme="dark"] .sr-row:hover,
+:root[data-theme="dark"] .sr-callout:hover { background: rgba(255, 140, 58, 0.07); }
+:root[data-theme="dark"] .sr-tile { background: rgba(255, 140, 58, 0.14); color: #fdba74; }
+:root[data-theme="dark"] .sr-action { border-color: rgba(253, 186, 116, 0.4); color: #fdba74; }
+:root[data-theme="dark"] .sr-popular-terms a,
+:root[data-theme="dark"] .sr-request a,
+:root[data-theme="dark"] .sr-browse-link,
+:root[data-theme="dark"] .sr-recent .search-popular-chip:hover { color: #fdba74; }
+:root[data-theme="dark"] .sr-browse-link:hover { color: #fed7aa; }
+:root[data-theme="dark"] #search-suggest-list { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4); }
+
+/* ── Phones: same rows, field on its own line, Type below it ── */
+@media (max-width: 640px) {
+    #main-content.search-page { padding: 20px 0 48px; }
+    .sr-wrap { padding: 0 16px; }
+    .sr-title { font-size: 1.3rem; }
+    .sr-sub { font-size: 0.9rem; }
+    .sr-form,
+    .sr-form--typed { grid-template-columns: minmax(0, 1fr) auto; margin-bottom: 18px; }
+    .sr-type { grid-column: 1 / -1; grid-row: 2; }
+    .sr-type-select { flex: 1; min-width: 0; }
+    .sr-submit { grid-column: 2; padding: 0 16px; }
+    .sr-row, .sr-callout { gap: 12px; padding: 12px 14px; }
+    .sr-tile { width: 36px; height: 36px; font-size: 0.95rem; }
+    .sr-tile--lg { width: 40px; height: 40px; }
+    .sr-name { font-size: 0.95rem; }
+    .sr-line { font-size: 0.83rem; }
+    .sr-desc { display: none; } /* the kind + count is what fits one line at 390px */
+    .sr-action { height: 34px; padding: 0 10px; font-size: 0.85rem; }
+    .sr-action i { display: none; }
+    .sr-browse { gap: 0 20px; margin-bottom: 16px; }
+}

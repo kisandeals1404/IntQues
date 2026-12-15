@@ -56,56 +56,12 @@
     margin: 0;
 }
 
-/* ── Quiz gradient thumbnail (replaces photo) ─── */
-
-.qz-thumb {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    color: #fff;
-    text-align: center;
-    padding: 0 12px;
-}
-.qz-thumb i {
-    font-size: 2.8rem;
-    filter: drop-shadow(0 2px 12px rgba(0,0,0,0.18));
-    transition: transform 0.35s cubic-bezier(0.2,0.9,0.3,1);
-}
-.of-card:hover .qz-thumb i { transform: scale(1.15); }
-
-.qz-thumb-label {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    opacity: 0.8;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-/* Light-bg gradient overrides */
-.qc-style-js .qz-thumb,
-.qc-style-aws .qz-thumb,
-.qc-style-react .qz-thumb,
-.qc-style-spring .qz-thumb,
-.qc-style-android .qz-thumb { color: inherit; }
-
-/* List view: hide label (name is shown in card body) */
-.of-list.list-view .qz-thumb-label { display: none; }
-
-/* Tighter icon in list view */
-.of-list.list-view .qz-thumb { gap: 0; }
-.of-list.list-view .qz-thumb i { font-size: 2.2rem; }
-
 /* ── Quiz badge ─────────────────────────────── */
 
 .qz-tag-quiz {
     display: inline-flex;
     align-items: center;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -216,6 +172,14 @@
     .qz-list-hero-badge  { display: none; }
 }
 
+/* Phone: the band loses its background (premium.css, ≤640px), so its clipping box only showed
+   as a hard edge — cutting the orbs and the icon's glow off mid-shape. Drop the orbs and let the
+   glow fade out naturally. */
+@media (max-width: 640px) {
+    .qz-list-hero { overflow: visible; border-bottom: 0; }
+    .qz-list-hero .qz-hero-orb { display: none; }
+}
+
 /* ════════════════════════════════════════════════════════════════════════
    QUIZ MODE PAGE
 ════════════════════════════════════════════════════════════════════════ */
@@ -273,8 +237,8 @@
     right: 0;
 }
 .qmode-hero-back:hover {
-    border-color: #ff6a00;
-    color: #ff6a00;
+    border-color: var(--primary-orange);
+    color: var(--primary-orange);
     background: rgba(255,106,0,0.12);
     text-decoration: none;
 }
@@ -350,7 +314,7 @@
     letter-spacing: 0;
 }
 .qmode-exam-kpi-lbl {
-    font-size: 0.67rem;
+    font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -410,13 +374,13 @@
     border-radius: 20px 20px 0 0;
 }
 .qmode-card--practice .qmode-card-accent { background: linear-gradient(90deg, #22c55e, #4ade80); }
-.qmode-card--exam     .qmode-card-accent { background: linear-gradient(90deg, #ff6a00, #ff9a44); }
+.qmode-card--exam     .qmode-card-accent { background: linear-gradient(90deg, var(--primary-orange), #ff9a44); }
 
 /* ── Mode badge (top-right) ─────────── */
 .qmode-card-badge {
     position: absolute;
     top: 20px; right: 20px;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.07em;
@@ -499,7 +463,7 @@
     margin-top: auto;
 }
 .qmode-count-label {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: #94a3b8;
     text-transform: uppercase;
@@ -510,6 +474,7 @@
 .qmode-count-pill {
     flex: 1;
     padding: 8px 4px;
+    min-height: 44px;
     border: 1.5px solid #e2e8f0;
     border-radius: 10px;
     font-size: 0.88rem;
@@ -645,7 +610,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     background: #22c55e;
     border-radius: 0 2px 2px 0;
 }
-.qplay-topbar--exam::before { background: #ff6a00; }
+.qplay-topbar--exam::before { background: var(--primary-orange); }
 
 /* ── Inner layout ──────────────────────────────── */
 
@@ -704,23 +669,6 @@ body.quiz-exam-lockdown .whatsapp-float {
 
 /* ── Course info block ─────────────────────────── */
 
-.qplay-tb-info {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    min-width: 0;
-}
-
-.qplay-tb-mode-tag {
-    font-size: 0.6rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: #22c55e;
-    line-height: 1;
-}
-.qplay-topbar--exam .qplay-tb-mode-tag { color: #fb923c; }
-
 .qplay-tb-course {
     font-size: 0.92rem;
     font-weight: 700;
@@ -735,20 +683,6 @@ body.quiz-exam-lockdown .whatsapp-float {
 
 @media (max-width: 640px) {
     .qplay-tb-course { max-width: 160px; font-size: 0.84rem; }
-}
-
-/* ── Center: practice counter / exam timer ─────── */
-
-.qplay-tb-counter {
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: #475569;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-    background: #f1f5f9;
-    padding: 5px 12px;
-    border-radius: 8px;
-    border: 1px solid #e2e8f0;
 }
 
 /* Exam timer */
@@ -791,7 +725,7 @@ body.quiz-exam-lockdown .whatsapp-float {
 }
 .qplay-ring-arc {
     fill: none;
-    stroke: #ff6a00;
+    stroke: var(--primary-orange);
     stroke-width: 3.5;
     stroke-linecap: round;
     transition: stroke-dashoffset 0.9s linear, stroke 0.3s;
@@ -823,7 +757,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     transition: all 0.15s;
     white-space: nowrap;
 }
-.qplay-tb-palette-btn:hover { border-color: #ff6a00; color: #ff6a00; background: #fff7ed; }
+.qplay-tb-palette-btn:hover { border-color: var(--primary-orange); color: var(--primary-orange); background: #fff7ed; }
 .qplay-topbar--exam .qplay-tb-palette-btn {
     border-color: rgba(255,255,255,0.1);
     background: rgba(255,255,255,0.06);
@@ -870,12 +804,12 @@ body.quiz-exam-lockdown .whatsapp-float {
 }
 .qplay-pgbar-fill {
     height: 100%;
-    background: linear-gradient(90deg, #ff6a00, #ffb347);
+    background: linear-gradient(90deg, var(--primary-orange), #ffb347);
     border-radius: 100px;
     transition: width 0.4s ease;
 }
 .qplay-topbar--practice ~ .qplay-layout .qplay-pgbar-fill,
-.qplay-panel .qplay-pgbar-fill { background: linear-gradient(90deg, #ff6a00, #ffb347); }
+.qplay-panel .qplay-pgbar-fill { background: linear-gradient(90deg, var(--primary-orange), #ffb347); }
 .qplay-pgbar-pct {
     font-size: 0.75rem;
     font-weight: 800;
@@ -915,14 +849,14 @@ body.quiz-exam-lockdown .whatsapp-float {
     gap: 5px;
 }
 .qplay-qnumber {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 800;
     color: #94a3b8;
     text-transform: uppercase;
     letter-spacing: 0.1em;
 }
 .qplay-qtotal {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     color: #cbd5e1;
     font-weight: 600;
 }
@@ -933,7 +867,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     flex-wrap: wrap;
 }
 .qplay-qtag {
-    font-size: 0.67rem;
+    font-size: 0.75rem;
     font-weight: 600;
     padding: 2px 8px;
     border-radius: 100px;
@@ -985,12 +919,12 @@ body.quiz-exam-lockdown .whatsapp-float {
    exactly the same on every device. */
 @media (hover: hover) and (pointer: fine) {
     .qplay-option:not(:disabled):hover {
-        border-color: #ff6a00;
+        border-color: var(--primary-orange);
         background: #fff7ed;
         box-shadow: 0 0 0 3px rgba(255,106,0,0.07);
     }
 }
-.qplay-option.selected        { border-color: #ff6a00; background: #fff7ed; }
+.qplay-option.selected        { border-color: var(--primary-orange); background: #fff7ed; }
 .qplay-option.correct         { border-color: #16a34a; background: #f0fdf4; animation: qplay-pop 380ms ease; }
 .qplay-option.wrong           { border-color: #dc2626; background: #fef2f2; animation: qplay-shake 380ms ease; }
 .qplay-option.reveal-correct  { border-color: #16a34a; background: #f0fdf4; animation: qplay-pop 380ms ease; }
@@ -1025,7 +959,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     margin-top: 1px;
     transition: all 0.13s;
 }
-.qplay-option.selected .qplay-opt-letter        { background: #cc4a00; border-color: #ff6a00; color: #fff; }
+.qplay-option.selected .qplay-opt-letter        { background: #cc4a00; border-color: var(--primary-orange); color: #fff; }
 .qplay-option.correct .qplay-opt-letter,
 .qplay-option.reveal-correct .qplay-opt-letter  { background: #16a34a; border-color: #16a34a; color: #fff; }
 .qplay-option.wrong .qplay-opt-letter           { background: #dc2626; border-color: #dc2626; color: #fff; }
@@ -1048,7 +982,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     font-weight: 800;
     padding: 2px 8px;
     border-radius: 100px;
@@ -1072,7 +1006,7 @@ body.quiz-exam-lockdown .whatsapp-float {
         width: 18px;
         height: 18px;
         justify-content: center;
-        font-size: 0.72rem;
+        font-size: 0.75rem;
     }
     .qplay-opt-label-text { display: none; }
 }
@@ -1176,7 +1110,7 @@ body.quiz-exam-lockdown .whatsapp-float {
 }
 
 .qplay-fb-expl-label {
-    font-size: 0.67rem;
+    font-size: 0.75rem;
     font-weight: 800;
     color: #92400e;
     text-transform: uppercase;
@@ -1222,16 +1156,13 @@ body.quiz-exam-lockdown .whatsapp-float {
 }
 
 /* Prev button */
-.qplay-nav-btn--prev,
-.qplay-nav-btn--ghost {
+.qplay-nav-btn--prev {
     background: #f8fafc;
     border-color: #e2e8f0;
     color: #64748b;
 }
-.qplay-nav-btn--prev:hover:not(:disabled),
-.qplay-nav-btn--ghost:hover:not(:disabled) { border-color: #94a3b8; color: #0f172a; background: #fff; }
-.qplay-nav-btn--prev:disabled,
-.qplay-nav-btn--ghost:disabled {
+.qplay-nav-btn--prev:hover:not(:disabled) { border-color: #94a3b8; color: #0f172a; background: #fff; }
+.qplay-nav-btn--prev:disabled {
     opacity: 0.4;
     cursor: not-allowed;
     background: #f1f5f9;
@@ -1307,7 +1238,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     font-size: 1.65rem;
     margin-bottom: 18px;
 }
-.qplay-finish-ico--exam     { background: #fff7ed; color: #ff6a00; }
+.qplay-finish-ico--exam     { background: #fff7ed; color: var(--primary-orange); }
 .qplay-finish-ico--practice { background: #f0fdf4; color: #22c55e; }
 
 .qplay-finish-heading {
@@ -1351,7 +1282,7 @@ body.quiz-exam-lockdown .whatsapp-float {
 .qplay-finish-stat-n--red   { color: #dc2626; }
 .qplay-finish-stat-n--muted { color: #94a3b8; }
 .qplay-finish-stat-l {
-    font-size: 0.67rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: #94a3b8;
     text-transform: uppercase;
@@ -1408,7 +1339,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     text-decoration: none;
     transition: all 0.15s;
 }
-.qplay-ghost-btn:hover { border-color: #ff6a00; color: #ff6a00; background: #fff7ed; text-decoration: none; }
+.qplay-ghost-btn:hover { border-color: var(--primary-orange); color: var(--primary-orange); background: #fff7ed; text-decoration: none; }
 
 .qplay-saving-row {
     font-size: 0.83rem;
@@ -1535,7 +1466,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     display: flex;
     align-items: center;
     gap: 5px;
-    font-size: 0.64rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: #64748b;
     text-transform: uppercase;
@@ -1554,7 +1485,7 @@ body.quiz-exam-lockdown .whatsapp-float {
 .qp-leg--correct::before  { background: #dcfce7;  border: 1.5px solid #86efac; }
 .qp-leg--wrong::before    { background: #fee2e2;  border: 1.5px solid #fca5a5; }
 .qp-leg--review::before   { background: #fef3c7;  border: 1.5px solid #fcd34d; }
-.qp-leg--active::before   { background: #ff6a00;  border: 1.5px solid #ff6a00; }
+.qp-leg--active::before   { background: var(--primary-orange);  border: 1.5px solid var(--primary-orange); }
 
 /* Number grid */
 .qp-grid {
@@ -1579,7 +1510,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     transition: all 0.13s;
     font-family: inherit;
 }
-.qp-num:hover { border-color: #ff6a00; color: #ff6a00; background: #fff7ed; }
+.qp-num:hover { border-color: var(--primary-orange); color: var(--primary-orange); background: #fff7ed; }
 
 .qp-num--default   { background: #f8fafc; border-color: #e2e8f0; color: #64748b; }
 .qp-num--answered  { background: #dbeafe; border-color: #93c5fd; color: #1d4ed8; }
@@ -1587,7 +1518,7 @@ body.quiz-exam-lockdown .whatsapp-float {
 .qp-num--correct   { background: #dcfce7; border-color: #86efac; color: #15803d; }
 .qp-num--wrong     { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
 .qp-num--review    { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
-.qp-num--active    { background: #cc4a00 !important; border-color: #ff6a00 !important; color: #fff !important; box-shadow: 0 2px 8px rgba(255,106,0,0.35); }
+.qp-num--active    { background: #cc4a00 !important; border-color: var(--primary-orange) !important; color: #fff !important; box-shadow: 0 2px 8px rgba(255,106,0,0.35); }
 
 .qp-drawer-footer {
     padding: 14px 18px;
@@ -2059,7 +1990,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 700;
     flex-shrink: 0;
 }
@@ -2196,7 +2127,7 @@ body.quiz-exam-lockdown .whatsapp-float {
 .qhist-arrow { color: var(--text-muted); font-size: 0.9rem; }
 
 .qhist-mode-pill {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 700;
     padding: 2px 7px;
     border-radius: 100px;
@@ -2283,17 +2214,6 @@ body.quiz-exam-lockdown .whatsapp-float {
 }
 
 .aqz-course-table tr:last-child td { border-bottom: none; }
-
-/* ════════════════════════════════════════
-   COURSE CARD — name overflow / tooltip
-════════════════════════════════════════ */
-
-.quiz-course-name {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
 
 /* ════════════════════════════════════════
    TAB-SWITCH WARNING MODAL  (exam only)
@@ -2400,7 +2320,7 @@ body.quiz-exam-lockdown .whatsapp-float {
 .pgate-icon {
     font-size: 2.4rem;
     margin-bottom: 12px;
-    color: var(--primary-orange, #ff6a00);
+    color: var(--primary-orange, var(--primary-orange));
 }
 
 .pgate-title {
@@ -2429,13 +2349,6 @@ body.quiz-exam-lockdown .whatsapp-float {
     background: #0f172a;
     object-fit: cover;
     transform: scaleX(-1); /* mirror, like a selfie cam */
-}
-.pgate-preview-ok {
-    display: block;
-    margin-top: 8px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: #16a34a;
 }
 
 .pgate-error {
@@ -2561,7 +2474,7 @@ body.quiz-exam-lockdown .whatsapp-float {
 }
 
 .qprof-hero-eyebrow {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.12em;
@@ -2589,7 +2502,7 @@ body.quiz-exam-lockdown .whatsapp-float {
 .qprof-course-sel { flex-shrink: 0; }
 .qprof-sel-label {
     display: block;
-    font-size: 0.63rem;
+    font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -2622,7 +2535,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     top: 50%;
     transform: translateY(-50%);
     color: rgba(255,255,255,0.38);
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     pointer-events: none;
 }
 
@@ -2651,7 +2564,7 @@ body.quiz-exam-lockdown .whatsapp-float {
 }
 .qprof-stat-icon {
     font-size: 0.92rem;
-    color: #ff6a00;
+    color: var(--primary-orange);
     margin-bottom: 9px;
     opacity: 0.85;
 }
@@ -2664,14 +2577,14 @@ body.quiz-exam-lockdown .whatsapp-float {
     margin-bottom: 3px;
 }
 .qprof-stat-label {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: #94a3b8;
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
 .qprof-stat-note {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     color: #cbd5e1;
     margin-top: 4px;
 }
@@ -2702,18 +2615,18 @@ body.quiz-exam-lockdown .whatsapp-float {
     margin: 0;
 }
 .qprof-card-title i { color: #94a3b8; font-size: 0.82rem; }
-.qprof-card-sub { font-size: 0.72rem; color: #94a3b8; }
+.qprof-card-sub { font-size: 0.75rem; color: #94a3b8; }
 .qprof-see-all {
     font-size: 0.78rem;
     font-weight: 700;
-    color: #ff6a00;
+    color: var(--primary-orange);
     text-decoration: none;
     display: flex;
     align-items: center;
     gap: 4px;
     transition: opacity 0.15s;
 }
-.qprof-see-all:hover { opacity: 0.7; color: #ff6a00; text-decoration: none; }
+.qprof-see-all:hover { opacity: 0.7; color: var(--primary-orange); text-decoration: none; }
 
 /* ── Score trend ─────────────────────────────────────────────── */
 .qprof-trend-card { margin-bottom: 18px; }
@@ -2727,7 +2640,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     color: #cbd5e1;
     font-weight: 600;
     padding-right: 8px;
@@ -2798,7 +2711,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     border-radius: 10px;
 }
 .qprof-focus-hdr {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -2882,14 +2795,14 @@ body.quiz-exam-lockdown .whatsapp-float {
 .qprof-topic-pct--moderate { color: #b45309; }
 .qprof-topic-pct--weak     { color: #dc2626; }
 .qprof-topic-counts {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     color: #94a3b8;
     min-width: 54px;
     text-align: right;
     flex-shrink: 0;
 }
 .qprof-topic-badge {
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -2901,6 +2814,11 @@ body.quiz-exam-lockdown .whatsapp-float {
 .qprof-topic-badge--strong   { background: #dcfce7; color: #15803d; }
 .qprof-topic-badge--moderate { background: #fef3c7; color: #92400e; }
 .qprof-topic-badge--weak     { background: #fee2e2; color: #991b1b; }
+/* Too few answers to judge, or skipped only (QA #10/#11): neutral, not a verdict. */
+.qprof-topic-badge--new      { background: #f1f5f9; color: #475569; }
+.qprof-topic-pct--unanswered { color: #64748b; }
+html[data-theme="dark"] .qprof-topic-badge--new { background: rgba(148,163,184,.16); color: #cbd5e1; }
+html[data-theme="dark"] .qprof-topic-pct--unanswered { color: #94a3b8; }
 
 /* ── Difficulty rows ─────────────────────────────────────────── */
 .qprof-diff-list { display: flex; flex-direction: column; }
@@ -2947,7 +2865,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     flex-shrink: 0;
 }
 .qprof-diff-sub {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     color: #94a3b8;
     min-width: 48px;
     text-align: right;
@@ -2967,7 +2885,7 @@ body.quiz-exam-lockdown .whatsapp-float {
 }
 .qprof-mode-half:last-child { border-right: none; }
 .qprof-mode-ico { font-size: 1.35rem; margin-bottom: 7px; }
-.qprof-mode-ico--exam     { color: #ff6a00; }
+.qprof-mode-ico--exam     { color: var(--primary-orange); }
 .qprof-mode-ico--practice { color: #22c55e; }
 .qprof-mode-val {
     font-size: 1.7rem;
@@ -2977,7 +2895,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     line-height: 1;
 }
 .qprof-mode-label {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -3005,7 +2923,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 800;
     flex-shrink: 0;
     border: 2.5px solid;
@@ -3025,7 +2943,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     gap: 8px;
 }
 .qprof-recent-skipped {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     color: #94a3b8;
     font-weight: 500;
 }
@@ -3037,7 +2955,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     gap: 6px;
     flex-wrap: wrap;
 }
-.qprof-recent-arrow { color: #d1d9ec; font-size: 0.72rem; flex-shrink: 0; }
+.qprof-recent-arrow { color: #d1d9ec; font-size: 0.75rem; flex-shrink: 0; }
 
 /* ── Empty / no-data states ──────────────────────────────────── */
 .qprof-empty {
@@ -3123,7 +3041,7 @@ body.quiz-exam-lockdown .whatsapp-float {
     align-items: center;
     justify-content: center;
     font-size: 1.9rem;
-    color: #ff6a00;
+    color: var(--primary-orange);
     background: linear-gradient(135deg, rgba(255,106,0,0.10), rgba(255,140,58,0.06));
     box-shadow: 0 0 0 6px rgba(255,106,0,0.05);
 }
@@ -3162,13 +3080,13 @@ body.quiz-exam-lockdown .whatsapp-float {
 }
 
 /* Individual piece positions, colours and delays */
-.conf-1  { left:  6%; background: #ff6a00; animation-delay: 0.00s; width: 8px;  height: 13px; transform: rotate(15deg); }
+.conf-1  { left:  6%; background: var(--primary-orange); animation-delay: 0.00s; width: 8px;  height: 13px; transform: rotate(15deg); }
 .conf-2  { left: 15%; background: #22c55e; animation-delay: 0.20s; border-radius: 50%; }
 .conf-3  { left: 26%; background: #3b82f6; animation-delay: 0.40s; width: 13px; height:  7px; }
 .conf-4  { left: 37%; background: #f59e0b; animation-delay: 0.10s; border-radius: 50%; }
 .conf-5  { left: 49%; background: #ec4899; animation-delay: 0.50s; width: 9px;  height: 14px; transform: rotate(-20deg); }
 .conf-6  { left: 59%; background: #8b5cf6; animation-delay: 0.25s; }
-.conf-7  { left: 70%; background: #ff6a00; animation-delay: 0.35s; border-radius: 50%; }
+.conf-7  { left: 70%; background: var(--primary-orange); animation-delay: 0.35s; border-radius: 50%; }
 .conf-8  { left: 81%; background: #22c55e; animation-delay: 0.15s; width: 12px; height:  7px; }
 .conf-9  { left: 90%; background: #3b82f6; animation-delay: 0.45s; border-radius: 50%; }
 .conf-10 { left: 21%; background: #f59e0b; animation-delay: 0.60s; width:  7px; height: 12px; transform: rotate(30deg); }
@@ -3230,7 +3148,7 @@ body.quiz-exam-lockdown .whatsapp-float {
 }
 
 .qlb-you-tag {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: var(--primary-orange);
     margin-left: 6px;
@@ -3352,7 +3270,7 @@ body.quiz-exam-lockdown .whatsapp-float {
 .qresult-save:hover { color: var(--text-main); border-color: var(--text-subtle, #94a3b8); }
 .qresult-save.is-saved { color: #c2410c; border-color: rgba(234, 88, 12, 0.45); background: rgba(255, 106, 0, 0.08); }
 html[data-theme="dark"] .qresult-save.is-saved { color: #fdba74; border-color: rgba(253, 186, 116, 0.45); background: rgba(255, 106, 0, 0.12); }
-.qresult-save:focus-visible { outline: 2px solid #ff6a00; outline-offset: 2px; }
+.qresult-save:focus-visible { outline: 2px solid var(--primary-orange); outline-offset: 2px; }
 
 .qresult-save-toast {
     position: fixed; left: 50%; transform: translateX(-50%);
@@ -3379,7 +3297,7 @@ html[data-theme="dark"] .qresult-save-toast a { color: #c2410c; }
     font-size: 0.85rem; font-weight: 600; text-decoration: none;
 }
 .qsaved-chip span { color: var(--text-muted); font-weight: 700; }
-.qsaved-chip.is-active { background: #cc4a00; border-color: #ff6a00; color: #fff; }
+.qsaved-chip.is-active { background: #cc4a00; border-color: var(--primary-orange); color: #fff; }
 .qsaved-chip.is-active span { color: rgba(255, 255, 255, 0.85); }
 .qsaved-list { display: flex; flex-direction: column; gap: 12px; }
 .qsaved-course { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.03em; }
@@ -3400,7 +3318,7 @@ html[data-theme="dark"] .qsaved-reveal { color: #fdba74; background: rgba(255, 1
 .qsaved-item:not(.is-revealed) .qresult-review-opt .fa-check,
 .qsaved-item:not(.is-revealed) .qresult-review-expl { display: none; }
 .qsaved-empty { text-align: center; padding: 48px 16px; color: var(--text-muted); }
-.qsaved-empty > i { font-size: 2rem; color: #ff6a00; margin-bottom: 12px; display: block; }
+.qsaved-empty > i { font-size: 2rem; color: var(--primary-orange); margin-bottom: 12px; display: block; }
 .qsaved-empty h2 { font-size: 1.1rem; color: var(--text-main); margin-bottom: 6px; }
 .qsaved-empty p { max-width: 46ch; margin: 0 auto; overflow-wrap: anywhere; }
 .qsaved-empty .qresult-btn { display: inline-flex; margin-top: 16px; }
@@ -3411,3 +3329,24 @@ html[data-theme="dark"] .qsaved-reveal { color: #fdba74; background: rgba(255, 1
 .qresult-upsell p { margin: 4px 0 0; font-size: .9rem; opacity: .85; }
 .qresult-upsell > div { flex: 1; }
 @media (max-width: 560px) { .qresult-upsell { flex-wrap: wrap; } .qresult-upsell .qresult-btn { width: 100%; justify-content: center; } }
+
+/* Score per difficulty on the result page: "Easy 9/10 · Medium 4/6 · Hard 1/4" (+ one weak-spot line). */
+.qresult-levels { text-align: center; margin: 4px 0 18px; }
+.qresult-levels-row { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 10px; font-size: 0.92rem; }
+.qresult-level { font-weight: 600; color: #15803d; }
+.qresult-level strong { font-variant-numeric: tabular-nums; }
+.qresult-level--medium { color: #b45309; }
+.qresult-level--hard   { color: #b91c1c; }
+.qresult-levels-sep { color: var(--text-subtle, #94a3b8); }
+.qresult-levels-tip { margin: 6px 0 0; font-size: 0.85rem; color: var(--text-muted, #64748b); }
+html[data-theme="dark"] .qresult-level--basic  { color: #86efac; }
+html[data-theme="dark"] .qresult-level--medium { color: #fcd34d; }
+html[data-theme="dark"] .qresult-level--hard   { color: #fca5a5; }
+
+/* ── UX review (learner): quiz-mode page uses the shared page gutter ── */
+@media (max-width: 575px) {
+    body:not(.admin-body) main.qmode-page .container { padding-left: var(--page-gutter) !important; padding-right: var(--page-gutter) !important; }
+}
+
+/* Course-request upsell sits after the list (and pager) — browsing first, upsell second. */
+.of-body--qz .of-request-course-cta--after { margin: 28px 0 8px; }

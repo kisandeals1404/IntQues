@@ -67,6 +67,9 @@
         btn.addEventListener('click', function () {
             if (active) {
                 var mine = active.form === form;
+                // Marked first: abort() still fires onend, which submitted whatever was half-heard,
+                // so "tap again to cancel" (or starting the mic in another box) ran a search anyway.
+                active.cancelled = true;
                 try { active.rec.abort(); } catch (e) { /* already stopped */ }
                 if (mine) return; // second tap = cancel
             }
@@ -76,7 +79,8 @@
             rec.maxAlternatives = 1;
             rec.continuous = false;
             var finalText = '';
-            active = { rec: rec, form: form };
+            var session = { rec: rec, form: form, cancelled: false };
+            active = session;
             form.classList.add('is-listening');
             btn.setAttribute('aria-label', 'Stop listening');
             input.value = '';
@@ -103,6 +107,7 @@
             rec.onend = function () {
                 var q = tidy(finalText) || input.value.trim();
                 stop();
+                if (session.cancelled) { input.value = ''; return; }
                 if (!q) return;
                 input.value = q;
                 if (typeof form.requestSubmit === 'function') form.requestSubmit();

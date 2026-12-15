@@ -7,8 +7,8 @@
     --glow-orange:   0 0 0 0 rgba(255,106,0,0.55);
     --shadow-card:   0 8px 32px rgba(6,9,22,0.07);
     --shadow-card-hover: 0 22px 56px rgba(6,9,22,0.13);
-    --radius-card:   20px;
-    --gradient-hero: linear-gradient(135deg,#ff6a00 0%,#ff8c3a 55%,#ff9f1c 100%);
+    --radius-card:   16px;
+    --gradient-hero: linear-gradient(135deg,var(--primary-orange) 0%,#ff8c3a 55%,#ff9f1c 100%);
     --gradient-cool: linear-gradient(135deg,#6366f1,#06b6d4);
     --gradient-warm: linear-gradient(135deg,#f97316,#facc15);
     --transition-bounce: all 360ms cubic-bezier(0.34,1.56,0.64,1);
@@ -65,25 +65,17 @@
    CARD UPGRADE — gradient border on hover
 ========================================= */
 .card-clean,
-.curriculum-card-v2,
-.testimonials-card,
-.ta-card,
-.instructors-card-v2 {
+.ta-card {
     box-shadow: var(--shadow-card);
     transition: var(--transition-bounce);
 }
 .card-clean:hover,
-.curriculum-card-v2:hover,
-.testimonials-card:hover,
-.ta-card:hover,
-.instructors-card-v2:hover {
+.ta-card:hover {
     box-shadow: var(--shadow-card-hover);
     transform: translateY(-8px);
 }
 
 /* Gradient top-border accent on hover */
-.curriculum-card-v2::before,
-.testimonials-card::before,
 .ta-card::before {
     content: "";
     position: absolute;
@@ -98,8 +90,6 @@
     transition: opacity 320ms ease;
     pointer-events: none;
 }
-.curriculum-card-v2:hover::before,
-.testimonials-card:hover::before,
 .ta-card:hover::before { opacity: 1; }
 
 /* =========================================
@@ -134,66 +124,6 @@
     transition: transform 280ms cubic-bezier(0.2,0.9,0.2,1);
 }
 .navbar-nav .nav-link:hover::after { transform: scaleX(1); }
-
-/* Fallback toggler icon to keep mobile hamburger visible in bundled mode */
-.navbar-toggler-icon {
-    width: 1.5em;
-    height: 1.5em;
-    display: inline-block;
-    position: relative;
-    background: none !important;
-}
-
-.navbar-toggler-icon::before {
-    content: "";
-    position: absolute;
-    left: 2px;
-    right: 2px;
-    top: 6px;
-    height: 2px;
-    background: rgba(33, 37, 41, 0.9);
-    border-radius: 2px;
-    box-shadow: 0 6px 0 rgba(33, 37, 41, 0.9), 0 -6px 0 rgba(33, 37, 41, 0.9);
-}
-
-.navbar-toggler-fallback {
-    display: inline-block;
-    font-size: 1.45rem;
-    line-height: 1;
-    color: rgba(33, 37, 41, 0.9);
-    font-weight: 700;
-}
-
-/* =========================================
-   PRICING CARD — animated gradient border + glow
-========================================= */
-.pricing-card-featured {
-    background: linear-gradient(160deg, #fff 0%, #fff8f4 100%);
-    border: 2px solid transparent;
-    background-clip: padding-box;
-    box-shadow: 0 0 0 2px rgba(255,106,0,0.12), var(--shadow-card);
-    transition: var(--transition-bounce);
-}
-.pricing-card-featured:hover {
-    box-shadow: 0 0 0 2px rgba(255,106,0,0.35), var(--shadow-card-hover);
-    transform: translateY(-10px);
-}
-
-/* Pricing feature list check icons */
-.pricing-features-list li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 0;
-    border-bottom: 1px solid rgba(6,9,22,0.04);
-    font-weight: 600;
-    color: #1a1a2e;
-    transition: background 220ms ease;
-    border-radius: 8px;
-    padding-left: 8px;
-}
-.pricing-features-list li:hover { background: rgba(255,106,0,0.04); }
-.pricing-features-list li i { color: #10b981; font-size: 1rem; flex-shrink: 0; }
 
 /* =========================================
    FAQ — richer accordion hover
@@ -239,7 +169,7 @@
 .accordion-button:not(.collapsed)::after {
     content: "−";
     transform: none;
-    color: #ff6a00;
+    color: var(--primary-orange);
 }
 
 /* Use explicit icon node in FAQ buttons for resilient rendering. */
@@ -248,6 +178,15 @@
     content: none !important;
 }
 
+/* Question text and +/− on one row at every width: the icon never wraps under a long question
+   on a phone, and never shrinks. */
+.accordion-button:has(> .faq-toggle-icon) {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+}
 .accordion-button .faq-toggle-icon {
     margin-left: auto;
     width: 1.25rem;
@@ -255,33 +194,21 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
+    flex: none;
 }
 
+/* Theme-aware ink (was a fixed rgba(33,37,41,.85): invisible on the dark-mode FAQ cards) */
 .accordion-button .faq-toggle-icon::before {
     content: "+";
     font-size: 1.1rem;
     font-weight: 700;
     line-height: 1;
-    color: rgba(33, 37, 41, 0.85);
+    color: var(--text-muted, #55637a);
 }
 
 .accordion-button:not(.collapsed) .faq-toggle-icon::before {
     content: "−";
-    color: #ff6a00;
-}
-
-/* =========================================
-   TESTIMONIALS — salary badge gradient
-========================================= */
-.testimonials-salary-badge {
-    background: linear-gradient(135deg, rgba(255,106,0,0.06), rgba(255,179,71,0.08));
-    border-left: 4px solid var(--primary-orange);
-}
-.testimonials-card.highlighted {
-    background: linear-gradient(160deg, #fff9f5 0%, #fff 100%);
-    border-color: rgba(255,106,0,0.22);
-    box-shadow: 0 18px 48px rgba(255,106,0,0.10);
+    color: var(--primary-orange);
 }
 
 /* =========================================
@@ -289,7 +216,7 @@
 ========================================= */
 .testimonials-header h2 span,
 .faq-header h2 span {
-    background: linear-gradient(135deg,#ff6a00,#ff8c3a);
+    background: linear-gradient(135deg,var(--primary-orange),#ff8c3a);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -316,8 +243,7 @@
    headings were already correctly light-on-dark and must stay theme-aware. */
 .bz-hero h1,
 .bz-section-header h2,
-.bz-feature-card h3,
-.bz-how-step h3 { color: #0f172a !important; }
+.bz-feature-card h3 { color: #0f172a !important; }
 
 /* about.ftl (/about) — same fixed-light-page pattern as /business above. */
 .about-section-title,
@@ -399,7 +325,7 @@ html { scroll-padding-top: 80px; }
         text-decoration: none;
         color: #94a3b8;
         font-weight: 700;
-        font-size: 0.66rem;
+        font-size: 0.75rem;
         letter-spacing: 0.01em;
         transition: color 160ms ease;
         touch-action: manipulation;
@@ -409,7 +335,7 @@ html { scroll-padding-top: 80px; }
     .mtb-tab i { font-size: 1.15rem; transition: transform 160ms ease; }
 
     .mtb-tab.mtb-active {
-        color: #ff6a00;
+        color: var(--primary-orange);
     }
     .mtb-tab.mtb-active i {
         transform: translateY(-1px);
@@ -417,7 +343,7 @@ html { scroll-padding-top: 80px; }
 
     .mtb-tab:hover,
     .mtb-tab:active {
-        color: #ff6a00;
+        color: var(--primary-orange);
     }
 }
 
@@ -436,7 +362,7 @@ html { scroll-padding-top: 80px; }
 }
 
 /* Standardize section containers */
-.container, .cp-container, .certificate-grid, .instructors-section .container {
+.container {
     max-width: var(--ux-max-width);
 }
 /* Make section overlay much lighter so content reads clearly */
@@ -448,21 +374,17 @@ section::before { opacity: 0.12 !important; }
 footer { padding: clamp(28px,4vw,56px) 0; background:#071022; color: #e6eef6; }
 footer a { color: #ffd2b3; }
 /* Ensure buttons align center across many sections */
-section .actions, .section-actions, .cta-row { display:flex; justify-content:center; gap:12px; }
+section .actions { display:flex; justify-content:center; gap:12px; }
 /* Slightly larger, more legible body copy on desktop */
 @media (min-width: 992px) { p { font-size: 1.03rem; } }
 /* Reduce heavy overlay on small screens */
 @media (max-width:768px) { section::before { opacity: 0.06 !important; } }
 /* Make CTA micro-animation subtle across site */
-.site-cta, .hp-btn-shiny, .pricing-btn-primary, .cp-main-button, .certificate-btn-primary { transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms ease; }
-/* Utility */
-.visual-center { display:flex; justify-content:center; align-items:center; }
+.pricing-btn-primary, .cp-main-button, .certificate-btn-primary { transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms ease; }
 /* Decorative glows */
-.hp-orb, .cp-bg-glow, .instructors-bg-glow, .cta-glow { opacity: 0.28 !important; }
+.cp-bg-glow { opacity: 0.28 !important; }
 /* Responsive headings */
 h2 { font-size: clamp(1.35rem, 2.6vw, 2.2rem); line-height:1.08; }
-/* Footer copyright */
-.footer-copyright { margin-top: 18px; opacity: 0.85; }
 
 
 /* =========================================
@@ -483,27 +405,12 @@ h2 { font-size: clamp(1.35rem, 2.6vw, 2.2rem); line-height:1.08; }
    ──────────────────────────────────────────────────────────── */
 @media (hover: none) {
     .card-clean:hover,
-    .curriculum-card-v2:hover,
-    .testimonials-card:hover,
     .ta-card:hover,
-    .instructors-card-v2:hover,
-    .workshop-card-home:hover,
-    .diff-card:hover,
-    .why-card:hover,
-    .audience-card-course:hover,
-    .include-card:hover,
-    .faq-card:hover,
-    .req-item:hover,
-    .cp-logo-card:hover,
-    .pricing-card:hover,
-    .pricing-card-featured:hover,
     .day-item:hover {
         transform: none !important;
         box-shadow: var(--shadow-card) !important;
     }
     /* Hero/section buttons: keep glow but remove the lift */
-    .hp-btn-shiny:hover,
-    .hp-btn-outline:hover,
     .course-btn-primary:hover,
     .course-btn-outline:hover,
     .cp-main-button:hover,
@@ -515,34 +422,13 @@ h2 { font-size: clamp(1.35rem, 2.6vw, 2.2rem); line-height:1.08; }
    mobile needs tighter rhythm.
    ──────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
-    .testimonials-section { padding: 44px 0 !important; }
     .testimonials-header  { margin-bottom: 36px !important; }
     .testimonials-grid    { margin-bottom: 40px !important; gap: 20px; }
-    .testimonials-cta-box { padding: 32px 24px !important; gap: 20px !important; }
 }
 
 @media (max-width: 576px) {
-    .testimonials-section { padding: 32px 0 !important; }
     .testimonials-header  { margin-bottom: 24px !important; }
     .testimonials-header p { font-size: 1rem !important; }
-    .testimonials-cta-box { padding: 22px 16px !important; border-radius: 20px !important; }
-    .testimonials-cta-content h3 { font-size: 1.25rem; }
-    .testimonials-card-inner { padding: 18px 16px; }
-}
-
-/* ── 4. Curriculum — fix oversized spacing ───────────────────*/
-@media (max-width: 768px) {
-    .curriculum-header  { margin-bottom: 36px !important; }
-    .curriculum-cta-v2  { margin-top: 44px !important; }
-    .cta-box-premium    { padding: 32px 24px !important; }
-    .info-pill-wrapper  { padding: 10px 18px !important; }
-}
-
-@media (max-width: 576px) {
-    .curriculum-header  { margin-bottom: 24px !important; }
-    .curriculum-cta-v2  { margin-top: 28px !important; }
-    .cta-box-premium    { padding: 22px 14px !important; border-radius: 22px !important; }
-    .subtitle-p         { font-size: 1.05rem !important; }
 }
 
 /* ── 5. Footer — reduce excessive top padding on mobile ──────*/
@@ -570,24 +456,14 @@ h2 { font-size: clamp(1.35rem, 2.6vw, 2.2rem); line-height:1.08; }
 
 /* ── 7. Typography: improve readability on narrow screens ────*/
 @media (max-width: 576px) {
-    /* Workshop cards */
-    .wch-desc          { font-size: 0.88rem; }
-    .wch-topics li     { font-size: 0.84rem; }
-    /* Why section cards */
-    .why-card p        { font-size: 0.9rem; }
     /* Day items on live course */
     .day-content p     { font-size: 0.86rem; }
-    /* Diff cards */
-    .diff-card p       { font-size: 0.9rem; }
 }
 
 /* Extra-small phones (≤ 375 px) */
 @media (max-width: 375px) {
-    .hp-main-title         { font-size: 1.3rem !important; line-height: 1.2 !important; }
     .hero-v3-content h1    { font-size: 1.5rem !important; }
     .course-hero-content h1 { font-size: 1.7rem !important; }
-    .hp-description        { font-size: 0.95rem !important; }
-    .hero-premium-v2       { padding: 24px 12px !important; }
     .container             { padding-left: 10px !important; padding-right: 10px !important; }
     /* Exception: flashcard-study.css already reserves 90px each side here specifically so
        the absolutely-positioned back button and counter pill don't overlap the centered
@@ -597,31 +473,11 @@ h2 { font-size: clamp(1.35rem, 2.6vw, 2.2rem); line-height:1.08; }
     .container.fc-study-hero-inner { padding-left: 90px !important; padding-right: 90px !important; }
 }
 
-/* ── 8. Live course code preview — scrollable on small screens*/
-@media (max-width: 480px) {
-    .hero-code-card,
-    .project-preview-card {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
-    .hero-code-body,
-    .preview-body {
-        font-size: 11px;
-        overflow-x: auto;
-    }
-}
-
-/* ── 9. Why section — tighter on mobile ─────────────────────*/
-@media (max-width: 576px) {
-    .why-heading     { margin-bottom: 28px !important; }
-    .why-card        { padding: 20px 16px !important; }
-}
-
 /* ── 10. Mobile tab bar — tighten labels on 320 px ──────────*/
 @media (max-width: 360px) {
     /* 10.4px, not 0.6rem (9.6px) — stay above the 10px readability floor; slight negative
        tracking keeps "Flashcards" inside its 64px slot. */
-    .mtb-tab { font-size: 0.65rem; letter-spacing: -0.01em; }
+    .mtb-tab { font-size: 0.75rem; letter-spacing: -0.01em; }
     .mtb-tab i { font-size: 1.05rem; }
 }
 
@@ -630,11 +486,6 @@ h2 { font-size: clamp(1.35rem, 2.6vw, 2.2rem); line-height:1.08; }
     .course-hero-actions { flex-direction: column; align-items: stretch; }
     .course-btn-primary,
     .course-btn-outline { justify-content: center; }
-}
-
-/* ── 12. Companies logos — prevent overflow on tiny screens ──*/
-@media (max-width: 360px) {
-    .cp-logos-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px; }
 }
 
 /* =========================================
@@ -655,9 +506,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ── Section: consistent vertical rhythm ── */
-.faq-section,
-.pricing-section,
-.testimonials-section {
+.faq-section {
     padding: clamp(48px, 7vw, 80px) 0;
 }
 
@@ -674,11 +523,6 @@ textarea {
 
 /* ── Smooth scroll snap for anchor links ── */
 html { scroll-padding-top: 80px; }
-
-/* ── Page transition fade ─────────────── */
-.page-transition-in {
-    animation: fadeUp 320ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
-}
 
 /* ── Auth/form page shell polish ──────── */
 .auth-shell {
@@ -700,7 +544,7 @@ html { scroll-padding-top: 80px; }
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 4px;
-    background: linear-gradient(90deg, #ff6a00, #ff9f1c, #ff6a00);
+    background: linear-gradient(90deg, var(--primary-orange), #ff9f1c, var(--primary-orange));
     background-size: 200% auto;
     animation: shimmerSlide 3s linear infinite;
     border-radius: 24px 24px 0 0;
@@ -714,11 +558,7 @@ html { scroll-padding-top: 80px; }
 /* ── Section badge consistency ───────── */
 .section-badge,
 .faq-top-badge,
-.pricing-top-badge,
-.course-hero-badge,
-.hero-badge,
-.showcase-label,
-.section-heading-dark .section-badge {
+.course-hero-badge {
     letter-spacing: 0.07em;
     font-weight: 800;
 }
@@ -753,27 +593,15 @@ html { scroll-padding-top: 80px; }
 }
 
 /* ── Table: consistent across admin ─── */
-.admin-table th,
-.my-enrollments-table thead th {
+.admin-table th {
     font-family: 'Inter', -apple-system, sans-serif;
 }
 
 /* ── Admin page: Inter for all text ─── */
-.admin-main,
 .admin-form-field input,
 .admin-form-field select,
 .admin-form-field textarea {
     font-family: 'Inter', -apple-system, sans-serif;
-}
-
-/* ── Pricing: subtle entrance ──────────── */
-.pricing-card:hover {
-    border-color: rgba(255, 106, 0, 0.20) !important;
-}
-
-/* ── Footer price tag alignment ─────── */
-.footer-price-tag {
-    vertical-align: middle;
 }
 
 /* ── Mobile: auth form padding ───────── */
@@ -790,8 +618,6 @@ html { scroll-padding-top: 80px; }
 /* ── Mobile: otp card spacing ──────────── */
 @media (max-width: 480px) {
     .otp-card { padding: 14px; }
-    .otp-row { flex-direction: column; }
-    .otp-row input { width: 100%; }
     .auth-btn-secondary { width: 100%; }
 }
 
@@ -801,15 +627,6 @@ html { scroll-padding-top: 80px; }
 ============================================= */
 
 /* ─ New keyframes ─────────────────────────── */
-@keyframes gradientRotate {
-    0%   { background-position: 0% 50%; }
-    50%  { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-@keyframes borderGlowPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255,106,0,0.18); }
-    50%       { box-shadow: 0 0 0 4px rgba(255,106,0,0.08); }
-}
 @keyframes iconBounceIn {
     0%   { transform: scale(1) rotate(0deg); }
     40%  { transform: scale(1.18) rotate(-6deg); }
@@ -845,6 +662,23 @@ html { scroll-padding-top: 80px; }
 .stagger-children.is-visible > *:nth-child(8) { opacity:1; transform:translateY(0); transition-delay:630ms; }
 .stagger-children.is-visible > *:nth-child(9) { opacity:1; transform:translateY(0); transition-delay:720ms; }
 
+/* ─ Reveal gate ──────────────────────────────
+   Content starts VISIBLE. The hidden start state above only applies once header.ftl has put
+   html.js-anim on (JS running, IntersectionObserver present, no reduced-motion preference).
+   Before this, an anchor jump, Ctrl+F or a restored scroll position left whole sections
+   ("How it works", "Why IntQues") blank for up to ~1.3s. Animations are also short now. */
+html:not(.js-anim) :is(.section-reveal, .reveal-left, .reveal-right, .reveal-scale),
+html:not(.js-anim) .stagger-children > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+}
+html.js-anim :is(.section-reveal, .reveal-left, .reveal-right, .reveal-scale),
+html.js-anim .stagger-children > * { transition-duration: 300ms; }
+html.js-anim .stagger-children.is-visible > *:nth-child(n+2) { transition-delay: 40ms; }
+html.js-anim .stagger-children.is-visible > *:nth-child(n+3) { transition-delay: 80ms; }
+html.js-anim .stagger-children.is-visible > *:nth-child(n+4) { transition-delay: 120ms; }
+
 /* ─ Main content entrance ─────────────────── */
 #main-content {
     animation: fadeUp 400ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
@@ -854,104 +688,12 @@ html { scroll-padding-top: 80px; }
 .hero-v3-live-dot {
     box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
 }
-.hero-float-card.bottom-right {
-    animation-direction: reverse;
-    animation-delay: 2.5s;
-}
 
 /* ─ Hero CTA arrow — bounce on hover ─────── */
 .lcb-btn i {
     transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .lcb-btn:hover i { transform: translateX(5px); }
-
-/* ─ Why section — richer gradient bg ─────── */
-.why-section {
-    background:
-        radial-gradient(circle at 20% 50%, rgba(255,106,0,0.12), transparent 48%),
-        radial-gradient(circle at 85% 15%, rgba(99,102,241,0.07), transparent 38%),
-        #0f172a !important;
-}
-
-/* ─ Why cards — brighter hover border ────── */
-.why-card {
-    transition: border-color 240ms ease, background 240ms ease, transform 280ms cubic-bezier(0.2, 0.9, 0.2, 1) !important;
-}
-.why-card:hover {
-    border-color: rgba(255,106,0,0.30) !important;
-    background: rgba(255,106,0,0.05) !important;
-    transform: translateY(-5px) !important;
-}
-
-/* ─ WIQ cards — orange top accent on hover ─ */
-.wiq-card {
-    overflow: hidden;
-    position: relative;
-}
-.wiq-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #ff6a00, #ffbc00);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 300ms cubic-bezier(0.2, 0.9, 0.2, 1);
-    border-radius: 16px 16px 0 0;
-}
-.wiq-card:hover::before { transform: scaleX(1); }
-
-/* ─ WIQ icon — playful bounce on card hover ─ */
-.wiq-icon {
-    display: block;
-    transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.wiq-card:hover .wiq-icon { transform: scale(1.18) rotate(-6deg); }
-
-/* ─ Workshop cards — gradient glow on hover ─ */
-.workshop-card-home {
-    position: relative;
-    overflow: hidden;
-}
-.workshop-card-home::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(145deg, rgba(255,106,0,0.06) 0%, transparent 58%);
-    opacity: 0;
-    transition: opacity 280ms ease;
-    pointer-events: none;
-    border-radius: inherit;
-}
-.workshop-card-home:hover::after { opacity: 1; }
-
-/* Workshop card arrow icon hover */
-.wch-link i {
-    transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.wch-link:hover i { transform: translateX(5px); }
-
-/* ─ Diff cards — icon lift + overlay ─────── */
-.diff-card {
-    overflow: hidden;
-    position: relative;
-}
-.diff-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(145deg, rgba(255,106,0,0.05) 0%, transparent 58%);
-    opacity: 0;
-    transition: opacity 260ms ease;
-    pointer-events: none;
-    border-radius: inherit;
-}
-.diff-card:hover::after { opacity: 1; }
-
-.diff-icon {
-    transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.diff-card:hover .diff-icon { transform: scale(1.14) translateY(-3px); }
 
 /* ─ Pop card — shimmer shine sweep on hover ─ */
 .pop-card::after {
@@ -971,19 +713,6 @@ html { scroll-padding-top: 80px; }
 .pop-card:hover::after {
     transform: skewX(-20deg) translateX(480%);
 }
-
-/* ─ Pop section top accent — animated shimmer ─ */
-.pop-section::before {
-    background: linear-gradient(90deg, transparent, #ff6a00 30%, #ffbc00 60%, transparent 100%);
-    background-size: 200% auto;
-    animation: shimmerSlide 3.5s linear infinite;
-}
-
-/* View-all link arrow bounce */
-.pop-view-all i {
-    transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.pop-view-all:hover i { transform: translateX(4px); }
 
 /* .of-hdr removed from both listing pages */
 
@@ -1006,54 +735,22 @@ footer::before {
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 3px;
-    background: linear-gradient(90deg, transparent 0%, #ff6a00 20%, #ffbc00 55%, #ff6a00 80%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, var(--primary-orange) 20%, #ffbc00 55%, var(--primary-orange) 80%, transparent 100%);
     background-size: 200% auto;
     animation: shimmerSlide 4s linear infinite;
     pointer-events: none;
     z-index: 2;
 }
 
-/* ─ Live course banner — pulsing glow ───────── */
-.live-course-banner {
-    box-shadow: 0 8px 40px rgba(15,23,42,0.25), 0 0 0 1px rgba(255,106,0,0.08) !important;
-    transition: box-shadow 320ms ease !important;
-}
-.live-course-banner:hover {
-    box-shadow: 0 16px 56px rgba(15,23,42,0.32), 0 0 0 1px rgba(255,106,0,0.16) !important;
-}
-
-/* ─ Testimonials card — stronger hover ─────── */
-.testimonials-card {
-    transition: var(--transition-bounce) !important;
-}
-.testimonials-card:hover {
-    transform: translateY(-10px) !important;
-}
-
 /* ─ Offering detail thumbnail zoom ─────────── */
-.pop-thumb img,
 .of-thumb img {
     will-change: transform;
 }
 
-/* ─ Button icon arrows — bounce on hover ───── */
-.hp-btn-shiny i {
-    transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.hp-btn-shiny:hover i { transform: translateX(4px); }
-
-/* ─ Pricing card — glow border animation ───── */
-.pricing-card-featured {
-    animation: borderGlowPulse 3s ease-in-out infinite;
-}
-
 /* ─ Reduce motion on mobile — keep CPU cool ─ */
 @media (max-width: 768px) {
-    .wiq-card:hover .wiq-icon  { transform: none; }
-    .diff-card:hover .diff-icon { transform: none; }
     .pop-card::after            { display: none; }
     /* .of-hdr no longer animated — rule removed */
-    .live-course-banner        { animation: none !important; }
     footer::before             { animation: none; }
     #main-content              { animation: none; }
 }
@@ -1065,7 +762,7 @@ footer::before {
 
 /* ── 2. Hero h1 highlight — animated shimmer */
 .h1-highlight {
-    background: linear-gradient(110deg, #e85500 0%, #ff9f1c 35%, #ff6a00 55%, #ff9f1c 80%, #e85500 100%);
+    background: linear-gradient(110deg, #e85500 0%, #ff9f1c 35%, var(--primary-orange) 55%, #ff9f1c 80%, #e85500 100%);
     background-size: 240% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -1088,53 +785,6 @@ footer::before {
     /* Kept green (not white) — it's the "this is live" signal, and green pops harder
        against the new vivid orange/magenta badge than it did against plain white. */
     box-shadow: 0 0 0 3px rgba(255,255,255,0.45) !important;
-}
-
-/* ── 4. Hero float cards — premium glass ──────── */
-.hero-float-card {
-    background: rgba(255,255,255,0.94) !important;
-    backdrop-filter: blur(24px) saturate(200%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(200%) !important;
-    border: 1px solid rgba(255,255,255,0.88) !important;
-    box-shadow:
-        0 8px 32px rgba(15,23,42,0.11),
-        0 2px 8px rgba(15,23,42,0.06),
-        inset 0 1px 0 rgba(255,255,255,0.98) !important;
-}
-
-/* ── 7. Why section — richer layered dark bg ──── */
-.why-section {
-    background:
-        radial-gradient(ellipse at 18% 50%, rgba(255,106,0,0.13) 0%, transparent 50%),
-        radial-gradient(ellipse at 86% 12%, rgba(99,102,241,0.08) 0%, transparent 40%),
-        radial-gradient(ellipse at 50% 100%, rgba(255,179,71,0.05) 0%, transparent 38%),
-        #0c1526 !important;
-}
-
-/* ── 8. Why cards — better contrast ─────────── */
-.why-card {
-    background: rgba(255,255,255,0.035) !important;
-    border: 1px solid rgba(255,255,255,0.065) !important;
-}
-.why-card:hover {
-    background: rgba(255,255,255,0.065) !important;
-    border-color: rgba(255,106,0,0.28) !important;
-}
-
-/* ── 9. Live course banner — richer bg ───────── */
-.live-course-banner {
-    background:
-        radial-gradient(ellipse at 92% 50%, rgba(255,106,0,0.20) 0%, transparent 52%),
-        radial-gradient(ellipse at 8% 20%, rgba(99,102,241,0.07) 0%, transparent 40%),
-        linear-gradient(135deg, #0f172a 0%, #131f30 50%, #0c1320 100%) !important;
-}
-
-/* ── 10. WIQ section — subtle warm texture ───── */
-.wiq-section {
-    background:
-        radial-gradient(ellipse at 4% 50%, rgba(255,106,0,0.04) 0%, transparent 40%),
-        radial-gradient(ellipse at 96% 30%, rgba(99,102,241,0.025) 0%, transparent 36%),
-        #f8fafc !important;
 }
 
 /* ── 11. Offering detail hero — deeper dark ───── */
@@ -1170,18 +820,6 @@ footer::before {
 }
 
 /* ── 15. Cards — unified layered shadow system ── */
-.workshop-card-home {
-    box-shadow:
-        0 1px 2px rgba(15,23,42,0.04),
-        0 3px 12px rgba(15,23,42,0.05) !important;
-}
-.workshop-card-home:hover {
-    box-shadow:
-        0 6px 24px rgba(15,23,42,0.09),
-        0 2px 8px rgba(255,106,0,0.07) !important;
-    transform: translateY(-5px) !important;
-}
-
 .pop-card {
     box-shadow:
         0 1px 2px rgba(15,23,42,0.04),
@@ -1206,47 +844,18 @@ footer::before {
         0 0 0 1px rgba(255,106,0,0.10) !important;
 }
 
-.wiq-card {
-    box-shadow:
-        0 1px 2px rgba(15,23,42,0.04),
-        0 3px 12px rgba(15,23,42,0.04) !important;
-}
-.wiq-card:hover {
-    box-shadow:
-        0 6px 24px rgba(15,23,42,0.08),
-        0 2px 6px rgba(255,106,0,0.06) !important;
-}
-
 /* ── 16. Thumbnail placeholder bg — polished ─── */
-.of-thumb,
-.pop-thumb {
+.of-thumb {
     background: linear-gradient(135deg, #e8ecf5 0%, #eef1f9 100%) !important;
 }
 
 /* ── 17. Card transition consistency ────────── */
-.workshop-card-home,
 .pop-card,
-.of-card,
-.wiq-card,
-.od-exp-card,
-.testimonials-card {
+.of-card {
     transition:
         transform 260ms cubic-bezier(0.2,0.9,0.2,1),
         box-shadow 260ms cubic-bezier(0.2,0.9,0.2,1),
         border-color 220ms ease !important;
-}
-
-/* ── 18. Testimonials — refined shadow ───────── */
-.testimonials-card {
-    box-shadow:
-        0 1px 3px rgba(15,23,42,0.04),
-        0 4px 16px rgba(15,23,42,0.05) !important;
-}
-.testimonials-card:hover {
-    box-shadow:
-        0 8px 28px rgba(15,23,42,0.10),
-        0 2px 6px rgba(15,23,42,0.05) !important;
-    transform: translateY(-6px) !important;
 }
 
 /* ── 19. CTA / live course banner button ─────── */
@@ -1257,25 +866,9 @@ footer::before {
 }
 
 /* ── 20. Section heading badge — unified size ─── */
-.wiq-badge,
-.section-badge,
-.why-badge,
-.pop-label-badge,
-.od-section-badge {
-    font-size: 0.72rem !important;
+.section-badge {
+    font-size: 0.75rem !important;
     letter-spacing: 0.08em !important;
-}
-
-/* ── 21. Offering detail exp cards — depth ───── */
-.od-exp-card {
-    box-shadow:
-        0 2px 8px rgba(15,23,42,0.05),
-        0 8px 32px rgba(15,23,42,0.07) !important;
-}
-.od-exp-card:hover {
-    box-shadow:
-        0 4px 16px rgba(15,23,42,0.08),
-        0 20px 56px rgba(15,23,42,0.10) !important;
 }
 
 /* ── 22. Reduce shimmer animation on mobile ─── */
@@ -1288,220 +881,9 @@ footer::before {
    Gradient text, context labels, emphasis
 ============================================= */
 
-/* ── Listing cards (.of-price-val) ──────────
-   Plain dark #0f172a → striking orange gradient */
-.of-price-val {
-    background: linear-gradient(135deg, #d94f00 0%, #ff7a00 45%, #ffaa2b 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-size: 1.8rem !important;
-    font-weight: 900 !important;
-    letter-spacing: -0.045em !important;
-    line-height: 1 !important;
-    display: inline-block;
-}
-
-/* ── Popular offerings cards — price row ────
-   Price was missing entirely; now shows above
-   the enroll button with consistent styling    */
-.pop-price-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding-top: 14px;
-    margin-top: auto;
-    border-top: 1px solid rgba(15,23,42,0.07);
-    margin-bottom: 10px;
-}
-.pop-price-val {
-    font-size: 1.65rem;
-    font-weight: 900;
-    letter-spacing: -0.045em;
-    line-height: 1;
-    background: linear-gradient(135deg, #d94f00 0%, #ff7a00 45%, #ffaa2b 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    display: inline-block;
-}
-.pop-price-note {
-    font-size: 0.67rem;
-    font-weight: 700;
-    color: #64748b;
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
-    padding: 4px 10px;
-    border-radius: 100px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-/* ── Offering detail hero (.od-price) ────────
-   White flat → warm white-to-amber gradient
-   with a soft orange glow                      */
-.od-price {
-    background: linear-gradient(135deg, #ffffff 0%, #ffe0a0 55%, #ffb347 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-size: 2.5rem !important;
-    font-weight: 900 !important;
-    letter-spacing: -0.05em !important;
-    line-height: 1 !important;
-    display: inline-block;
-    filter: drop-shadow(0 2px 8px rgba(255,140,50,0.28));
-}
-
-/* ── Home workshop cards (.wch-price) ────────
-   Basic orange → richer gradient + larger     */
-.wch-price {
-    font-size: 1.25rem !important;
-    font-weight: 900 !important;
-    letter-spacing: -0.03em !important;
-    background: linear-gradient(135deg, #d94f00 0%, #ff7a00 50%, #ffaa2b 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    display: inline-block;
-}
-/* "per session" sub-label — force its own color */
-.wch-price span {
-    background: none !important;
-    -webkit-background-clip: unset !important;
-    background-clip: unset !important;
-    -webkit-text-fill-color: #94a3b8 !important;
-    font-size: 0.82rem !important;
-    font-weight: 600 !important;
-}
-
-/* ── Live course banner (.lcb-price) ─────────
-   Flat white → warm white-to-amber gradient   */
-.lcb-price {
-    background: linear-gradient(135deg, #ffffff 10%, #ffd98a 65%, #ffb347 100%) !important;
-    -webkit-background-clip: text !important;
-    background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    font-size: 2.3rem !important;
-    font-weight: 900 !important;
-    letter-spacing: -0.04em !important;
-    display: inline-block;
-    filter: drop-shadow(0 2px 10px rgba(255,140,50,0.25));
-}
-
-/* ── Live course pricing card (.price-amount) */
-.price-amount {
-    background: linear-gradient(135deg, #ffffff 0%, #ffd98a 60%, #ffb347 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    display: inline-block;
-    filter: drop-shadow(0 2px 14px rgba(255,140,50,0.30));
-}
-.price-currency {
-    background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,210,130,0.95) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    display: inline-block;
-}
-
-/* ── Enrollment listing page (.ep-price) ─────
-   Plain dark → orange gradient                */
-.ep-price {
-    background: linear-gradient(135deg, #d94f00 0%, #ff7a00 50%, #ffaa2b 100%) !important;
-    -webkit-background-clip: text !important;
-    background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    font-size: 1.55rem !important;
-    font-weight: 900 !important;
-    letter-spacing: -0.04em !important;
-    display: inline-block !important;
-    line-height: 1 !important;
-}
-
-/* ── Enroll modal (.em-price-val) ───────────── */
-.em-price-val {
-    background: linear-gradient(135deg, #d94f00 0%, #ff7a00 50%, #ffaa2b 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-size: 2.1rem !important;
-    font-weight: 900 !important;
-    letter-spacing: -0.045em !important;
-    display: inline-block;
-}
-
-/* ── Mobile: keep gradients, clip text size ── */
-@media (max-width: 580px) {
-    .of-price-val   { font-size: 1.55rem !important; }
-    .pop-price-val  { font-size: 1.45rem !important; }
-    .od-price       { font-size: 2rem !important; }
-    .lcb-price      { font-size: 1.9rem !important; }
-    .ep-price       { font-size: 1.35rem !important; }
-    .em-price-val   { font-size: 1.75rem !important; }
-}
-
 /* End overrides */
 
-/* =============================================
-   SHARED SECTION CAROUSEL
-   Reusable scroll-snap carousel for home sections.
-   Cards just need min-width + scroll-snap-align.
-============================================= */
-
-.sc-nav-row {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-bottom: 14px;
-}
-
-.sc-nav-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(15,23,42,0.12);
-    background: #fff;
-    color: #0f172a;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-size: 13px;
-    transition: background 180ms ease, border-color 180ms ease,
-                transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
-    box-shadow: 0 1px 4px rgba(15,23,42,0.06);
-    flex-shrink: 0;
-}
-
-.sc-nav-btn:hover:not(:disabled) {
-    background: #cc4a00;
-    border-color: #ff6a00;
-    color: #fff;
-    transform: scale(1.08);
-    box-shadow: 0 4px 14px rgba(255,106,0,0.28);
-}
-
-.sc-nav-btn:disabled {
-    opacity: 0.28;
-    cursor: not-allowed;
-}
-
 /* Dark-section nav buttons (testimonials, why-section) */
-.sc-nav-btn--dark {
-    background: rgba(255,255,255,0.08);
-    border-color: rgba(255,255,255,0.18);
-    color: rgba(255,255,255,0.80);
-}
-
-.sc-nav-btn--dark:hover:not(:disabled) {
-    background: #cc4a00;
-    border-color: #ff6a00;
-    color: #fff;
-}
 
 .sc-wrap {
     position: relative;
@@ -1532,66 +914,8 @@ footer::before {
     transition: opacity 300ms ease;
 }
 
-/* Per-section fade background colours */
-.wiq-section    .sc-fade { background: linear-gradient(to right, transparent, #ffffff); }
-.diff-section   .sc-fade { background: linear-gradient(to right, transparent, #f9fafc); }
-.workshops-section .sc-fade { background: linear-gradient(to right, transparent, #ffffff); }
-.why-section    .sc-fade { background: linear-gradient(to right, transparent, #0f172a); }
-.testimonials-section .sc-fade { background: linear-gradient(to right, transparent, #ffffff); }
-.od-diff        .sc-fade { background: linear-gradient(to right, transparent, #f8fafc); }
-
-/* Card sizing: each card type gets snap alignment + fixed width */
-.sc-track .wiq-card {
-    min-width: 300px;
-    max-width: 300px;
-    scroll-snap-align: start;
-    flex-shrink: 0;
-}
-
-.sc-track .why-card {
-    min-width: 340px;
-    max-width: 340px;
-    scroll-snap-align: start;
-    flex-shrink: 0;
-}
-
-.sc-track .workshop-card-home {
-    min-width: 260px;
-    max-width: 260px;
-    scroll-snap-align: start;
-    flex-shrink: 0;
-}
-
-.sc-track .diff-card {
-    min-width: 260px;
-    max-width: 260px;
-    scroll-snap-align: start;
-    flex-shrink: 0;
-}
-
-.sc-track .testimonials-card {
-    min-width: 380px;
-    max-width: 380px;
-    scroll-snap-align: start;
-    flex-shrink: 0;
-}
-
 /* Mobile: cards expand to near-full width for strong peek effect */
 @media (max-width: 600px) {
-    .sc-track .wiq-card,
-    .sc-track .why-card,
-    .sc-track .testimonials-card {
-        min-width: calc(88vw - 40px);
-        max-width: calc(88vw - 40px);
-    }
-
-    .sc-track .workshop-card-home,
-    .sc-track .diff-card {
-        min-width: calc(75vw - 32px);
-        max-width: calc(75vw - 32px);
-    }
-
-    .sc-nav-row { display: none; }
     .sc-fade { width: 48px; }
 }
 
@@ -1612,6 +936,13 @@ footer::before {
 .hero-v3-pill:nth-child(5n+2) { background: rgba(124,58,237,0.10) !important; border: 1px solid rgba(124,58,237,0.24) !important; color: #6d28d9 !important; }
 .hero-v3-pill:nth-child(5n+3) { background: rgba(236,72,153,0.10) !important; border: 1px solid rgba(236,72,153,0.24) !important; color: #be185d !important; }
 .hero-v3-pill:nth-child(5n+4) { background: rgba(6,182,212,0.10) !important; border: 1px solid rgba(6,182,212,0.24) !important; color: #0e7490 !important; }
+/* Dark hero: the light-theme inks above (#c2410c / #6d28d9 / #be185d) were ~2.5–3:1 on the navy
+   hero. Same hues, light tints — all ≥8:1. */
+:root[data-theme="dark"] .hero-v3-pill:nth-child(5n+1) { background: rgba(255,106,0,0.14) !important; border-color: rgba(255,138,61,0.40) !important; color: #fdba74 !important; }
+:root[data-theme="dark"] .hero-v3-pill:nth-child(5n+2) { background: rgba(124,58,237,0.18) !important; border-color: rgba(167,139,250,0.40) !important; color: #c4b5fd !important; }
+:root[data-theme="dark"] .hero-v3-pill:nth-child(5n+3) { background: rgba(236,72,153,0.16) !important; border-color: rgba(244,114,182,0.40) !important; color: #f9a8d4 !important; }
+:root[data-theme="dark"] .hero-v3-pill:nth-child(5n+4) { background: rgba(6,182,212,0.14) !important; border-color: rgba(34,211,238,0.40) !important; color: #67e8f9 !important; }
+:root[data-theme="dark"] .hero-v3-pill:nth-child(5n+5) { background: rgba(34,197,94,0.14) !important; border-color: rgba(74,222,128,0.40) !important; color: #86efac !important; }
 .hero-v3-pill:nth-child(5n+5) { background: rgba(34,197,94,0.10) !important; border: 1px solid rgba(34,197,94,0.24) !important; color: #15803d !important; }
 .hero-v3-pill::before { background: currentColor !important; opacity: 0.75 !important; }
 .hero-v3-pill:hover {
@@ -1620,18 +951,13 @@ footer::before {
 }
 
 /* ── 5. Section h2 headings — more impact ─── */
-.wiq-header h2,
-.testimonials-header h2,
-.pricing-header h2 {
+.testimonials-header h2 {
     font-size: clamp(2rem, 4vw, 3rem) !important;
     font-weight: 900 !important;
     letter-spacing: -0.045em !important;
     line-height: 1.12 !important;
 }
-.faq-header h2,
-.curriculum-header h2,
-.instructors-header h2,
-.certificate-header h2 {
+.faq-header h2 {
     font-size: clamp(1.9rem, 3.8vw, 2.8rem) !important;
     font-weight: 900 !important;
     letter-spacing: -0.04em !important;
@@ -1639,27 +965,12 @@ footer::before {
 }
 
 /* ── 6. All section badge variants — subtle outer ring ─ */
-.wiq-badge,
-.pop-label-badge,
-.pop-label-course,
-.testimonials-badge,
 .section-badge,
-.faq-top-badge,
-.pricing-top-badge,
-.od-section-badge {
+.faq-top-badge {
     box-shadow: 0 0 0 4px rgba(255,106,0,0.07) !important;
-    font-size: 0.72rem !important;
+    font-size: 0.75rem !important;
     font-weight: 800 !important;
     letter-spacing: 0.09em !important;
-}
-
-/* ── 7. WIQ cards — orange glow on hover ────── */
-.wiq-card:hover {
-    border-color: rgba(255,106,0,0.22) !important;
-    box-shadow:
-        0 8px 28px rgba(15,23,42,0.07),
-        0 20px 48px rgba(255,106,0,0.09),
-        0 0 0 1px rgba(255,106,0,0.10) !important;
 }
 
 /* ── 8. Workshop/course listing cards ─────── */
@@ -1680,7 +991,6 @@ footer::before {
 /* ── 10. Suppress focus outlines inside all search bars ────────
    *:focus-visible would otherwise show an orange ring on the icon
    or input element; the wrapper's :focus-within handles the visual. */
-.ep-search-wrap *:focus,
 .of-search-wrap *:focus {
     outline: none !important;
     box-shadow: none !important;
@@ -1734,44 +1044,6 @@ footer::before {
     border-radius: 22px !important;
 }
 
-/* ── 16. Testimonials cards — stronger borders ─ */
-.testimonials-card {
-    border: 1.5px solid rgba(15,23,42,0.07) !important;
-    border-radius: 26px !important;
-}
-.testimonials-card:hover {
-    border-color: rgba(255,106,0,0.18) !important;
-    box-shadow:
-        0 8px 28px rgba(15,23,42,0.08),
-        0 20px 52px rgba(255,106,0,0.08) !important;
-}
-.testimonials-card.highlighted {
-    border: 1.5px solid rgba(255,106,0,0.28) !important;
-    box-shadow: 0 12px 40px rgba(255,106,0,0.12) !important;
-}
-
-/* ── 17. Testimonials salary badge ──────────── */
-.testimonials-salary-badge {
-    border-radius: var(--radius-card) !important;
-    padding: 14px 20px !important;
-}
-.salary-value {
-    font-size: 1.05rem !important;
-    font-weight: 900 !important;
-    letter-spacing: -0.02em !important;
-}
-
-/* ── 18. Offering detail title ───────────────── */
-.od-title {
-    font-size: clamp(2.2rem, 5vw, 3.6rem) !important;
-    font-weight: 900 !important;
-    letter-spacing: -0.045em !important;
-    line-height: 1.1 !important;
-}
-.od-price {
-    filter: drop-shadow(0 3px 12px rgba(255,140,50,0.32)) !important;
-}
-
 /* ── 19. Scrollbar — orange on hover ────────── */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
@@ -1783,15 +1055,6 @@ footer::before {
     background: rgba(255,106,0,0.40);
 }
 
-/* ── 20. Pricing cards ───────────────────────── */
-.pricing-card {
-    border-radius: 24px !important;
-}
-.pricing-card:hover {
-    transform: translateY(-7px) !important;
-    box-shadow: 0 20px 56px rgba(15,23,42,0.10) !important;
-}
-
 /* ── 21. Footer links ────────────────────────── */
 .footer-links a:hover {
     color: #ffa040 !important;
@@ -1800,31 +1063,6 @@ footer::before {
 /* ── 22. FAQ accordion ───────────────────────── */
 .accordion-item {
     border-radius: 18px !important;
-}
-
-/* ── 23. Account info item ───────────────────── */
-.account-info-item:hover {
-    border-color: rgba(255,106,0,0.22) !important;
-    box-shadow: 0 4px 16px rgba(255,106,0,0.08) !important;
-}
-
-/* ── 24. My enrollments table rows ──────────── */
-.enrollments-row:hover {
-    background: rgba(255,106,0,0.03) !important;
-}
-
-/* ── 26. Why IntQues section — subtle radial ── */
-.wiq-section {
-    background:
-        radial-gradient(ellipse at 94% 8%, rgba(255,106,0,0.05) 0%, transparent 46%),
-        radial-gradient(ellipse at 8% 88%, rgba(99,102,241,0.03) 0%, transparent 40%),
-        #f8fafc !important;
-}
-
-
-/* ── 28. Enroll modal sheet — desktop rounder corners ──── */
-@media (min-width: 581px) {
-    .em-sheet { border-radius: 28px !important; }
 }
 
 /* =============================================
@@ -1854,35 +1092,6 @@ footer::before {
     height: 0 !important;
 }
 
-/* ── 3. Price decoration — pop cards ────────────── */
-.pop-price-row {
-    background: linear-gradient(135deg, rgba(255,106,0,0.05) 0%, rgba(255,179,71,0.06) 100%) !important;
-    border: 1px solid rgba(255,106,0,0.14) !important;
-    border-radius: 12px !important;
-    padding: 10px 14px !important;
-    margin-bottom: 12px !important;
-}
-
-/* ── 4. Price decoration — listing cards ─────────── */
-.of-price-row {
-    position: relative;
-}
-.of-price-val {
-    font-weight: 900 !important;
-    letter-spacing: -0.05em !important;
-}
-
-/* ── 5. Price decoration — enrollment page ───────── */
-.ep-price {
-    letter-spacing: -0.05em !important;
-}
-
-/* ── 6. Price decoration — detail hero ──────────── */
-.od-price {
-    font-size: 2.8rem !important;
-    letter-spacing: -0.055em !important;
-}
-
 /* ── 7. Mobile nav brand logo size ──────────────── */
 @media (max-width: 576px) {
     .nav-brand-logo {
@@ -1894,36 +1103,14 @@ footer::before {
 }
 
 @media (max-width: 600px) {
-    .wiq-header h2,
-    .testimonials-header h2,
-    .pricing-header h2 { font-size: 1.75rem !important; }
-    .faq-header h2,
-    .curriculum-header h2 { font-size: 1.7rem !important; }
-    .hero-v3-pill { font-size: 11px !important; padding: 5px 10px !important; }
+    .testimonials-header h2 { font-size: 1.75rem !important; }
+    .faq-header h2 { font-size: 1.7rem !important; }
+    .hero-v3-pill { font-size: 0.75rem !important; padding: 5px 10px !important; }
 }
 
 /* =============================================
    WHY DIFFERENT — DETAIL PAGE CAROUSEL
 ============================================= */
-/* Card sizing when used in sc-track carousel */
-.od-diff-grid.sc-track .od-diff-card {
-    min-width: 280px;
-    max-width: 280px;
-    flex-shrink: 0;
-    scroll-snap-align: start;
-}
-
-/* Arrow nav row above the carousel */
-.od-diff-nav-row {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-bottom: 16px;
-}
-
-@media (max-width: 600px) {
-    .od-diff-nav-row { display: none; }
-}
 
 /* =============================================
    UX PHASE 5 — Quiz, Flashcard & Subscription
@@ -1931,7 +1118,6 @@ footer::before {
 ============================================= */
 
 /* ── 1. Listing hero icons — entrance bounce + stronger glow ── */
-.of-list-hero-icon,
 .qz-list-hero-icon,
 .fc-list-hero-icon {
     animation: iconBounceIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
@@ -1983,7 +1169,7 @@ footer::before {
     position: absolute;
     left: 0; top: 0; bottom: 0;
     width: 3px;
-    background: linear-gradient(180deg, #ff6a00, #ff8c3a);
+    background: linear-gradient(180deg, var(--primary-orange), #ff8c3a);
     border-radius: 16px 0 0 16px;
     transform: scaleY(0);
     transition: transform 200ms cubic-bezier(0.2, 0.9, 0.2, 1);
@@ -2029,66 +1215,8 @@ footer::before {
         #f7f3ef !important;
 }
 
-/* ── 10. Subscription page — premium title & plan amount ── */
-.qsub-title {
-    background: linear-gradient(135deg, #0f0600 0%, #4a1a00 60%, #ff4500 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-.qsub-plan-amount {
-    background: linear-gradient(135deg, #d94f00 0%, #ff6a00 50%, #ff9a00 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    display: inline-block;
-    font-weight: 900 !important;
-}
-
-.qsub-feat {
-    border-color: rgba(255,106,0,0.14) !important;
-    background: rgba(255,106,0,0.04) !important;
-}
-
-.qsub-btn:hover:not(:disabled) {
-    background: linear-gradient(135deg, #e55a00, #cc4a00) !important;
-    transform: translateY(-2px) !important;
-    box-shadow: 0 8px 28px rgba(255,106,0,0.38) !important;
-}
-
-/* ── 11. Thumbnail placeholder — grey bg + orange course name ── */
-.of-thumb-placeholder {
-    background: #f0f2f5 !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px 18px;
-}
-.of-thumb-name {
-    font-size: 1.05rem;
-    font-weight: 800;
-    color: #ff6a00;
-    text-align: center;
-    line-height: 1.35;
-    letter-spacing: -0.02em;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    word-break: break-word;
-}
-
-/* List view: smaller text in narrow sidebar thumbnail */
-.of-list.list-view .of-thumb-placeholder { padding: 14px 12px; }
-.of-list.list-view .of-thumb-name        { font-size: 0.82rem; }
-
-/* Card hover: subtle lift on name */
-.of-card:hover .of-thumb-placeholder { background: #ebecf0 !important; }
-
 /* ── 12. Mobile: reduce icon animations for performance ── */
 @media (max-width: 640px) {
-    .of-list-hero-icon,
     .qz-list-hero-icon,
     .fc-list-hero-icon {
         animation: none;
@@ -2215,9 +1343,9 @@ footer::before {
     .nav-drawer-account { border-color: var(--border-color); }
     .nav-drawer-link:hover, .nav-drawer-link.active,
     .nav-drawer-link:hover .nav-drawer-icon, .nav-drawer-link.active .nav-drawer-icon,
-    .nav-drawer-close:hover, .nav-drawer-account:hover { color: #ff6a00; }
+    .nav-drawer-close:hover, .nav-drawer-account:hover { color: var(--primary-orange); }
     .nav-di-name { color: var(--text-main); }
-    .nav-dropdown-item:hover .nav-di-name { color: #ff6a00; }
+    .nav-dropdown-item:hover .nav-di-name { color: var(--primary-orange); }
 
     /* ── Mobile bottom tab bar ── */
     .mobile-tab-bar { background: var(--white); border-top-color: var(--border-color); }
@@ -2434,10 +1562,6 @@ footer::before {
 
 /* ===== MOBILE UX fixes ===== (<=767px only; owned by the mobile audit — desktop/tablet unaffected) */
 @media (max-width: 767px) {
-    /* "VS" badge sat on top of the first card's label ("TRADITIONAL LEARNIN|G" clipped).
-       Make it an in-flow grid item that straddles the gap between the two stacked cards. */
-    .cmp-grid { gap: 20px; }
-    .cmp-vs { position: relative; left: auto; top: auto; transform: none; justify-self: center; margin: -26px 0; }
 
     /* Closed off-canvas drawer's 32px box-shadow bled onto the left edge of every page as a grey band. */
     .nav-drawer:not(.open) { box-shadow: none; }
@@ -2447,7 +1571,6 @@ footer::before {
     body.modal-open .mobile-tab-bar { z-index: 1040; }
     body.modal-open .whatsapp-float,
     body.modal-open .btt-btn { display: none; }
-    .modal-footer .admin-btn, .modal-footer .btn { min-height: 44px; }
 
     /* Course/quiz cards: 16:9 banner made each card ~1 screen tall; a wider, shorter banner
        lets people scan more than one course per screen. */
@@ -2483,8 +1606,8 @@ footer::before {
     .qp-close-btn { min-width: 44px; min-height: 44px; }
     .qplay-nav-btn--skip, .qplay-nav-btn--review { min-width: 44px; }
     .qplay-finish-btns a, .qplay-finish-btns button { min-height: 44px; }
-    .qp-leg { font-size: 0.7rem; }
-    .qplay-finish-stat-l, .qplay-qtag { font-size: 0.7rem; }
+    .qp-leg { font-size: 0.75rem; }
+    .qplay-finish-stat-l, .qplay-qtag { font-size: 0.75rem; }
 
     /* Flashcard study/review header: the absolutely-positioned back button and "1 / 30" counter
        were pinned to left:0/right:0 of a full-width container, so they sat flush against (and were
@@ -2506,7 +1629,7 @@ footer::before {
     .rb-header .rb-save-status:empty { display: none; }
 
     /* Tiny uppercase labels on the flashcard swipe card */
-    .fc-card-q-label, .fc-answer-label { font-size: 0.7rem; }
+    .fc-card-q-label, .fc-answer-label { font-size: 0.75rem; }
 
     /* Login/signup status toast is top-anchored (auth.css); keep it above the nav/tab bar layers. */
     .auth-message { z-index: 1600; }
@@ -2533,12 +1656,11 @@ footer::before {
     .refer-link-input, .of-search-input { min-width: 0; }
     .of-search-wrap .of-search-input { width: 100%; }
     .refer-link-row .refer-copy-btn { min-height: 44px; flex-shrink: 0; }
-    .fcs-deck-glow { inset: -12% 0; }
 
-    .form-select, .form-control:not(textarea), .rb-input, .admin-search-input, .qsub-coupon-input { min-height: 44px; }
+    .form-select, .form-control:not(textarea), .rb-input, .admin-search-input { min-height: 44px; }
 
     .qmode-hero-back, .fc-hero-back { min-width: 44px; min-height: 44px; justify-content: center; }
-    .an-weakspot-cta-btn, .rv-sp-select { min-height: 44px; }
+    .rv-sp-select { min-height: 44px; }
     /* text-only "back" / breadcrumb links: enlarge the hit area without moving the text */
     .rv-breadcrumb a, .rg-breadcrumb a, a.ac-sub-page-back,
     a[href="/my-account"][style*="0.86rem"], a[href="/leaderboard"][style*="font-size:.82rem"] { display: inline-flex; align-items: center; min-height: 44px; }
@@ -2559,7 +1681,6 @@ footer::before {
 @media (max-width: 767px) and (max-height: 700px) {
     .hero-v3 { padding-top: 24px; }
     .hero-v3-desc { font-size: 0.95rem; line-height: 1.5; margin-bottom: 16px; }
-    .container.hero-v3-search-row { margin-bottom: 14px; }
 }
 
 
@@ -2571,8 +1692,7 @@ body.admin-body .whatsapp-float { display: none !important; }
 
 /* Wide tables scroll inside their wrapper — add edge shadows so it's obvious there's more to the
    right/left (previously the Action column was silently clipped, e.g. Users "Grant Unlimited"/"Delete"). */
-body.admin-body .dash-table-wrap,
-body.admin-body .admin-table-wrap {
+body.admin-body .dash-table-wrap {
     -webkit-overflow-scrolling: touch;
     background:
         linear-gradient(to right, var(--white, #fff) 30%, rgba(255,255,255,0)) left center,
@@ -2778,7 +1898,7 @@ body.admin-body [id] { scroll-margin-top: 84px; }
     }
     .an-root--biz .an-kpi-card .an-kpi-icon { grid-row: 1 / span 2; margin: 0; width: 34px; height: 34px; }
     .an-root--biz .an-kpi-card .an-kpi-value { font-size: 1.25rem; }
-    .an-root--biz .an-kpi-card .an-kpi-label { font-size: 0.72rem; line-height: 1.25; }
+    .an-root--biz .an-kpi-card .an-kpi-label { font-size: 0.75rem; line-height: 1.25; }
     .an-root--biz .an-empty { min-height: 0; padding: 18px 14px; gap: 8px; }
     .an-root--biz .an-empty::before { width: 40px; height: 40px; font-size: 1.1rem; }
     /* Filter bar: the primary action sat orphaned & right-aligned on its own row. */
@@ -2789,7 +1909,7 @@ body.admin-body [id] { scroll-margin-top: 84px; }
 }
 
 /* Assignment results-overview stat captions ("GRADED", "AVG SCORE") were 9.6px in #94a3b8 (2.6:1). */
-body:not(.admin-body) .admin-module-stat-lbl { font-size: 0.7rem; color: #64748b; }
+body:not(.admin-body) .admin-module-stat-lbl { font-size: 0.75rem; color: #64748b; }
 
 /* Tablet-width cards: two label/value columns so the cards don't sit as a narrow strip in a wide viewport. */
 @media (min-width: 641px) and (max-width: 900px) {
@@ -2908,7 +2028,7 @@ body.admin-body .dash-table--wrap td.dash-td-acts .dash-btn { margin: 2px 4px 2p
 :root[data-theme="dark"] body.admin-body .admin-module-stat-num { color: var(--text-main, #f1f5f9); }
 :root[data-theme="dark"] body.admin-body .dash-card,
 :root[data-theme="dark"] body.admin-body .admin-card { color: var(--text-body, #cbd5e1); }
-/* Orange pager pill: white on #ff6a00 is 2.9:1 — darken slightly on admin pages. */
+/* Orange pager pill: white on var(--primary-orange) is 2.9:1 — darken slightly on admin pages. */
 body.admin-body .admin-pager-num--active,
 body.admin-body .admin-pager-num--active:hover { background: #ea580c; }
 
@@ -2917,11 +2037,6 @@ body.admin-body .admin-pager-num--active:hover { background: #ea580c; }
     /* Closed off-canvas nav drawer's 32px box-shadow bled onto the left edge of every page as a grey band
        (same fix as the mobile block above, extended to the tablet range where the hamburger drawer still exists). */
     .nav-drawer:not(.open) { box-shadow: none; }
-
-    /* "VS" badge: .reveal-scale.is-visible resets transform to none, which threw away the translate(-50%,-50%)
-       centring, so the badge sat half a badge-width right of centre and hid the check icon on the third INTQUES row.
-       The standalone `translate` property composes with (and survives) the reveal transform. */
-    .cmp-vs { transform: none; translate: -50% -50%; }
 
     /* Footer bottom row: the fixed WhatsApp button covered the last link ("Cookie Policy"). */
     .footer-bottom { padding-right: 76px; }
@@ -2935,10 +2050,6 @@ body.admin-body .admin-pager-num--active:hover { background: #ea580c; }
     .an-kpi-grid:not([class*="--"]) > :last-child:nth-child(4n+1) { grid-column: 1 / -1; }
     .an-kpi-grid:not([class*="--"]) > :last-child:nth-child(4n+2),
     .an-kpi-grid:not([class*="--"]) > :nth-last-child(2):nth-child(4n+1) { grid-column: span 2; }
-    /* The learner dashboard's strip is .an-kpi-grid--seven, which the :not([class*="--"]) rule
-       above skips — it still showed 4 + 3 with an empty slot on tablets. */
-    .an-kpi-grid--seven { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .an-kpi-grid--seven > :last-child:nth-child(4n+3) { grid-column: span 2; }
 }
 
 @media (min-width: 768px) and (max-width: 991px) {
@@ -2959,11 +2070,6 @@ body.admin-body .admin-pager-num--active:hover { background: #ea580c; }
     .qp-drawer:not(.open) { box-shadow: none; }
 }
 
-@media (min-width: 992px) and (max-width: 1199px) {
-    /* Hero headline: at 3.6rem "Interview-Ready." broke after the hyphen inside the ~470px column. */
-    .hp-main-title { font-size: clamp(2.2rem, 4.3vw, 3.2rem); }
-}
-
 /* Touch tablets: bring the most-used controls up to a ~44px hit area. */
 @media (min-width: 768px) and (max-width: 1199px) and (pointer: coarse) {
     /* Desktop-style navbar (>=992px): taller link hit areas (nav is 68px tall, so no layout change). */
@@ -2980,16 +2086,9 @@ body.admin-body .admin-pager-num--active:hover { background: #ea580c; }
     .rb-more-item, #rbPhotoBtn, #rbImportBtn { min-height: 44px; }
     .ac-sub-page-back, .ac-sub-btn, .dash-nav-link, .rv-sample-cta { min-height: 44px; }
     #helpSubject { min-height: 44px; }
-    #rbScoreRefresh, #an-range-select, .an-weakspot-cta-btn, .of-btn-o, .admin-btn.admin-btn-primary { min-height: 44px; }
+    #rbScoreRefresh, #an-range-select, .of-btn-o, .admin-btn.admin-btn-primary { min-height: 44px; }
     /* A filter select sitting beside a primary button (assignment candidate status + Search) matches it */
     select.admin-btn, .admin-search-form select.admin-btn { min-height: 44px; }
-}
-
-@media (min-width: 1200px) {
-    /* Learner dashboard: 7 KPI tiles auto-fit to 5 + 2 orphans in the 1076px container. */
-    .an-kpi-grid--seven { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
-    .an-kpi-grid--seven .an-kpi-card { padding-left: 12px; padding-right: 12px; }
-    .an-kpi-grid--seven .an-kpi-label { font-size: 0.72rem; }
 }
 :root[data-theme="dark"] body.admin-body .health-item { background: var(--white, #1a2332); border-color: var(--border-color, #2d3b52); }
 :root[data-theme="dark"] body.admin-body .health-label { color: var(--text-muted, #94a3b8); }
@@ -3037,10 +2136,11 @@ body.admin-body .admin-form-actions > span[style*="94a3b8"] { color: #64748b !im
 /* Dark mode (documented above as intentionally partial): hero/marketing/legal surfaces still paint
    with hardcoded LIGHT backgrounds, but their text follows the dark tokens => near-invisible
    headings and body copy (home "Prep Smarter.", about hero, terms/privacy/cookie text). Pin the
-   light tokens on those light-surface containers so text stays readable on them. */
+   light tokens on those light-surface containers so text stays readable on them.
+   (Auth / legal pages: the light surface is the .auth-shell card, not the whole .auth-page-main,
+   whose backdrop is the dark mesh — premium.css §13 pins the light tokens on the card itself.) */
 :root[data-theme="dark"] .hero-v3,
-:root[data-theme="dark"] .about-hero,
-:root[data-theme="dark"] .auth-page-main {
+:root[data-theme="dark"] .about-hero {
     --white: #ffffff;
     --light-bg: #f8fafc;
     --surface-subtle: #f1f5f9;
@@ -3149,25 +2249,15 @@ body.admin-body .admin-form-actions > span[style*="94a3b8"] { color: #64748b !im
    (they're already soft radial gradients) — a 640px layer with a 70–90px blur that also animates
    forever was re-rasterised constantly. */
 @media (max-width: 991px), (hover: none) {
-    .hs-panel-inner,
-    .hero-float-card,
-    .glass-card,
-    .fcs-card,
-    .qex-card {
+    .glass-card {
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
     }
-    .hs-panel-inner { background: rgba(255, 255, 255, 0.97); }
 
     .hero-bg-orb {
         filter: none;
         animation: none;
     }
-
-    /* Only the moving track needs its own layer; per-panel hints just multiply layers */
-    .hs-panel,
-    .hs-panel-parallax { will-change: auto; }
-    .hs-track { will-change: transform; }
 }
 
 /* ── Touch targets (phones + tablets) ────────────────────────────────────────────────────────
@@ -3300,11 +2390,6 @@ body.admin-body .admin-form-actions > span[style*="94a3b8"] { color: #64748b !im
    4-line 2rem heading pushed the plans below the fold. Page-title scale like the rest of the app,
    left-aligned with the back link. */
 @media (max-width: 575px) {
-    .bz-page-header { padding: 84px 16px 12px; text-align: left; }
-    .bz-page-header .bz-section-header { text-align: left; margin-bottom: 0; }
-    .bz-page-header .bz-section-header h1 { font-size: 1.55rem; line-height: 1.25; }
-    .bz-page-header .bz-section-header p { font-size: 0.92rem; margin-left: 0; }
-    .bz-page-header .bz-back-link { margin-bottom: 8px; }
     /* Plan-usage banner: message on top, "Upgrade →" on its own line instead of a squeezed column. */
     .admin-alert:has(a[href*="/business/plans"]) { flex-wrap: wrap; }
     .admin-alert:has(a[href*="/business/plans"]) > a { margin-left: 26px; }
@@ -3416,11 +2501,6 @@ body.admin-body .footer-section { padding: 18px 0; }
 body.admin-body .footer-section .footer-grid { display: none; }
 body.admin-body .footer-section .footer-bottom { border-top: 0; padding-top: 0; }
 
-/* Leaderboard period tabs: "This Month" wrapped onto two lines on 375px phones. */
-@media (max-width: 420px) {
-    .lbrd-tab { white-space: nowrap; font-size: 0.86rem; padding-left: 6px; padding-right: 6px; }
-}
-
 /* Dark mode: the dashboard range picker and the catalogue card chips kept their light-mode white
    fill, so they sat as bright white boxes on the dark cards. */
 :root[data-theme="dark"] .an-filter-select,
@@ -3478,7 +2558,6 @@ body.admin-body .footer-section .footer-bottom { border-top: 0; padding-top: 0; 
         overflow: visible;
         -webkit-mask-image: none; mask-image: none;
     }
-    .qsub-features > .qsub-feat { justify-content: flex-start; white-space: normal; text-align: left; }
 }
 /* Same reasoning on phones: it's the paywall's list of benefits, and a sideways scroll hid four of the
    six behind a swipe nobody makes. A 2-column checklist keeps every benefit on screen. */
@@ -3490,7 +2569,6 @@ body.admin-body .footer-section .footer-bottom { border-top: 0; padding-top: 0; 
         overflow: visible;
         -webkit-mask-image: none; mask-image: none;
     }
-    .qsub-features > .qsub-feat { justify-content: flex-start; white-space: normal; text-align: left; line-height: 1.3; }
 }
 
 /* Dark mode, Flashcards/Quizzes catalogues: the "Can't find … Request a course" banner kept its
@@ -3518,7 +2596,7 @@ body.admin-body .footer-section .footer-bottom { border-top: 0; padding-top: 0; 
    last one ("Free to Start") was faded out mid-word. Slightly tighter pills fit all five. */
 @media (min-width: 992px) {
     .hero-v3-pills { gap: 6px; }
-    .hero-v3-pill { padding: 5px 11px !important; font-size: 11.5px !important; }
+    .hero-v3-pill { padding: 5px 11px !important; font-size: 0.75rem !important; }
 }
 
 /* Admin tables: clamp very long values (Mobile App Errors "Screen" bundle URLs) to three lines. */
@@ -3599,15 +2677,6 @@ body.admin-body .footer-section .footer-bottom { border-top: 0; padding-top: 0; 
         font-size: 0.78rem; padding-left: 6px; padding-right: 6px; letter-spacing: -0.01em;
         overflow: hidden; text-overflow: ellipsis;
     }
-}
-
-/* Dashboard "Weakest topic … / Fix This Now" banner on 375px phones: the card sits in a narrow
-   chart column (266px) and its two rows kept their nowrap min-content width (264px), so both
-   spilled ~30px past the card's padding. Let them shrink and wrap inside the card. */
-@media (max-width: 480px) {
-    .an-weakspot-cta > * { min-width: 0; max-width: 100%; }
-    .an-weakspot-cta-text { flex-wrap: wrap; white-space: normal; text-align: center; }
-    .an-weakspot-cta-btn { justify-content: center; white-space: normal; }
 }
 
 /* =========================================================================================
@@ -3707,20 +2776,6 @@ body.admin-body .footer-section .footer-bottom { border-top: 0; padding-top: 0; 
     .ach-card-icon { width: 52px; height: 52px; font-size: 1.3rem; margin-bottom: 10px; }
     .ach-card-title { font-size: 0.9rem; margin-bottom: 4px; }
     .ach-card-desc { font-size: 0.78rem; line-height: 1.4; min-height: 0; margin-bottom: 8px; }
-
-    /* Pro subscription shortcuts: 2 + 1 ragged pills — one even row of three icon-over-label tiles */
-    .ac-sub-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; }
-    .ac-sub-actions .ac-sub-btn {
-        flex-direction: column;
-        justify-content: center;
-        gap: 6px;
-        min-height: 64px;
-        padding: 10px 6px;
-        font-size: 0.8rem;
-        text-align: center;
-        white-space: normal;
-        line-height: 1.2;
-    }
 }
 
 /* Points History reuses the leaderboard list markup, but its rows are events, not ranks — the
@@ -3833,10 +2888,6 @@ html body :is(.of-duration-chip, .qz-tag-quiz, .fc-tag, .qhist-mode-pill, .of-ba
 .cpdf-title { font-weight: 800; color: var(--text-main); font-size: 0.98rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .cpdf-sub { color: var(--text-muted); font-size: 0.84rem; margin-top: 2px; line-height: 1.4; }
 .cpdf-sub--error { color: #dc2626; }
-.cpdf-pro {
-    font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em; color: #fff;
-    background: var(--primary-gradient); padding: 2px 8px; border-radius: 999px;
-}
 .cpdf-btn {
     flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px;
     min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px;
@@ -3852,10 +2903,6 @@ html body :is(.of-duration-chip, .qz-tag-quiz, .fc-tag, .qhist-mode-pill, .of-ba
     .cpdf-card { flex-wrap: wrap; }
     .cpdf-btn { width: 100%; justify-content: center; }
 }
-
-/* ── Business Plans hub line: each link wraps as a whole instead of splitting mid-phrase
-   ("credits &" / "receipts"), which made the two links' boxes overlap on tablets. ── */
-.bz-plans-hub-link a { display: inline-block; }
 
 /* ── Home "Your assignments → See all": 23px tall on touch screens. Taller hit area, same layout. ── */
 @media (pointer: coarse) {
@@ -3910,9 +2957,8 @@ html[data-theme][data-theme] body:not(.admin-body) :where(.fc-pdf-quiet, .qmode-
 a.hm-row:hover { color: var(--text-main); text-decoration: none; border-color: rgba(255,106,0,.35); }
 .hm-row-ico {
     width: 34px; height: 34px; min-width: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
-    background: rgba(255,106,0,.1); color: #ff6a00; font-size: .9rem;
+    background: rgba(255,106,0,.1); color: var(--primary-orange); font-size: .9rem;
 }
-.hm-row-ico--iv { background: rgba(124,58,237,.1); color: #7c3aed; }
 .hm-row-ico--exam { background: rgba(14,165,233,.1); color: #0284c7; }
 .hm-row-ico--rec { background: rgba(16,185,129,.1); color: #059669; }
 .hm-row-ico--act { background: var(--surface-subtle, #f1f5f9); color: var(--text-muted); }
@@ -3928,20 +2974,20 @@ a.hm-row:hover { color: var(--text-main); text-decoration: none; border-color: r
 .hm-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .hm-stat { display: flex; flex-direction: column; align-items: flex-start; }
 .hm-stat strong { font-size: 1.4rem; font-weight: 900; line-height: 1.1; color: var(--text-main); }
-.hm-stat span { font-size: .74rem; color: var(--text-muted); }
+.hm-stat span { font-size: 0.75rem; color: var(--text-muted); }
 .hm-rank {
     display: flex; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px;
     border-top: 1px solid var(--border-color); color: var(--text-main); text-decoration: none; font-size: .86rem;
 }
 .hm-rank:hover { color: var(--text-main); text-decoration: none; }
-.hm-rank > i:first-child { color: #ff6a00; }
+.hm-rank > i:first-child { color: var(--primary-orange); }
 .hm-rank > span { flex: 1; }
 .hm-tip {
     display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; padding-top: 12px;
     border-top: 1px solid var(--border-color); font-size: .84rem; color: var(--text-main); line-height: 1.45;
 }
 .hm-tip > i { color: #7c3aed; margin-top: 3px; }
-.hm-tip a { font-weight: 700; color: #ff6a00; white-space: nowrap; text-decoration: none; }
+.hm-tip a { font-weight: 700; color: var(--primary-orange); white-space: nowrap; text-decoration: none; }
 .hm-more-btn {
     display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px; margin-top: 14px;
     padding: 9px 12px; border: 0; border-radius: 12px; background: var(--surface-subtle, #f1f5f9);
@@ -3949,22 +2995,17 @@ a.hm-row:hover { color: var(--text-main); text-decoration: none; border-color: r
 }
 .hm-more-btn i { transition: transform .2s; font-size: .72rem; }
 .hm-more-btn.is-open i { transform: rotate(180deg); }
-.hm-more:not(.is-open) { display: none !important; }
-.hm-more { margin-bottom: 16px; }
 .hm-list { margin: 0 0 16px; }
 .hm-list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .hm-list-title { margin-bottom: 10px; }
-.hm-list-link { font-size: .82rem; font-weight: 700; color: #ff6a00; text-decoration: none; }
+.hm-list-link { font-size: .82rem; font-weight: 700; color: var(--primary-orange); text-decoration: none; }
 /* The old toggle (phones only) is replaced by .hm-more-btn */
-.dash-main .an-more-toggle { display: none !important; }
 html[data-theme][data-theme] body:not(.admin-body) .dash-main section.hm-list { padding: 0; }
 /* "Get started": finished steps collapse — the "3 / 4 done" bar already says so; only what's left shows. */
 html[data-theme][data-theme] body:not(.admin-body) .gs-card .gs-step--done { display: none; }
 
 /* Coupon "Apply" was a hard white block in dark mode next to the dark input — outline it instead. */
-html[data-theme="dark"] .qsub-coupon-btn,
 html[data-theme="dark"] .bz-coupon-btn { background: transparent; color: #ff8a3d; border-color: #ff8a3d; }
-html[data-theme="dark"] .qsub-coupon-btn:hover:not(:disabled),
 html[data-theme="dark"] .bz-coupon-btn:hover:not(:disabled) { background: #cc4a00; color: #fff; }
 
 /* Dark mode: the assignment result summary hard-coded a white background, leaving a white box
@@ -3975,23 +3016,18 @@ html[data-theme="dark"] .asn-result-summary {
 }
 
 /* ── WCAG AA text contrast (4.5:1 for normal text), light theme — 2026-11-09 audit ──
-   Brand orange #ff6a00 is 2.9:1 on white and the warm greys used for small labels were 2.5–3.9:1.
+   Brand orange var(--primary-orange) is 2.9:1 on white and the warm greys used for small labels were 2.5–3.9:1.
    Text-only fixes: buttons/fills keep the brand colour; dark theme has its own palette. */
 .skip-link:focus,
 .visually-hidden-focusable:focus { background: #c2410c !important; }
-html:not([data-theme="dark"]) body .hs-flash-hint,
-html:not([data-theme="dark"]) body .fcs-card-hint,
 html:not([data-theme="dark"]) body .rb-score-num,
 html:not([data-theme="dark"]) body .rb-score-grade,
-html:not([data-theme="dark"]) body .qex-streak,
 html:not([data-theme="dark"]) body a.admin-btn.admin-btn-outline,
 html:not([data-theme="dark"]) body a.admin-btn:not([class*="admin-btn-"]),
 html:not([data-theme="dark"]) body .hm-day.is-today .hm-day-lbl { color: #c2410c !important; }
 html:not([data-theme="dark"]) body .aiv-maybe,
 html:not([data-theme="dark"]) body .lbrd-divider span { color: #64748b !important; }
-html:not([data-theme="dark"]) body .qlb-rank,
-html:not([data-theme="dark"]) body .search-section-count,
-html:not([data-theme="dark"]) body .cmp-card-label { color: #475569 !important; }
+html:not([data-theme="dark"]) body .qlb-rank { color: #475569 !important; }
 html:not([data-theme="dark"]) body .qlb-rank--1,
 html:not([data-theme="dark"]) body .qlb-rank--3 { color: #9a3412 !important; }
 html:not([data-theme="dark"]) body .qlb-rank--2 { color: #374151 !important; }
@@ -4061,7 +3097,7 @@ html:not([data-theme="dark"]) body .mtb-tab.mtb-active i { color: #ea580c !impor
 .fa-vuejs { --fab-w: 0.875em; --fab: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20448%20512'%3E%3Cpath%20d='M356.9%2064.3H280l-56%2088.6-48-88.6H0L224%20448%20448%2064.3h-91.1zm-301.2%2032h53.8L224%20294.5%20338.4%2096.3h53.8L224%20384.5%2055.7%2096.3z'/%3E%3C/svg%3E"); }
 
 /* Home "Your progress": weekly goal row (links to /goals). */
-.hm-goal .hm-goal-pill { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: .72rem; font-weight: 800; vertical-align: 1px; }
+.hm-goal .hm-goal-pill { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; vertical-align: 1px; }
 .hm-goal-pill--done { color: #15803d; background: #dcfce7; }
 .hm-goal-pill--on_track { color: #0369a1; background: #e0f2fe; }
 .hm-goal-pill--behind { color: #b45309; background: #fef3c7; }
@@ -4081,7 +3117,7 @@ html[data-theme="dark"] .hm-goal-pill--missed { color: #f87171; background: rgba
     padding: 16px; margin: 0 0 16px; scroll-margin-top: 90px; text-align: left;
 }
 .dq-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
-.dq-eyebrow { font-size: .74rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #cc4a00; flex: 1; min-width: 0; }
+.dq-eyebrow { font-size: 0.75rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #cc4a00; flex: 1; min-width: 0; }
 .dq-eyebrow i { margin-right: 4px; }
 .dq-streak { font-size: .78rem; font-weight: 700; color: var(--text-main); white-space: nowrap; }
 .dq-streak i { color: #f97316; }
@@ -4111,7 +3147,7 @@ html[data-theme="dark"] .hm-goal-pill--missed { color: #f87171; background: rgba
 .dq-opt:focus-visible { outline: 3px solid rgba(255,106,0,.45); outline-offset: 2px; }
 .dq-opt:disabled { cursor: default; opacity: 1; }
 .dq-card.is-answered .dq-opt:not(.is-correct):not(.is-wrong) { opacity: .62; }
-.dq-opt.is-pending { border-color: #ff6a00; }
+.dq-opt.is-pending { border-color: var(--primary-orange); }
 .dq-key {
     width: 26px; height: 26px; min-width: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
     background: var(--surface-subtle, #f1f5f9); color: var(--text-muted); font-size: .76rem; font-weight: 800;
@@ -4234,12 +3270,10 @@ html[data-theme="dark"] .qplay-fifty { color: #c4b5fd; border-color: rgba(196,18
 
 :root[data-theme="dark"] .qplay-tb-palette-btn,
 :root[data-theme="dark"] .qplay-nav-btn--prev,
-:root[data-theme="dark"] .qplay-nav-btn--ghost,
 :root[data-theme="dark"] .qp-close-btn { background: rgba(148, 163, 184, 0.12); border-color: var(--border-color); color: #e2e8f0; }
 :root[data-theme="dark"] .qplay-tb-palette-btn:hover,
 :root[data-theme="dark"] .qplay-nav-btn--prev:hover:not(:disabled),
-:root[data-theme="dark"] .qplay-nav-btn--ghost:hover:not(:disabled),
-:root[data-theme="dark"] .qp-close-btn:hover { background: rgba(255, 106, 0, 0.14); border-color: #ff6a00; color: #ffb37a; }
+:root[data-theme="dark"] .qp-close-btn:hover { background: rgba(255, 106, 0, 0.14); border-color: var(--primary-orange); color: #ffb37a; }
 :root[data-theme="dark"] .qplay-voice-btn.is-on { background: linear-gradient(120deg, #cc4a00, #e11d6b); color: #fff; border-color: transparent; }
 :root[data-theme="dark"] .qplay-tb-quit { color: #cbd5e1; }
 
@@ -4257,7 +3291,7 @@ html[data-theme="dark"] .qplay-fifty { color: #c4b5fd; border-color: rgba(196,18
 :root[data-theme="dark"] .qp-num--correct { background: rgba(34, 197, 94, 0.2); border-color: #22c55e; color: #bbf7d0; }
 :root[data-theme="dark"] .qp-num--wrong { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #fecaca; }
 :root[data-theme="dark"] .qp-num--review { background: rgba(245, 158, 11, 0.2); border-color: #f59e0b; color: #fde68a; }
-:root[data-theme="dark"] .qp-num:hover { border-color: #ff6a00; color: #ffb37a; background: rgba(255, 106, 0, 0.14); }
+:root[data-theme="dark"] .qp-num:hover { border-color: var(--primary-orange); color: #ffb37a; background: rgba(255, 106, 0, 0.14); }
 :root[data-theme="dark"] .qp-leg--default::before { background: rgba(148, 163, 184, 0.1); border-color: #475569; }
 :root[data-theme="dark"] .qp-leg--answered::before { background: rgba(59, 130, 246, 0.3); border-color: #3b82f6; }
 :root[data-theme="dark"] .qp-leg--skipped::before { background: transparent; border-color: #64748b; }
@@ -4269,19 +3303,19 @@ html[data-theme="dark"] .qplay-fifty { color: #c4b5fd; border-color: rgba(196,18
    inline light colours set from script, so the options stayed bright white in dark mode. */
 .mcq-opt { text-align: left; padding: 12px 16px; border-radius: 10px; border: 1.5px solid #e2e8f0; background: #fff; color: #1e293b; cursor: pointer; font-size: 0.92rem; font-family: inherit; min-height: 44px; }
 .mcq-opt:disabled { cursor: default; }
-@media (hover: hover) { .mcq-opt:not(:disabled):hover { border-color: #ff6a00; background: #fff7ed; } }
+@media (hover: hover) { .mcq-opt:not(:disabled):hover { border-color: var(--primary-orange); background: #fff7ed; } }
 .mcq-opt:focus-visible { outline: 3px solid rgba(255, 106, 0, 0.45); outline-offset: 2px; }
-.mcq-opt.is-selected { border-color: #ff6a00; background: #fff7ed; }
+.mcq-opt.is-selected { border-color: var(--primary-orange); background: #fff7ed; }
 .mcq-opt.is-correct { border-color: #22c55e; background: #f0fdf4; }
 .mcq-opt.is-wrong { border-color: #ef4444; background: #fef2f2; }
 .mcq-fb--skip { background: #f1f5f9; color: #334155; }
 .mcq-fb--correct { background: #f0fdf4; color: #166534; }
 .mcq-fb--wrong { background: #fef2f2; color: #991b1b; }
 :root[data-theme="dark"] .mcq-opt { background: rgba(148, 163, 184, 0.08); border-color: var(--border-color); color: #e2e8f0; }
-:root[data-theme="dark"] .mcq-opt.is-selected { border-color: #ff6a00; background: rgba(255, 106, 0, 0.14); color: #f1f5f9; }
+:root[data-theme="dark"] .mcq-opt.is-selected { border-color: var(--primary-orange); background: rgba(255, 106, 0, 0.14); color: #f1f5f9; }
 :root[data-theme="dark"] .mcq-opt.is-correct { border-color: #22c55e; background: rgba(34, 197, 94, 0.14); color: #f1f5f9; }
 :root[data-theme="dark"] .mcq-opt.is-wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.14); color: #f1f5f9; }
-@media (hover: hover) { :root[data-theme="dark"] .mcq-opt:not(:disabled):hover { border-color: #ff6a00; background: rgba(255, 106, 0, 0.14); } }
+@media (hover: hover) { :root[data-theme="dark"] .mcq-opt:not(:disabled):hover { border-color: var(--primary-orange); background: rgba(255, 106, 0, 0.14); } }
 :root[data-theme="dark"] .mcq-fb--skip { background: rgba(148, 163, 184, 0.12); color: #cbd5e1; }
 :root[data-theme="dark"] .mcq-fb--correct { background: rgba(34, 197, 94, 0.16); color: #bbf7d0; }
 :root[data-theme="dark"] .mcq-fb--wrong { background: rgba(239, 68, 68, 0.16); color: #fecaca; }
@@ -4300,8 +3334,8 @@ html[data-theme="dark"] .qplay-fifty { color: #c4b5fd; border-color: rgba(196,18
 /* Dark mode, exam: the chosen answer looked exactly like the others (the dark block repaints every
    option), so a student could not see what they had picked. Also the "Exit Quiz?" title: it is
    forced dark near the top of this file for a white dialog, but the dialog is dark in dark mode. */
-:root[data-theme="dark"] .qplay-option.selected { border-color: #ff6a00; background: rgba(255, 106, 0, 0.16); }
-:root[data-theme="dark"] .qplay-option.selected .qplay-opt-letter { background: #cc4a00; border-color: #ff6a00; color: #fff; }
+:root[data-theme="dark"] .qplay-option.selected { border-color: var(--primary-orange); background: rgba(255, 106, 0, 0.16); }
+:root[data-theme="dark"] .qplay-option.selected .qplay-opt-letter { background: #cc4a00; border-color: var(--primary-orange); color: #fff; }
 :root[data-theme="dark"] .qplay-option.selected .qplay-opt-text { color: #fff; }
 :root[data-theme="dark"] .qm-title { color: #f1f5f9 !important; }
 :root[data-theme="dark"] .qm-body { color: #cbd5e1; }
@@ -4321,7 +3355,7 @@ html[data-theme="dark"] .qplay-fifty { color: #c4b5fd; border-color: rgba(196,18
 :root[data-theme="dark"] .rv-paper[data-template="7"] .rv-section-title { color: #0f766e; }
 :root[data-theme="dark"] .rv-paper[data-template="8"] .rv-section-title { color: #0f172a; }
 :root[data-theme="dark"] .rv-paper[data-template="8"] .rv-name { color: #0f172a; }
-:root[data-theme="dark"] .rv-paper[data-template="8"] .rv-sc-title { color: #ff6a00; }
+:root[data-theme="dark"] .rv-paper[data-template="8"] .rv-sc-title { color: var(--primary-orange); }
 /* The "Style" label beside the template picker sits on a light pill in both themes. */
 html[data-theme="dark"][data-theme] body:not(.admin-body) .rv-style-picker .rv-sp-label { color: #64748b; }
 
@@ -4349,7 +3383,6 @@ html[data-theme="dark"][data-theme] body:not(.admin-body) .qmode-count-pill--act
 /* Faint grey labels on white (about 2.6:1): flashcard notes date/topic, and the "old way" column
    label on the business page (that column is a white card in both themes). */
 :root:not([data-theme="dark"]) .fcn-date, :root:not([data-theme="dark"]) .fcn-topic { color: #64748b; }
-html[data-theme][data-theme] body:not(.admin-body) .bz-compare-col--old .bz-compare-col-label { color: #64748b; }
 /* Dark mode: interview result score bars had bright white tracks. */
 :root[data-theme="dark"] .iv-dim-track { background: rgba(148, 163, 184, 0.2); }
 
@@ -4382,8 +3415,6 @@ html[data-theme][data-theme] body:not(.admin-body) .bz-compare-col--old .bz-comp
    page's light text colour, so what you typed could not be read. */
 :root[data-theme="dark"] .bz-billing-form input,
 :root[data-theme="dark"] .bz-billing-form textarea { background: var(--surface-subtle, #16213a); color: var(--text-main, #f1f5f9); border-color: var(--border-color, #2d3b52); color-scheme: dark; }
-/* Dark mode: the rupee sign before a plan price on the subscribe page stayed near-black. */
-:root[data-theme="dark"] .qsub-rupee { color: inherit; }
 /* Faint grey labels on white (about 2.6:1) on the resume pages and the subscription page; these sit on white cards in both themes. */
 .rv-score-label, .rg-card-num, .pw-payid { color: #64748b; }
 
@@ -4415,14 +3446,14 @@ html[data-theme][data-theme] body:not(.admin-body) .bz-compare-col--old .bz-comp
 .qrs-row--yours .qrs-key { background: #dc2626; }
 .qrs-row--right .qrs-key { background: #16a34a; }
 .qrs-row-body { flex: 1; min-width: 0; }
-.qrs-row-label { display: block; font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #64748b; }
+.qrs-row-label { display: block; font-size: 0.75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #64748b; }
 .qrs-row-val { display: block; font-weight: 700; color: #0f172a; overflow-wrap: anywhere; }
 .qrs-row-mark { flex: 0 0 auto; font-size: 1.05rem; }
 .qrs-row--yours .qrs-row-mark { color: #dc2626; }
 .qrs-row--right .qrs-row-mark { color: #16a34a; }
 .qrs-expl { background: #fffbeb; border: 1px solid #fde68a; border-radius: 14px; padding: 10px 12px; }
 .qrs-expl[hidden] { display: none; }
-.qrs-expl-label { display: block; font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #92400e; margin-bottom: 3px; }
+.qrs-expl-label { display: block; font-size: 0.75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #92400e; margin-bottom: 3px; }
 .qrs-expl-text { margin: 0; font-size: .92rem; line-height: 1.55; color: #422006; overflow-wrap: anywhere; }
 .qrs-foot { display: flex; gap: 10px; margin-top: 16px; }
 .qrs-stay { flex: 0 0 auto; min-height: 50px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #e2e8f0; background: #fff; color: #334155; font: inherit; font-weight: 700; cursor: pointer; }
@@ -4489,7 +3520,7 @@ html[data-theme][data-theme] body:not(.admin-body) .bz-compare-col--old .bz-comp
 .qrs-level-label { font-size: .78rem; font-weight: 800; color: #6d28d9; }
 .qrs-level-bar { height: 10px; border-radius: 999px; background: #ede9fe; overflow: hidden; }
 .qrs-level-bar > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7c3aed, #c026d3); }
-.qrs-level-next { grid-column: 2; justify-self: end; font-size: .72rem; color: #64748b; }
+.qrs-level-next { grid-column: 2; justify-self: end; font-size: 0.75rem; color: #64748b; }
 .qrs--levelup .qrs-title { color: #6d28d9; }
 .qrs--levelup .qrs-icon { background: linear-gradient(135deg, #7c3aed, #c026d3); }
 @media (max-width: 767px) { .qrs-xp { margin-top: 18px; } .qrs-xp-gain { font-size: 1.15rem; padding: 5px 14px; } }
@@ -4502,7 +3533,7 @@ html[data-theme][data-theme] body:not(.admin-body) .bz-compare-col--old .bz-comp
 .xp-earn-banner .xp-earn-icon { background: linear-gradient(135deg, #7c3aed, #c026d3); color: #fff; }
 .xp-bar { height: 8px; border-radius: 999px; background: #ede9fe; overflow: hidden; margin-top: 6px; max-width: 260px; }
 .xp-bar > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7c3aed, #c026d3); }
-.xp-bar-note { font-size: .74rem; color: #64748b; margin-top: 3px; }
+.xp-bar-note { font-size: 0.75rem; color: #64748b; margin-top: 3px; }
 :root[data-theme="dark"] .xp-bar { background: rgba(167, 139, 250, .2); }
 :root[data-theme="dark"] .xp-bar-note { color: #94a3b8; }
 
@@ -4530,15 +3561,15 @@ html[data-theme][data-theme] body:not(.admin-body) .bz-compare-col--old .bz-comp
 .qrs-goal { margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: #fff7ed; border: 1px solid #fed7aa; }
 .qrs-goal[hidden] { display: none; }
 .qrs-goal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-.qrs-goal-label { font-size: .72rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #9a3412; }
+.qrs-goal-label { font-size: 0.75rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #9a3412; }
 .qrs-goal-text { font-size: .85rem; font-weight: 800; color: #9a3412; }
 .qrs-goal-bar { height: 8px; border-radius: 999px; background: #ffedd5; overflow: hidden; }
-.qrs-goal-bar > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff6a00, #ff3d81); }
+.qrs-goal-bar > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--primary-orange), #ff3d81); }
 .qrs-goal.is-done { background: #f0fdf4; border-color: #bbf7d0; }
 .qrs-goal.is-done .qrs-goal-label, .qrs-goal.is-done .qrs-goal-text { color: #15803d; }
 .qrs-goal.is-done .qrs-goal-bar > span { background: linear-gradient(90deg, #16a34a, #4ade80); }
 .qrs--goal .qrs-title { color: #c2410c; }
-.qrs--goal .qrs-icon { background: linear-gradient(135deg, #ff6a00, #ff3d81); }
+.qrs--goal .qrs-icon { background: linear-gradient(135deg, var(--primary-orange), #ff3d81); }
 :root[data-theme="dark"] .qrs-goal { background: rgba(255, 106, 0, .1); border-color: rgba(255, 106, 0, .3); }
 :root[data-theme="dark"] .qrs-goal-label, :root[data-theme="dark"] .qrs-goal-text, :root[data-theme="dark"] .qrs--goal .qrs-title { color: #fdba74; }
 :root[data-theme="dark"] .qrs-goal-bar { background: rgba(255, 106, 0, .18); }
@@ -4570,3 +3601,192 @@ html[data-theme="dark"] .bz-vs .bz-section-header h2 { color: #f1f5f9 !important
 }
 /* The "Book a demo" band stays light in both themes, so its heading stays dark. */
 .bz-demo-copy h2 { color: #0f172a !important; }
+
+/* ═══ INTERVIEW-FIRST (2026-12-03) — AI mock interviews are the product's main goal ═══ */
+/* Home job-readiness hero: trend pill next to the last score. */
+.an-next--iv .an-iv-trend {
+    display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px;
+    font-size: 0.78rem; font-weight: 800; background: rgba(255, 255, 255, 0.24); color: #fff;
+}
+.an-next--iv .an-iv-trend--down { background: rgba(15, 23, 42, 0.28); }
+html:not([data-auth]) .an-next--iv .an-iv-trend { background: rgba(255, 106, 0, 0.12); color: #c2410c; }
+.an-next--iv .an-next-title { font-size: clamp(1.35rem, 3.4vw, 1.9rem); }
+
+/* Bottom tab bar: raised centre "Interview" button — the main action, like a create button. */
+@media (max-width: 768px) {
+    .mobile-tab-bar { overflow: visible; }
+    .mtb-tab.mtb-tab--center { color: #c2410c; }
+    .mtb-center-btn {
+        display: grid; place-items: center;
+        width: 54px; height: 54px; margin-top: -38px; margin-bottom: 0;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #cc4a00 0%, #e11d6b 100%);
+        border: 4px solid #fff;
+        box-shadow: 0 10px 22px rgba(225, 29, 107, 0.34), 0 4px 10px rgba(204, 74, 0, 0.30);
+        transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+    html body .mobile-tab-bar .mtb-tab.mtb-tab--center .mtb-center-btn i { color: #fff !important; font-size: 1.3rem; transform: none; }
+    .mtb-tab.mtb-tab--center:active .mtb-center-btn { transform: scale(0.94); }
+    .mtb-tab.mtb-tab--center.mtb-active .mtb-center-btn { box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.28), 0 10px 22px rgba(225, 29, 107, 0.4); }
+    html[data-theme][data-theme] body:not(.admin-body) .mtb-tab.mtb-tab--center.mtb-active::before { display: none; }
+    html[data-theme="dark"] .mtb-center-btn { border-color: #0f172a; }
+    html[data-theme="dark"] .mtb-tab.mtb-tab--center { color: #fdba74; }
+    @media (prefers-reduced-motion: reduce) { .mtb-center-btn { transition: none; } }
+}
+
+/* Hamburger drawer: the AI interview card opens the learner menu. */
+.nd-iv-card {
+    display: flex; align-items: center; gap: 12px;
+    margin: 10px 12px 4px; padding: 12px 14px; min-height: 64px;
+    border-radius: 16px; text-decoration: none; color: #fff;
+    background: linear-gradient(120deg, #cc4a00 0%, #e11d6b 100%);
+    box-shadow: 0 10px 22px -10px rgba(225, 29, 107, 0.6);
+    -webkit-tap-highlight-color: transparent;
+}
+.nd-iv-card:hover, .nd-iv-card:focus-visible { color: #fff; filter: brightness(1.05); }
+.nd-iv-card:focus-visible { outline: 2.5px solid #0f172a; outline-offset: 2px; }
+.nd-iv-card.active { box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.3), 0 10px 22px -10px rgba(225, 29, 107, 0.6); }
+.nd-iv-ico {
+    flex: none; width: 40px; height: 40px; border-radius: 12px;
+    display: grid; place-items: center; background: rgba(255, 255, 255, 0.2); font-size: 1.1rem;
+}
+.nd-iv-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.nd-iv-text strong { font-size: 1rem; font-weight: 800; letter-spacing: -0.01em; }
+.nd-iv-text span { font-size: 0.78rem; font-weight: 600; opacity: 0.95; }
+.nd-iv-go { font-size: 0.8rem; opacity: 0.9; }
+:root[data-theme="dark"] .nd-iv-card:focus-visible { outline-color: #fff; }
+
+/* Desktop header: AI Mock Interview leads the bar as a soft accent pill. */
+.navbar .nav-link.nav-link--iv {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 14px !important; border-radius: 999px;
+    color: #c2410c !important; font-weight: 800;
+    background: linear-gradient(120deg, rgba(255, 106, 0, 0.10), rgba(225, 29, 107, 0.10));
+    box-shadow: inset 0 0 0 1px rgba(225, 29, 107, 0.18);
+}
+.navbar .nav-link.nav-link--iv i { color: #e11d6b; }
+.navbar .nav-link.nav-link--iv:hover,
+.navbar .nav-link.nav-link--iv.active { color: #fff !important; background: linear-gradient(120deg, #cc4a00, #e11d6b); }
+.navbar .nav-link.nav-link--iv:hover i,
+.navbar .nav-link.nav-link--iv.active i { color: #fff; }
+.navbar .nav-link.nav-link--iv.active::after { display: none; }
+/* The page-level ".nav-link.active { color: #c2410c !important }" rule (premium.css) has higher specificity and
+   painted orange text on this pill's orange gradient: hover and the current page must stay white. */
+html[data-theme] body:not(.admin-body) .navbar-nav .nav-link.nav-link--iv:hover,
+html[data-theme] body:not(.admin-body) .navbar-nav .nav-link.nav-link--iv.active,
+html[data-theme]:not([data-theme="dark"]) body:not(.admin-body) .navbar-nav .nav-link.nav-link--iv:hover,
+html[data-theme]:not([data-theme="dark"]) body:not(.admin-body) .navbar-nav .nav-link.nav-link--iv.active { color: #fff !important; }
+html[data-theme="dark"] .navbar .nav-link.nav-link--iv:not(:hover):not(.active) { color: #fdba74 !important; }
+html[data-theme="dark"] .navbar .nav-link.nav-link--iv:not(:hover):not(.active) i { color: #f9a8d4; }
+
+/* Landing hero: the interview room + readiness report replaces the flashcard/quiz/resume showcase. */
+.hero-v3--iv .hero-iv-visual { max-width: 520px; margin: 0 auto; width: 100%; }
+.hero-v3--iv .hero-iv-visual .aiv-room { box-shadow: 0 30px 60px -28px rgba(30, 27, 75, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06) inset; }
+.hero-v3--iv .hero-v3-btn-primary { box-shadow: 0 14px 30px rgba(225, 29, 107, 0.3), 0 6px 14px rgba(204, 74, 0, 0.25); }
+.aiv-steps.aiv-steps--stack { grid-template-columns: 1fr; margin: 0; }
+@media (max-width: 991.98px) {
+    .hero-v3--iv .hero-v3-visual { width: 100%; max-width: 520px; margin: 8px auto 0; }
+}
+@media (max-width: 575.98px) {
+    .hero-v3--iv .hero-iv-visual .aiv-q { font-size: 0.95rem; }
+    .hero-v3--iv .hero-iv-visual .aiv-bars { grid-template-columns: 1fr 1fr; }
+}
+/* White icons on the gradient interview buttons (an orange icon rule elsewhere made them vanish). */
+html body .hero-v3--iv .hero-v3-btn-primary i,
+html body .aiv-cta .hero-v3-btn-primary i { color: #fff !important; }
+/* Phones/tablets stack both home columns: the interview hero leads, assignments come right after it. */
+@media (max-width: 1199.98px) {
+    .hm-main > .an-next--iv { order: -2; }
+}
+/* Account hub: the AI video interview card leads, with a soft brand border. */
+.ac-hub-card.ac-hub-card--iv { border-color: rgba(225, 29, 107, 0.28) !important; background: linear-gradient(120deg, rgba(255, 106, 0, 0.06), rgba(225, 29, 107, 0.06)) !important; }
+.ac-hub-card.ac-hub-card--iv .ac-hub-icon { background: linear-gradient(135deg, #cc4a00, #e11d6b); color: #fff; }
+
+/* Interview history: saved-reports note + "Show all" for long histories */
+.iv-hist-note { margin: 0 0 12px; font-size: .9rem; color: #64748b; }
+.iv-hist-note i { color: #cc4a00; margin-right: 6px; }
+html[data-theme="dark"] .iv-hist-note { color: #94a3b8; }
+.iv-hist-more > summary { cursor: pointer; margin: 12px 0; font-weight: 600; color: #cc4a00; list-style: none; }
+.iv-hist-more > summary::-webkit-details-marker { display: none; }
+.iv-hist-more > summary::after { content: " \25BE"; }
+.iv-hist-more[open] > summary::after { content: " \25B4"; }
+html[data-theme="dark"] .iv-hist-more > summary { color: #fb923c; }
+
+/* ── Credit wallet (2026-12-04): /credits, /business/wallet, /business/plans ───────────────── */
+.pw-balance { margin-bottom: 22px; }
+.pw-pro-msg { margin: 10px 0 0; font-weight: 600; color: #15803d; }
+.pw-pro-msg.is-error { color: #b91c1c; }
+/* Not enough credits for the picked Pro plan (QA #16) and the Pro expiry warning (QA #15). */
+.pw-pro-msg.pw-pro-msg--short { color: #9a3412; font-weight: 600; }
+html[data-theme="dark"] .pw-pro-msg.pw-pro-msg--short { color: #fdba74; }
+.pw-expiry { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #fff7ed; color: #9a3412; font-size: 0.9rem; }
+.pw-expiry i { margin-right: 4px; }
+html[data-theme="dark"] .pw-expiry { background: rgba(251,146,60,.14); color: #fdba74; }
+.pw-prices { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 0; max-width: 560px; }
+.pw-prices li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(15, 23, 42, 0.08); font-size: 0.95rem; }
+.pw-prices li:last-child { border-bottom: 0; }
+/* Label and value share the row; a long value ("7 days of Pro (up to 90 days of Pro in all)") wraps on the
+   right instead of squeezing the label to one word per line and running off the card on a phone. */
+.pw-prices li > span { flex: 1 1 0; min-width: 0; }
+.pw-prices strong { flex: 0 1 auto; max-width: 58%; text-align: right; overflow-wrap: anywhere; }
+.pw-in { color: #15803d; font-weight: 700; white-space: nowrap; }
+.pw-out { white-space: nowrap; }
+html[data-theme="dark"] .pw-prices li { border-bottom-color: rgba(148, 163, 184, 0.18); }
+html[data-theme="dark"] .pw-in { color: #4ade80; }
+html[data-theme="dark"] .pw-pro-msg { color: #4ade80; }
+html[data-theme="dark"] .pw-pro-msg.is-error { color: #f87171; }
+
+/* =========================================
+   UX REVIEW 2026-12 — phone header fit (360px) and 44px hit areas
+   Measured at 360: hamburger 40, brand 78, bell 40, wallet chip 104x34, search 44, ⋮ 36 plus gaps came to 378px,
+   so the ⋮ menu sat 18px off the right edge. Tighten the gaps and widen the hit areas invisibly instead.
+========================================= */
+@media (max-width: 991.98px) {
+    .nav-hamburger, .nav-mobile-notif, .nav-wallet-chip--mobile, .nav-mobile-more-toggle { position: relative; }
+    .nav-hamburger::before, .nav-mobile-notif::before, .nav-wallet-chip--mobile::before, .nav-mobile-more-toggle::before {
+        content: ""; position: absolute; inset: -5px -2px; /* invisible: brings every header control to >=44px */
+    }
+}
+@media (max-width: 400px) {
+    .nav-hamburger { margin-right: 4px; }
+    .nav-wallet-chip--mobile { gap: 4px; padding: 0 8px; font-size: 0.78rem; margin-left: 0; }
+    .nav-mobile-account { min-width: 40px; }
+    .nav-mobile-more-toggle { width: 32px; margin-right: 0; }
+    .nav-mobile-more { flex-shrink: 1; }
+}
+
+/* =========================================
+   QA 2026-12-11 #29: one page width and one heading style for the learner list pages
+   (Exam History, Saved, Notes, Assignments, Goals, Certificates, Jobs). They used
+   760 / 800 / 860 / 900 / 1100px, so headings jumped left and right between pages.
+========================================= */
+:root { --iq-page-max: 880px; }
+html body:not(.admin-body) :is(.qhist-page, .gl-page) > .container,
+html body:not(.admin-body) .cert-wrap,
+html body:not(.admin-body) .jb-wrap {
+    max-width: var(--iq-page-max) !important;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+html body:not(.admin-body) :is(.qhist-page .quiz-page-hdr h1, .gl-page h1, .cert-title, .jb-title) {
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 1.9rem);
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: left;
+    margin-top: 0;
+}
+
+/* ── Form drafts (form-draft.js): "We restored your unsaved work" at the top of a long form ── */
+.iq-draft-banner { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 16px; padding: 10px 14px;
+  border: 1px solid rgba(255, 106, 0, 0.28); border-radius: 12px; background: rgba(255, 106, 0, 0.07);
+  color: var(--text-main); font-size: 0.9rem; }
+.iq-draft-banner > i { color: var(--primary-orange-solid, #cc4a00); }
+.iq-draft-banner-text { flex: 1 1 220px; }
+.iq-draft-banner-btn { min-height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border-color);
+  background: var(--bg-card, #fff); color: var(--text-main); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+.iq-draft-banner-btn.is-primary { background: var(--primary-orange-solid, #cc4a00); border-color: transparent; color: #fff; }
+.iq-draft-banner-btn:focus-visible { outline: 2px solid var(--primary-orange); outline-offset: 2px; }
+:root[data-theme="dark"] .iq-draft-banner { background: rgba(255, 106, 0, 0.12); border-color: rgba(255, 154, 77, 0.35); }
+:root[data-theme="dark"] .iq-draft-banner > i { color: #ff9a4d; }

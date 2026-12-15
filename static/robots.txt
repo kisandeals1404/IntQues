@@ -7,6 +7,13 @@ Disallow: /login
 Disallow: /logout
 Disallow: /admin/
 Disallow: /api/
+Disallow: /business/wallet
+Disallow: /my-courses
+Disallow: /assignments
+Disallow: /goals
+Disallow: /dashboard
+Disallow: /delete-account
+Disallow: /quizzes/play
 
 Sitemap: https://intques.com/sitemap.xml
 

@@ -26,8 +26,10 @@
             s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
             s.async = true;
             s.defer = true;
-            s.onload = function () { resolve(); };
-            s.onerror = function () { scriptPromise = null; reject(new Error('load')); };
+            // A stalled request fires neither event: without this the Log in / Sign up button spun for good.
+            var timer = setTimeout(function () { scriptPromise = null; s.remove(); reject(new Error('load')); }, 20000);
+            s.onload = function () { clearTimeout(timer); resolve(); };
+            s.onerror = function () { clearTimeout(timer); scriptPromise = null; reject(new Error('load')); };
             document.head.appendChild(s);
         });
         return scriptPromise;

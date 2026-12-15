@@ -1,0 +1,252 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   QUIZ FLOWS — mode choice, proficiency, play, exam history (2026-12-09)
+   Everything is scoped under .qf-scope (on <main>, or <body> for quiz-play) with a doubled class
+   and doubled [data-theme], so it wins over quiz.css / ux-overrides.css / premium.css whichever
+   order they load in (pageStyles load before premium.css in dev; the bundle puts this after it).
+   Orange brand; pink as the second accent; green only where it means success.
+═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Shared: 48px dropdown (same look as .iv-select in growth.css) ─────────────────────── */
+.qf-scope .qf-label {
+    display: block; margin: 0 0 8px; font-size: 0.8rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.06em; color: #64748b;
+}
+.qf-scope .qf-select { position: relative; }
+.qf-scope .qf-select select {
+    -webkit-appearance: none; appearance: none; width: 100%; min-height: 48px; margin: 0;
+    padding: 0 40px 0 14px; border-radius: 12px; border: 1.5px solid rgba(15, 23, 42, 0.12);
+    background: #fff; font: inherit; font-weight: 700; color: #0f172a; cursor: pointer;
+    text-overflow: ellipsis; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.qf-scope .qf-select select:hover { border-color: rgba(15, 23, 42, 0.26); }
+.qf-scope .qf-select select:focus-visible { outline: none; border-color: var(--primary-orange); box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.18); }
+.qf-scope .qf-select > i {
+    position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+    pointer-events: none; font-size: 0.75rem; color: #94a3b8;
+}
+html[data-theme="dark"] .qf-scope .qf-label { color: #94a3b8; }
+html[data-theme="dark"] .qf-scope .qf-select select { background: #0f172a; color: #e2e8f0; border-color: rgba(148, 163, 184, 0.3); }
+html[data-theme="dark"] .qf-scope .qf-select select:hover { border-color: rgba(148, 163, 184, 0.5); }
+
+/* ════════════════════════════════════════
+   QUIZ MODE (quiz-mode.ftl) — one "Questions" dropdown + one Start button, orange accents
+════════════════════════════════════════ */
+html[data-theme][data-theme] body:not(.admin-body) .qf-mode.qf-mode .qmode-card--practice .qmode-card-accent {
+    background: linear-gradient(90deg, var(--primary-orange), #ff3d81);
+}
+html[data-theme][data-theme] body:not(.admin-body) .qf-mode.qf-mode .qmode-card--practice .qmode-card-badge {
+    background: rgba(255, 106, 0, 0.09); color: #c2410c; border: 1px solid rgba(255, 106, 0, 0.28);
+}
+html[data-theme][data-theme] body:not(.admin-body) .qf-mode.qf-mode .qmode-card--practice .qmode-card-icon {
+    background: linear-gradient(135deg, #ffedd5, #fed7aa); color: #c2410c;
+}
+html[data-theme][data-theme] body:not(.admin-body) .qf-mode.qf-mode .qmode-card--practice .qmode-card-features li i {
+    background: rgba(255, 106, 0, 0.1); color: #c2410c;
+}
+html[data-theme][data-theme] body:not(.admin-body) .qf-mode.qf-mode .qmode-card--practice:hover {
+    border-color: #fdba74 !important;
+    box-shadow: 0 10px 32px rgba(255, 106, 0, 0.14), 0 20px 56px rgba(255, 106, 0, 0.09), 0 0 0 1px rgba(255, 106, 0, 0.15) !important;
+}
+/* The count box is now just a labelled dropdown: no inner tinted panel. */
+html[data-theme][data-theme] body:not(.admin-body) .qf-mode.qf-mode .qmode-count-box.qf-count {
+    background: transparent !important; border: 0 !important; padding: 0 !important; margin: 4px 0 14px !important;
+}
+html[data-theme][data-theme] body:not(.admin-body) .qf-mode.qf-mode .qf-count .qf-label {
+    font-size: 0.78rem !important; margin: 0 0 8px !important; color: #64748b;
+}
+html[data-theme][data-theme] body:not(.admin-body) .qf-mode.qf-mode .qmode-card-btn { min-height: 48px; border-radius: 12px; }
+
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-mode.qf-mode .qmode-card--practice .qmode-card-badge,
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-mode.qf-mode .qmode-card--exam .qmode-card-badge {
+    background: rgba(251, 146, 60, 0.12); color: #fdba74; border-color: rgba(251, 146, 60, 0.35);
+}
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-mode.qf-mode .qmode-card--practice .qmode-card-icon {
+    background: rgba(251, 146, 60, 0.14); color: #fdba74;
+}
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-mode.qf-mode .qmode-card--practice .qmode-card-features li i {
+    background: rgba(251, 146, 60, 0.14); color: #fdba74;
+}
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-mode.qf-mode .qf-count .qf-label { color: #94a3b8; }
+
+/* ════════════════════════════════════════
+   PROFICIENCY (quiz-proficiency.ftl)
+════════════════════════════════════════ */
+/* Hero: light in light mode (was a dark navy band in both themes). */
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-hero {
+    background: linear-gradient(150deg, #fff7ed 0%, #fff 55%, #fdf2f8 100%);
+    border-bottom: 1px solid rgba(255, 106, 0, 0.12);
+}
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-hero::before {
+    background-image: radial-gradient(rgba(194, 65, 12, 0.06) 1px, transparent 1px);
+}
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-hero-eyebrow { color: #c2410c; }
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-hero-title { color: #0f172a; }
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-hero-sub { color: #475569; }
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-sel-label {
+    color: #64748b; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; margin-bottom: 8px;
+}
+
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-hero {
+    background: linear-gradient(150deg, #0d1117 0%, #161b2e 60%, #1a0f1f 100%);
+    border-bottom-color: rgba(148, 163, 184, 0.12);
+}
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-hero::before {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-hero-eyebrow { color: #fdba74; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-hero-title { color: #f8fafc; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-hero-sub,
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-sel-label { color: #94a3b8; }
+
+/* Switch course: autocomplete.js turns the <select> into a search box (.iq-ac-input) that had no
+   styles at all — a 30px input with a black border, a white box in dark mode. 48px field now. */
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-course-sel { width: min(100%, 340px); }
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-sel-wrap { display: block; width: 100%; }
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-sel-wrap .iq-ac-input,
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-sel-wrap select {
+    -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 100%; min-width: 0;
+    height: 48px; min-height: 48px; margin: 0; padding: 0 40px 0 14px;
+    border-radius: 12px; border: 1.5px solid rgba(15, 23, 42, 0.14); background: #fff;
+    font: inherit; font-size: 0.95rem; font-weight: 700; color: #0f172a; text-overflow: ellipsis;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-sel-wrap .iq-ac-input:hover { border-color: rgba(15, 23, 42, 0.28); }
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-sel-wrap .iq-ac-input:focus,
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-sel-wrap select:focus {
+    outline: none; border-color: var(--primary-orange); box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.18);
+}
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-sel-wrap .iq-ac-input::placeholder { color: #94a3b8; font-weight: 500; }
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-sel-arrow { right: 15px; color: #94a3b8; z-index: 1; }
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-sel-wrap .iq-ac-list { z-index: 30; }
+
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-sel-wrap .iq-ac-input,
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-sel-wrap select {
+    background: #0f172a; color: #e2e8f0; border-color: rgba(148, 163, 184, 0.3); box-shadow: none;
+}
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-sel-wrap .iq-ac-input:hover { border-color: rgba(148, 163, 184, 0.5); }
+
+/* Stat icons: orange and pink only (were green / purple / sky blue inline). */
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-stat-icon { color: #c2410c; opacity: 1; }
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-stat-icon.qf-ico--pink { color: #be185d; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-stat-icon { color: #fb923c; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-stat-icon.qf-ico--pink { color: #f472b6; }
+
+/* Score trend + score rings: "good" was blue. Green stays for 80%+ (a real success). */
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-trend-bar--good { background: #f97316; }
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-trend-bar--average { background: #fbbf24; }
+html[data-theme][data-theme] body:not(.admin-body) .qf-scope.qf-scope :is(.qprof-score-ring--good, .qhist-score-badge.good) { border-color: #ea580c; color: #c2410c; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-scope.qf-scope :is(.qprof-score-ring--good, .qhist-score-badge.good) { border-color: #fb923c; color: #fdba74; }
+
+/* Mode split: practice icon pink (was green); dividers visible but quiet in dark (were white). */
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-mode-ico--practice { color: #be185d; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-mode-ico--practice { color: #f472b6; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-mode-split { border-top-color: rgba(148, 163, 184, 0.16); }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-mode-half { border-right-color: rgba(148, 163, 184, 0.16); }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-mode-half:last-child { border-right: 0; }
+
+/* Focus areas: 44px retry button; dark variant instead of the cream (#fff7ed) box. */
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-focus-callout { border-radius: 12px; }
+html[data-theme][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-retry-btn { min-height: 44px; padding: 0 16px; border-radius: 12px; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-focus-callout {
+    background: rgba(251, 146, 60, 0.08); border-color: rgba(251, 146, 60, 0.28);
+}
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-focus-hdr { color: #fdba74; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-focus-chip {
+    color: #fecaca; background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.3);
+}
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-retry-btn { background: #c2410c; color: #fff; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof .qprof-retry-btn:hover { background: #ea580c; }
+
+/* Proficiency (dark): the topic and difficulty bar tracks were light grey (#f1f5f9) — white strips. */
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-prof.qf-prof :is(.qprof-topic-bar-wrap, .qprof-diff-bar-wrap) {
+    background: rgba(148, 163, 184, 0.18);
+}
+
+/* Practice pill: pink brand accent instead of success green (proficiency + exam history). */
+html[data-theme][data-theme] body:not(.admin-body) .qf-scope.qf-scope .qhist-mode-pill--practice { background: #fce7f3; color: #9d174d; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-scope.qf-scope .qhist-mode-pill--practice { background: rgba(244, 114, 182, 0.14); color: #f9a8d4; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-scope.qf-scope .qhist-mode-pill--exam { background: rgba(251, 146, 60, 0.14); color: #fdba74; }
+
+/* ════════════════════════════════════════
+   QUIZ PLAY (quiz-play.ftl — .qf-scope is on <body>)
+════════════════════════════════════════ */
+/* "New: tap the mic…" hint: quiz-voice.js pins it under the mic, where it covered the question
+   counter and the 50/50 chip. Here it is a small toast just above the Prev / Next bar, with a mic
+   icon and a close mark (any tap still dismisses it). */
+html[data-theme][data-theme] body.qf-scope.qf-scope .qplay-voice-tip {
+    top: auto !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: min(360px, calc(100vw - 32px));
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px 10px 14px; border-radius: 12px;
+}
+html[data-theme][data-theme] body.qf-scope.qf-scope .qplay-voice-tip::before {
+    content: "\f130"; font-family: "Font Awesome 6 Free"; font-weight: 900;
+    position: static; transform: none; width: 28px; height: 28px; flex: none;
+    display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-orange), #ff3d81); color: #fff; font-size: 0.8rem;
+}
+html[data-theme][data-theme] body.qf-scope.qf-scope .qplay-voice-tip::after {
+    content: "\f00d"; font-family: "Font Awesome 6 Free"; font-weight: 900;
+    flex: none; margin-left: 2px; font-size: 0.85rem; opacity: 0.7;
+}
+@media (min-width: 769px) {
+    html[data-theme][data-theme] body.qf-scope.qf-scope .qplay-voice-tip { bottom: 28px; }
+}
+html[data-theme="dark"][data-theme] body.qf-scope.qf-scope .qplay-voice-tip::before {
+    background: linear-gradient(135deg, var(--primary-orange), #ff3d81);
+}
+
+/* 50/50 lifeline chip: orange, 44px tap target (was purple). */
+html[data-theme][data-theme] body.qf-scope.qf-scope .qplay-fifty {
+    min-height: 44px; padding: 0 14px;
+    border-color: rgba(234, 88, 12, 0.4); background: rgba(255, 106, 0, 0.08); color: #c2410c;
+}
+html[data-theme][data-theme] body.qf-scope.qf-scope .qplay-fifty:hover:not(:disabled) { background: rgba(255, 106, 0, 0.14); }
+html[data-theme][data-theme] body.qf-scope.qf-scope .qplay-fifty:focus-visible { outline: 3px solid rgba(255, 106, 0, 0.45); outline-offset: 2px; }
+html[data-theme="dark"][data-theme] body.qf-scope.qf-scope .qplay-fifty {
+    color: #fdba74; border-color: rgba(251, 146, 60, 0.45); background: rgba(251, 146, 60, 0.12);
+}
+html[data-theme="dark"][data-theme] body.qf-scope.qf-scope .qplay-fifty:hover:not(:disabled) { background: rgba(251, 146, 60, 0.2); }
+
+/* ════════════════════════════════════════
+   EXAM HISTORY (my-quiz-results.ftl)
+════════════════════════════════════════ */
+/* Desktop: one filter row — search, three 48px dropdowns, Search — all 48px / 12px radius. */
+html[data-theme][data-theme] body:not(.admin-body) .qf-hist.qf-hist .admin-search-form {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+}
+html[data-theme][data-theme] body:not(.admin-body) .qf-hist.qf-hist .admin-search-form .admin-search-input {
+    flex: 1 1 160px; min-width: 150px; height: 48px; min-height: 48px; margin: 0; border-radius: 12px;
+}
+html[data-theme][data-theme] body:not(.admin-body) .qf-hist.qf-hist .qf-filter-select {
+    -webkit-appearance: none; appearance: none; flex: 0 0 auto; width: auto; min-width: 0; height: 48px; min-height: 48px; margin: 0;
+    padding: 0 38px 0 14px; border-radius: 12px; border: 1.5px solid rgba(15, 23, 42, 0.12);
+    background: #fff url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='12'%20height='12'%20viewBox='0%200%2012%2012'%3E%3Cpath%20d='M2%204.5%206%208.5%2010%204.5'%20fill='none'%20stroke='%2394a3b8'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+    font: inherit; font-size: 0.9rem; font-weight: 700; color: #0f172a; cursor: pointer; text-overflow: ellipsis;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+html[data-theme][data-theme] body:not(.admin-body) .qf-hist.qf-hist .qf-filter-select:hover { border-color: rgba(15, 23, 42, 0.26); }
+html[data-theme][data-theme] body:not(.admin-body) .qf-hist.qf-hist .qf-filter-select:focus-visible {
+    outline: none; border-color: var(--primary-orange); box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.18);
+}
+html[data-theme][data-theme] body:not(.admin-body) .qf-hist.qf-hist .admin-search-form .admin-btn {
+    flex: 0 0 auto; height: 48px; min-height: 48px; margin: 0; padding: 0 18px; border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.9rem;
+}
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-hist.qf-hist .qf-filter-select {
+    background-color: #0f172a; color: #e2e8f0; border-color: rgba(148, 163, 184, 0.3);
+}
+html[data-theme="dark"][data-theme] body:not(.admin-body) .qf-hist.qf-hist .qf-filter-select:hover { border-color: rgba(148, 163, 184, 0.5); }
+
+/* Phones: search on its own row, then the 44px Filters button (filter-sheet.js) with its chips. */
+@media (max-width: 768px) {
+    html[data-theme][data-theme] body:not(.admin-body) .qf-hist.qf-hist .admin-search-form .admin-search-input { flex: 1 1 100%; }
+    html[data-theme][data-theme] body:not(.admin-body) .qf-hist.qf-hist .fs-bar { flex: 1 1 100%; }
+    html[data-theme][data-theme] body:not(.admin-body) .qf-hist.qf-hist .fs-trigger { min-height: 44px; padding: 0 16px; border-radius: 12px; }
+    html[data-theme][data-theme] body:not(.admin-body) .qf-hist.qf-hist .fs-chip { min-height: 44px; border-radius: 12px; }
+}

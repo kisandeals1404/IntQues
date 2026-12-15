@@ -20,7 +20,7 @@
     right: 6%;
     top: 28px;
     height: 2px;
-    background: linear-gradient(90deg, rgba(255,106,0,0.08), #ff6a00, rgba(255,106,0,0.08));
+    background: linear-gradient(90deg, rgba(255,106,0,0.08), var(--primary-orange), rgba(255,106,0,0.08));
     transform-origin: left center;
     transform: scaleX(0);
     transition: transform 1100ms cubic-bezier(0.2,0.9,0.2,1) 200ms;
@@ -61,9 +61,9 @@
 
 .hiw-step-num {
     display: block;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 800;
-    color: #ff6a00;
+    color: var(--primary-orange);
     letter-spacing: 0.08em;
     margin-bottom: 6px;
 }
@@ -83,28 +83,17 @@
     margin: 0;
 }
 
-.hiw-step-progress {
-    width: 80%;
-    margin: 12px auto 0;
-    height: 5px;
-    border-radius: var(--radius-full, 999px);
-    background: rgba(15,23,42,0.08);
-    overflow: hidden;
-}
-.hiw-step-progress-fill {
-    height: 100%;
-    width: 40%;
-    border-radius: inherit;
-    background: linear-gradient(90deg, #ff6a00, #ffbc00);
-    transform-origin: left center;
-    transform: scaleX(0);
-}
-.hiw-steps.is-visible .hiw-step-progress-fill {
-    animation: hiwProgressFill 900ms 900ms cubic-bezier(0.2,0.9,0.2,1) both;
-}
-@keyframes hiwProgressFill {
-    from { transform: scaleX(0); }
-    to   { transform: scaleX(1); width: 88%; }
+/* Five columns side by side: every title gets a two-line box (one-line titles centre in it), so
+   "Interview Again, Fearless" wrapping no longer drops step 05's description below the others. */
+@media (min-width: 901px) {
+    .hiw-step h3 {
+        min-height: 2.5em;
+        line-height: 1.25;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-wrap: balance;
+    }
 }
 
 @media (max-width: 900px) {
@@ -171,7 +160,7 @@
         border-radius: 50%;
         background: #0f172a;
         color: #fff;
-        font-size: 0.62rem;
+        font-size: 0.75rem;
         border: 2px solid #fff;
         box-shadow: 0 2px 6px rgba(15,23,42,0.25);
     }
@@ -187,208 +176,10 @@
         box-shadow: 0 2px 10px rgba(15,23,42,0.04);
     }
 
-    .hiw-step-progress { width: 100%; margin: 12px 0 0; }
-}
-
-/* ────────────────────────────────────────────────────────────
-   SECTION 3 — Comparison (Traditional vs IntQues)
-   ──────────────────────────────────────────────────────────── */
-.cmp-grid {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
-    max-width: 880px;
-    margin: 0 auto;
-    align-items: center;
-}
-
-/* See the identical min-width:auto overflow fix in flashcards-showcase.css. */
-.cmp-card { min-width: 0; }
-
-.cmp-card {
-    border-radius: var(--radius-2xl, 24px);
-    padding: 32px 28px;
-}
-
-.cmp-card--old {
-    background: #f1f5f9;
-    border: 1px solid rgba(15,23,42,0.06);
-}
-
-.cmp-card--new {
-    background: linear-gradient(165deg, #ffffff 0%, #fff8f2 100%);
-    border: 1.5px solid rgba(255,106,0,0.22);
-    box-shadow: 0 12px 32px rgba(255,106,0,0.10), 0 4px 12px rgba(15,23,42,0.05);
-}
-
-.cmp-card-label {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 18px;
-}
-.cmp-card--old .cmp-card-label { color: #94a3b8; }
-.cmp-card--new .cmp-card-label { color: #ff6a00; }
-
-.cmp-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-.cmp-list li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.94rem;
-    font-weight: 600;
-}
-.cmp-card--old .cmp-list li { color: #64748b; }
-.cmp-card--new .cmp-list li { color: #0f172a; font-weight: 700; }
-
-.cmp-list i { font-size: 0.85rem; flex-shrink: 0; }
-.cmp-card--old .cmp-list i { color: #ef4444; }
-.cmp-card--new .cmp-list i { color: #16a34a; }
-
-.cmp-vs {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 52px;
-    height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: #0f172a;
-    color: #fff;
-    font-size: 0.82rem;
-    font-weight: 900;
-    letter-spacing: 0.03em;
-    box-shadow: 0 8px 24px rgba(15,23,42,0.28), 0 0 0 6px #fbfbfd;
-    z-index: 2;
-}
-
-@media (max-width: 767px) {
-    .cmp-grid { grid-template-columns: 1fr; gap: 44px; }
-    .cmp-vs { top: 0; transform: translate(-50%, -50%); }
-    .cmp-card { padding: 28px 22px; }
-}
-
-/* ────────────────────────────────────────────────────────────
-   SECTION 7 — Daily Learning Habit
-   ──────────────────────────────────────────────────────────── */
-.dh-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 56px;
-    align-items: center;
 }
 
 /* See the identical min-width:auto overflow fix in flashcards-showcase.css — the weekly bar
    chart (.dh-chart, 7 fixed columns) is the kind of content that can otherwise resist shrinking. */
-.dh-copy, .dh-card { min-width: 0; }
-
-.dh-copy p { font-size: 1.02rem; color: #475569; line-height: 1.7; margin: 0; }
-
-.dh-card { padding: 30px 28px; max-width: 460px; }
-
-.dh-streak-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 22px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid rgba(15,23,42,0.07);
-}
-.dh-streak {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.92rem;
-    font-weight: 800;
-    color: #ea580c;
-}
-.dh-xp {
-    font-size: 0.78rem;
-    font-weight: 800;
-    color: #fff;
-    background: linear-gradient(135deg, #cc4a00, #b34100);
-    padding: 4px 11px;
-    border-radius: var(--radius-full, 999px);
-}
-
-.dh-col-title {
-    display: block;
-    font-size: 11px;
-    font-weight: 800;
-    color: #64748b;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 12px;
-}
-
-.dh-goal-block { margin-bottom: 24px; }
-.dh-goal-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.dh-goal-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.88rem;
-    font-weight: 700;
-    color: #0f172a;
-    opacity: 0;
-    transform: translateX(-8px);
-}
-.dh-goal-item.is-shown { animation: dhSlideIn 380ms cubic-bezier(0.2,0.9,0.2,1) both; }
-@keyframes dhSlideIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
-
-.dh-goal-check {
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    background: rgba(22,163,74,0.12);
-    color: #16a34a;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 10px;
-    flex-shrink: 0;
-}
-
-.dh-chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; }
-.dh-bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.dh-bar-track {
-    position: relative;
-    width: 100%;
-    height: 64px;
-    border-radius: 6px;
-    background: rgba(15,23,42,0.06);
-    overflow: hidden;
-}
-.dh-bar {
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: 100%;
-    border-radius: 6px;
-    background: linear-gradient(180deg, #ffbc00, #ff6a00);
-    transform-origin: bottom center;
-    transform: scaleY(0);
-    transition: transform 700ms cubic-bezier(0.2,0.9,0.2,1);
-}
-.dh-bar--today { background: linear-gradient(180deg, #4ade80, #16a34a); }
-.dh-bar.is-grown { transform: scaleY(calc(var(--dh-h) / 100%)); }
-.dh-bar-day { font-size: 9.5px; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
-
-@media (max-width: 991px) {
-    .dh-container { grid-template-columns: 1fr; gap: 40px; }
-    .dh-copy { text-align: center; }
-    .dh-card { margin: 0 auto; }
-}
 
 /* ────────────────────────────────────────────────────────────
    SECTION 9 — Resume Builder (compact teaser)
@@ -417,8 +208,8 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 1rem;
 }
-.rt-step-icon--final { background: linear-gradient(135deg, #ff6a00, #ff8c3a); }
-.rt-step span { font-size: 10.5px; font-weight: 700; color: #475569; line-height: 1.3; }
+.rt-step-icon--final { background: linear-gradient(135deg, var(--primary-orange), #ff8c3a); }
+.rt-step span { font-size: 0.75rem; font-weight: 700; color: #475569; line-height: 1.3; }
 .rt-arrow { color: #cbd5e1; font-size: 0.85rem; }
 
 @media (max-width: 900px) {
@@ -510,3 +301,23 @@
 @media (max-width: 600px) {
     .fcta-panel { padding: 48px 24px; }
 }
+
+/* AI interview section: the three benefit cards and the ChatGPT table start on the same top edge
+   (growth.css centres the grid rows, which floated the shorter card column ~150px lower). */
+.aiv-section .aiv-grid { align-items: start; }
+
+/* ── Guest home on phones: shorter page (was ~11,600px) ─────────────────────────────
+   - AI interview: the comparison keeps its 4 strongest rows, and the 3 outcome steps (which
+     repeat "How it works") drop out.
+   - FAQ: three questions here, the rest one tap away on /faq. */
+@media (max-width: 767.98px) {
+    .aiv-section .aiv-steps { display: none; }
+    .aiv-section .aiv-cmp tbody tr:nth-child(n+5) { display: none; }
+    .faq-on-home #faqAccordion > .accordion-item:nth-child(n+4) { display: none; }
+}
+.faq-all-link {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+    font-weight: 800; color: #c2410c; text-decoration: none; margin-bottom: 4px;
+}
+.faq-all-link:hover { color: #9a3412; }
+:root[data-theme="dark"] .faq-all-link { color: #fdba74; }

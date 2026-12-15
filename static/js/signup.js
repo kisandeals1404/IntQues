@@ -114,6 +114,9 @@
         if (els.companyName) els.companyName.placeholder = type === 'EDUCATOR' ? 'e.g. ABC Engineering College' : 'Acme Corp';
         var f = document.getElementById('orgTypeField');
         if (f) f.classList.remove('is-invalid');
+        // Picking one clears the "Choose hiring or teaching." error: it used to stay on screen after a choice.
+        var toggle = document.getElementById('orgTypeToggle');
+        if (toggle && toggle.classList.contains('is-invalid')) markInvalid(toggle, false);
     }
     ['orgTypeRecruiter', 'orgTypeEducator'].forEach(function (id) {
         var b = document.getElementById(id);
@@ -462,7 +465,10 @@
     }
 
     function triggerVerifyEmail(otp) {
-        if (!state.userId || state.emailVerified) return;
+        // One check at a time: the 6th digit, a paste and the Verify button could each send the same
+        // code while the first request was still out, and a second wrong-code reply cleared the boxes.
+        if (!state.userId || state.emailVerified || state.verifying) return;
+        state.verifying = true;
         showOtpError('');
         els.verifyEmailBtn.disabled = true;
         if (els.emailOtpLoader) els.emailOtpLoader.hidden = false;
@@ -482,12 +488,16 @@
                 showOtpError(err.message);
             })
             .finally(function () {
+                state.verifying = false;
                 if (els.emailOtpLoader) els.emailOtpLoader.hidden = true;
             });
     }
 
     els.verifyEmailBtn.addEventListener('click', function () {
-        if (emailOtpBoxes) triggerVerifyEmail(emailOtpBoxes.getValue());
+        if (!emailOtpBoxes) return;
+        // A part-typed code was sent and came back as a wrong-code error that wiped the boxes.
+        if (emailOtpBoxes.getValue().length !== 6) { showOtpError('Enter all 6 digits of the code.'); return; }
+        triggerVerifyEmail(emailOtpBoxes.getValue());
     });
 
     // ── Resend OTP ──────────────────────────────────────────────
@@ -545,6 +555,7 @@
     // ── Back button ──────────────────────────────────────────────
     els.backToSignupBtn.addEventListener('click', function () {
         if (emailOtpBoxes)  emailOtpBoxes.reset();
+        showOtpError(''); // a wrong-code message stayed up for the next attempt
         toast('', '', 2);
         showStep1();
     });

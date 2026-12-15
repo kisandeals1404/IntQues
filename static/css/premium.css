@@ -24,11 +24,11 @@
    0. TOKENS
    ───────────────────────────────────────────────────────────────────────────────────────── */
 :root {
-    --pm-orange: #ff6a00;
+    --pm-orange: var(--primary-orange);
     --pm-pink: #ff3d81;
     --pm-violet: #7c3aed;
-    --pm-grad: linear-gradient(120deg, #cc4a00 0%, #e11d6b 100%); /* AA with white text (was #ff6a00 → #ff3d81) */
-    --pm-grad-3: linear-gradient(100deg, #ff6a00 0%, #ff3d81 52%, #7c3aed 100%);
+    --pm-grad: linear-gradient(120deg, #cc4a00 0%, #e11d6b 100%); /* AA with white text (was var(--primary-orange) → #ff3d81) */
+    --pm-grad-3: linear-gradient(100deg, var(--primary-orange) 0%, #ff3d81 52%, #7c3aed 100%);
     --pm-grad-soft: linear-gradient(135deg, rgba(255, 106, 0, 0.10) 0%, rgba(255, 61, 129, 0.07) 50%, rgba(124, 58, 237, 0.08) 100%);
 
     --pm-r-xl: 26px;
@@ -379,7 +379,6 @@ html[data-theme][data-theme] body:not(.admin-body) :where(.iq-tab[aria-selected=
     box-shadow: var(--pm-glow-btn);
 }
 html[data-theme][data-theme] body:not(.admin-body) :where(.iq-tab[aria-selected="true"], .asn-tab-btn.is-active) :where(i, .iq-tab-badge) { color: #fff; }
-html[data-theme][data-theme] body:not(.admin-body) .iq-tab[aria-selected="true"] .iq-tab-badge { background: rgba(255, 255, 255, 0.24); }
 html[data-theme][data-theme] body:not(.admin-body) .asn-tab-btn:not(.is-active) {
     background: var(--pm-glass-strong);
     border-color: var(--pm-line-strong);
@@ -437,29 +436,16 @@ html[data-theme][data-theme] body:not(.admin-body) :where(.auth-badge, .section-
     border: 1px solid rgba(255, 106, 0, 0.22);
     box-shadow: 0 4px 14px -6px rgba(255, 61, 129, 0.35);
 }
-html[data-theme][data-theme] body:not(.admin-body) .qsub-feat {
-    background: var(--pm-glass-strong);
-    border-color: var(--pm-line);
-    border-radius: 999px;
-    box-shadow: var(--pm-shadow-sm);
-}
 
 /* ─────────────────────────────────────────────────────────────────────────────────────────
-   10. HEADINGS — auth / legal / account titles get the same accent bar the app titles use
+   10. HEADINGS — auth / legal / account titles: heavier weight, tighter tracking
    ───────────────────────────────────────────────────────────────────────────────────────── */
 html[data-theme][data-theme] body:not(.admin-body) :where(.auth-header h1, .account-shell h1.h3, .account-shell h1.h4, .ac-sub-title) {
     font-weight: 900;
     letter-spacing: -0.03em;
 }
-html[data-theme][data-theme] body:not(.admin-body) .auth-shell .auth-header[style*="text-align:left"] h1::after {
-    content: '';
-    display: block;
-    width: 56px;
-    height: 5px;
-    margin: 12px 0 4px;
-    border-radius: 999px;
-    background: var(--pm-grad-3);
-}
+/* (Legal / contact titles used to get a 56px orange→purple bar under the H1 as well — dropped: the
+   card's gradient top edge and the badge already carry the brand, the bar was a third accent.) */
 /* Legal body: section dividers as soft gradient hairlines, headings with a gradient number feel */
 html[data-theme][data-theme] body:not(.admin-body) .legal-body :where(h2, h3) { letter-spacing: -0.02em; }
 html[data-theme][data-theme] body:not(.admin-body) .legal-body hr {
@@ -551,7 +537,7 @@ html[data-theme][data-theme] body:not(.admin-body) .footer-section::before {
     right: 0;
     top: 0;
     height: 2px;
-    background: linear-gradient(90deg, transparent, #ff6a00 22%, #ff3d81 50%, #7c3aed 78%, transparent);
+    background: linear-gradient(90deg, transparent, var(--primary-orange) 22%, #ff3d81 50%, #7c3aed 78%, transparent);
     opacity: 0.8;
 }
 
@@ -640,17 +626,58 @@ html[data-theme="dark"][data-theme] body:not(.admin-body) .lbrd-item:nth-child(3
 
 
 /* Auth / legal card stays a LIGHT glass card in dark mode (its type is dark by design — it was a
-   fixed-white card before this layer), just floated on the dark mesh with a deeper shadow. */
+   fixed-white card before this layer), just floated on the dark mesh with a deeper shadow.
+   Everything inside it that reads a theme token (global `p` → --text-muted, headings →
+   --text-main, frosted inputs → --pm-input-bg, Bootstrap buttons/controls → --bs-*) used to get
+   the DARK values: slate-on-white legal copy (~3:1), and a field that went navy with navy text on
+   focus. So the card re-pins the light-theme tokens for its own subtree. */
 html[data-theme="dark"][data-theme] body:not(.admin-body) .auth-shell {
+    --white: #ffffff;
+    --light-bg: #f8fafc;
+    --surface-subtle: #f1f5f9;
+    --text-main: #0f172a;
+    --text-body: #334155;
+    --text-muted: #55637a;
+    --text-subtle: #64748b;
+    --border-color: #e2e8f0;
+    --border-subtle: rgba(15, 23, 42, 0.08);
+    --pm-glass-item: rgba(255, 255, 255, 0.72);
+    --pm-glass-edge: rgba(255, 255, 255, 0.85);
+    --pm-line: rgba(124, 58, 237, 0.12);
+    --pm-line-strong: rgba(124, 58, 237, 0.22);
+    --pm-input-bg: #f8fafc;
+    --pm-input-line: rgba(100, 116, 139, 0.28);
+    --pm-shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 20px -8px rgba(124, 58, 237, 0.16);
+    --bs-body-color: #334155;
+    --bs-body-bg: #ffffff;
+    --bs-emphasis-color: #0f172a;
+    --bs-secondary-color: rgba(51, 65, 85, 0.85);
+    --bs-border-color: #e2e8f0;
+    --bs-secondary-bg: #f1f5f9;
+    --bs-tertiary-bg: #f8fafc;
+    color-scheme: light;
+    color: var(--text-body);
     background: var(--pm-grad-3) top / 100% 4px no-repeat, linear-gradient(150deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.92) 100%);
     border-color: rgba(255, 255, 255, 0.5);
     box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 html[data-theme="dark"][data-theme] body:not(.admin-body) .auth-shell :where(.form-control, .auth-input, .otp-box) {
-    background-color: rgba(248, 250, 252, 0.95);
-    border-color: rgba(100, 116, 139, 0.25);
+    background-color: #f8fafc;
+    border-color: rgba(100, 116, 139, 0.28);
     color: #0f172a;
 }
+/* The site-wide dark focus fill (rgba(15,23,42,.85), §5) turned the field navy under navy text */
+html[data-theme="dark"][data-theme] body:not(.admin-body) .auth-shell :where(.form-control, .form-select, .auth-input):not(.otp-box):focus {
+    background-color: #ffffff;
+    color: #0f172a;
+}
+/* Links on the light card: brand orange as text was 2.9:1 on white; burnt orange #c2410c is 4.7:1
+   on the card's lightest-to-greyest fill (same swap the light theme makes for in-text links). */
+html[data-theme][data-theme] body:not(.admin-body) .auth-shell :is(a:not([class]), .form-hint a, .link-btn:not(:disabled), .login-text-btn, .login-who-change) { color: #c2410c; }
+html[data-theme][data-theme] body:not(.admin-body) .auth-shell :is(a:not([class]), .form-hint a):hover { color: #9a3412; }
+html[data-theme][data-theme] body:not(.admin-body) .auth-shell :is(.link-btn, .login-text-btn, .login-who-change):hover:not(:disabled) { color: #9a3412; }
+/* Legal copy reads at body weight, not muted: `p` would otherwise take --text-muted */
+html[data-theme][data-theme] body:not(.admin-body) .legal-body :where(p, li) { color: var(--text-body); }
 /* The sign-up code panel sits inside that light card: it took the dark glass fill, leaving its
    dark heading and "Pending" badge unreadable on slate. */
 html[data-theme="dark"][data-theme] body:not(.admin-body) .auth-shell .otp-card {
@@ -694,17 +721,13 @@ html:not([data-auth])[data-theme="dark"] :where(.of-list-hero-sub, .qz-list-hero
    glass with light type. */
 html[data-theme][data-theme] body:not(.admin-body) :where(.bz-page-header, .bz-page-header + .bz-pricing) { background-color: transparent; }
 html[data-theme="dark"][data-theme] body:not(.admin-body) :where(.bz-page-header, .bz-pricing) { background-color: transparent; }
-html[data-theme="dark"][data-theme] body:not(.admin-body) .bz-page-header .bz-section-header h1 { color: #f1f5f9 !important; }
 html[data-theme="dark"][data-theme] body:not(.admin-body) .bz-plan-card :where(.bz-plan-currency, .bz-plan-amount) { color: #f8fafc; }
 html[data-theme="dark"][data-theme] body:not(.admin-body) .bz-plan-card :where(.bz-plan-name, .bz-plan-period) { color: #94a3b8; }
-html[data-theme="dark"][data-theme] body:not(.admin-body) .bz-plan-card .bz-plan-features li { color: #cbd5e1; }
 html[data-theme="dark"][data-theme] body:not(.admin-body) .bz-plan-btn--outline { background: rgba(255, 255, 255, 0.06); color: #f1f5f9; border-color: rgba(255, 255, 255, 0.2); }
-html[data-theme="dark"][data-theme] body:not(.admin-body) .bz-plan-btn--current { background: rgba(22, 163, 74, 0.16); color: #86efac; }
 
 
 /* Subscription page: the plan-details block was a hard-coded rgba(255,255,255,0.7) panel, and the
    quick-link pills kept light-theme ink — both unreadable in dark mode. */
-.ac-sub-details { background: var(--pm-glass-item); border-color: var(--pm-line); }
 html[data-theme="dark"][data-theme] body:not(.admin-body) .ac-sub-details :where(.ac-sub-detail-value) { color: #f1f5f9; }
 html[data-theme="dark"][data-theme] body:not(.admin-body) .ac-sub-details :where(.ac-sub-detail-label) { color: #94a3b8; }
 html[data-theme="dark"][data-theme] body:not(.admin-body) .ac-sub-btn-outline { color: #e2e8f0; }
@@ -925,22 +948,43 @@ html[data-theme="dark"][data-theme] body:not(.admin-body) .ac-sub-history-table 
 /* Login / signup brand panel is navy in both themes; the dark token pin on .auth-page-main
    (ux-overrides) turned its headings #0f172a — invisible on the panel. */
 html[data-theme="dark"][data-theme] body:not(.admin-body) .auth-brand-panel :where(h2, .auth-brand-feature-text h3) { color: #fff; }
-/* Home tinted sections (comparison etc.) kept a near-white gradient behind dark-theme text */
-html[data-theme="dark"][data-theme] body:not(.admin-body) .home-section--tint {
-    background: linear-gradient(180deg, #111a2e 0%, #0f172a 100%);
-}
 
 /* Home quiz-experience section: its warm near-white gradient stayed on in dark mode under a
-   light heading. The showcase cards themselves (qex / weak-areas / daily-habit / resume teaser)
-   are intentionally light "product screenshots" in both themes — so the resume teaser's heading,
-   which sits INSIDE its light card, gets dark ink instead. */
-html[data-theme="dark"][data-theme] body:not(.admin-body) .qex-section {
-    background: linear-gradient(180deg, #0f172a 0%, #111a2e 100%);
-}
+   light heading. The showcase cards themselves (qex / weak-areas / daily-habit) are intentionally
+   light "product screenshots" in both themes. (The resume teaser is not one — see .rt-inner below.) */
 html[data-theme="dark"][data-theme] body:not(.admin-body) :where(.qex-copy, .dh-copy, .fcs-copy) > p { color: #a3b1c6; }
-html[data-theme="dark"][data-theme] body:not(.admin-body) .rt-inner :where(h2, #rt-heading) { color: #0f172a; }
-html[data-theme="dark"][data-theme] body:not(.admin-body) .rt-inner > p,
-html[data-theme="dark"][data-theme] body:not(.admin-body) .rt-inner p { color: #475569; }
+/* Home section sub-heads and small notes on the dark sections: the home stylesheets hard-code
+   slate-500 #64748b for them in both themes (~3.1:1 on #1a2332 / #1e293b). Same muted ink as the
+   lines above (#a3b1c6, 6.7:1). */
+html[data-theme="dark"][data-theme] body:not(.admin-body) :is(
+    .section-heading p, .hiw-step p, .pt-foot, .aiv-score span, .aiv-cmp thead th:not(:last-child), .aiv-cta-note
+) { color: #a3b1c6; }
+/* …and the highlighted "IntQues interview" column head was burnt orange #c2410c (~3:1 on navy) */
+html[data-theme="dark"][data-theme] body:not(.admin-body) .aiv-cmp thead th:last-child { color: #fdba74; }
+/* Resume & Jobs teaser: it is a plain copy + 3-step card, not a product screenshot, so it no longer
+   stays a bright white slab on the dark page — dark glass like the other dark-mode cards. */
+html[data-theme="dark"][data-theme] body:not(.admin-body) .rt-inner {
+    background: var(--pm-glass-strong);
+    border-color: var(--pm-line-strong);
+    box-shadow: var(--pm-shadow);
+}
+html[data-theme="dark"][data-theme] body:not(.admin-body) .rt-inner :where(h2, #rt-heading) { color: #f1f5f9; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .rt-inner p { color: #a3b1c6; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .rt-step span { color: #cbd5e1; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .rt-step-icon:not(.rt-step-icon--final) {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+html[data-theme="dark"][data-theme] body:not(.admin-body) .rt-arrow { color: #64748b; }
+
+/* Home hero search: home.css paints it (and its suggestion list) white in both themes — a bright
+   bar across the top of the dark hero. Dark glass field with light ink in dark mode. */
+html[data-theme="dark"][data-theme] body:not(.admin-body) .hero-v3-search-input { color: #f1f5f9; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .hero-v3-search-input::placeholder { color: #94a3b8; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .hvss-item:is(:hover, .is-active) { background: rgba(255, 138, 61, 0.10); }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .hvss-item-icon { color: #fb923c; background: rgba(255, 138, 61, 0.14); }
+html[data-theme="dark"][data-theme] body:not(.admin-body) .hvss-item-name { color: #f1f5f9; }
+html[data-theme="dark"][data-theme] body:not(.admin-body) :is(.hvss-item-meta, .hvss-empty) { color: #94a3b8; }
 
 /* Tag-chip field (question bank) and file pickers (roster / question / course imports): hard-coded
    white boxes — frosted fields like the other inputs; dark glass in dark mode. */
@@ -963,9 +1007,7 @@ html[data-theme="dark"][data-theme] body:not(.admin-body) :is(#sgUploadFile, #bq
 }
 
 /* Quiz Pro subscribe: feature pills and plan labels kept light-theme ink on dark glass */
-html[data-theme="dark"][data-theme] body:not(.admin-body) .qsub-feat { color: #e2e8f0; }
 html[data-theme="dark"][data-theme] body:not(.admin-body) :where(.qsub-subtitle, .qsub-plan-name, .qsub-plan-duration, .qsub-secure-note) { color: #a3b1c6; }
-html[data-theme="dark"][data-theme] body:not(.admin-body) .qsub-active-title { color: #f1f5f9; }
 
 /* Assignment question-picker checkboxes were 13px wide on phones — below a usable tap target */
 @media (pointer: coarse) {
@@ -1002,7 +1044,7 @@ html[data-theme="dark"][data-theme] body:not(.admin-body) .qsub-active-title { c
    POLISH PASS — legibility + touch targets (2026-10 audit: every page, 390px + 1366px).
    Light theme only (dark has its own palette). Contrast targets WCAG AA (4.5:1 small text):
    slate-400 (#94a3b8, 2.6:1) small labels → slate-500 #64748b (4.8:1); brand orange used AS
-   TEXT (#ff6a00, 2.9:1) → burnt orange #c2410c (5.2:1). Orange stays for fills, icons, rings.
+   TEXT (var(--primary-orange), 2.9:1) → burnt orange #c2410c (5.2:1). Orange stays for fills, icons, rings.
    ───────────────────────────────────────────────────────────────────────────────────────── */
 html[data-theme]:not([data-theme="dark"]) body:not(.admin-body) :is(
     .qmode-count-label, .qmode-exam-kpi-lbl, .qsub-secure-note, .bz-compare-col--old .bz-compare-col-label,
@@ -1013,7 +1055,10 @@ html[data-theme]:not([data-theme="dark"]) body:not(.admin-body) :is(
     .hiw-step-num, .about-section-badge, .cmp-card--new .cmp-card-label, .qsub-coupon-btn, .bz-coupon-btn, .fc-card-foot-num, .fcta-btn,
     .nav-notif-mark-all
 ) { color: #c2410c; }
-/* navbar.css / offerings.css / ux-overrides.css all pin the active link to #ff6a00 with !important */
+/* …except on hover, where these buttons fill orange: the contrast colour above out-ranked their
+   own white hover text and left an empty orange box (QA 2026-12-11 #6, coupon Apply). */
+html[data-theme]:not([data-theme="dark"]) body:not(.admin-body) :is(.qsub-coupon-btn, .bz-coupon-btn):hover:not(:disabled) { color: #fff; }
+/* navbar.css / offerings.css / ux-overrides.css all pin the active link to var(--primary-orange) with !important */
 html[data-theme]:not([data-theme="dark"]) body:not(.admin-body) .navbar-nav .nav-link.active { color: #c2410c !important; }
 html[data-theme]:not([data-theme="dark"]) body:not(.admin-body) :is(.nav-dropdown-label, .nav-di-meta, .nav-notif-empty) { color: #64748b; }
 /* Plain in-text links (no class = not a styled button/card): orange text was 2.9:1 */
@@ -1022,7 +1067,7 @@ html[data-theme]:not([data-theme="dark"]) body:not(.admin-body) main a:not([clas
 /* Flashcard study card: the beige "Answer" label and topic footer were ~2.1:1 on the cream card */
 html[data-theme]:not([data-theme="dark"]) body:not(.admin-body) :is(.fc-answer-label, .fc-card-foot-topic) { color: #8a6a4a; }
 
-/* White text on flat #ff6a00 is 2.9:1 — small badges and the active pager get the deeper brand gradient */
+/* White text on flat var(--primary-orange) is 2.9:1 — small badges and the active pager get the deeper brand gradient */
 html[data-theme][data-theme] body:not(.admin-body) :is(.qsub-plan-popular, .bz-plan-popular-tag, .admin-pager-num--active) {
     background: linear-gradient(120deg, #cc4a00 0%, #e11d6b 100%);
     border-color: transparent;
@@ -1042,7 +1087,7 @@ body:not(.admin-body) main#main-content {
 /* Keyboard focus: Bootstrap's .nav-link/.btn/.accordion-button/.dropdown-item/.btn-close replace the site
    ring (global.css *:focus-visible) with outline:0 + a faint blue glow — off-brand and barely visible. */
 html[data-theme][data-theme] body:not(.admin-body) :is(.nav-link, .btn, .accordion-button, .dropdown-item, .btn-close, .page-link):focus-visible {
-    outline: 2.5px solid #ff6a00;
+    outline: 2.5px solid var(--primary-orange);
     outline-offset: 2px;
     box-shadow: none;
 }
@@ -1053,13 +1098,13 @@ html[data-theme="dark"][data-theme] body:not(.admin-body) :is(.nav-link, .btn, .
 @media (max-width: 768px) {
     /* Bottom tab bar: 10.5px slate-400 labels (2.6:1) were the least legible text on every page */
     html[data-theme]:not([data-theme="dark"]) body:not(.admin-body) .mtb-tab:not(.mtb-active) { color: #64748b; }
-    html[data-theme][data-theme] body:not(.admin-body) .mtb-tab { font-size: 0.6875rem; }
+    html[data-theme][data-theme] body:not(.admin-body) .mtb-tab { font-size: 0.75rem; }
 
     /* Touch targets ≥ 40px */
     html[data-theme][data-theme] body:not(.admin-body) .gs-step-cta { min-height: 40px; }
     html[data-theme][data-theme] body:not(.admin-body) .admin-pager-num,
     html[data-theme][data-theme] body:not(.admin-body) .admin-pager-nav { min-width: 40px; height: 40px; }
-    html[data-theme][data-theme] body:not(.admin-body) .asn-tab-btn { min-height: 40px; }
+    html[data-theme][data-theme] body:not(.admin-body) .asn-tab-btn { min-height: 44px; }
     html[data-theme][data-theme] body:not(.admin-body) .ql-toolbar.ql-snow button { width: 36px; height: 36px; padding: 6px; }
     html[data-theme][data-theme] body:not(.admin-body) .ql-toolbar.ql-snow .ql-picker { height: 36px; }
     html[data-theme][data-theme] body:not(.admin-body) .ql-toolbar.ql-snow .ql-picker-label { display: flex; align-items: center; }
@@ -1119,23 +1164,6 @@ html[data-theme="dark"][data-theme] body:not(.admin-body) .hero-v3-desc { color:
     /* odd count → last button spans the full row instead of sitting alone on the left */
     html[data-theme][data-theme] body:not(.admin-body) .qplay-finish-secondary > .qplay-ghost-btn:last-child:nth-child(odd) {
         grid-column: 1 / -1;
-    }
-
-    /* Account hero: CTA and Sign Out were two different widths/heights/shapes stacked off-centre. */
-    html[data-theme][data-theme] body:not(.admin-body) .account-actions {
-        flex-direction: column;
-        align-items: stretch;
-        width: 100%;
-        max-width: 340px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-    html[data-theme][data-theme] body:not(.admin-body) .account-actions > .btn {
-        justify-content: center;
-        width: 100%;
-        min-height: 48px;
-        border-radius: 14px;
-        margin: 0;
     }
 
     /* Home interview card: the "Start" CTA was hidden on phones, leaving a banner with no visible
@@ -1240,7 +1268,7 @@ html[data-theme="dark"][data-theme] body:not(.admin-body) .hero-v3-desc { color:
         width: 100%;
     }
     html[data-theme][data-theme] body:not(.admin-body) .qplay-finish-stat { min-width: 0; padding: 12px 6px; }
-    html[data-theme][data-theme] body:not(.admin-body) .qplay-finish-stat-l { font-size: 0.62rem; letter-spacing: 0.03em; }
+    html[data-theme][data-theme] body:not(.admin-body) .qplay-finish-stat-l { font-size: 0.75rem; letter-spacing: 0.03em; }
     /* "Review Questions" (and any secondary directly under the primary) sat left-aligned in a full-width box. */
     html[data-theme][data-theme] body:not(.admin-body) .qplay-finish-btns > .qplay-ghost-btn {
         justify-content: center;
@@ -1322,25 +1350,11 @@ html[data-theme="dark"] .bz-coupon-btn { background: transparent; color: #fb923c
     /* Pro upgrade page: each plan was a ~200px tall card, so "Get Pro" sat two screens down.
        Compact two-line rows (name + days on the left, price on the right), and the button stays
        pinned above the tab bar while you compare. */
-    html[data-theme][data-theme] body:not(.admin-body) .qsub-plans { gap: 12px; margin-bottom: 18px; }
     html[data-theme][data-theme] body:not(.admin-body) .qsub-plan {
         max-width: none; flex: 1 1 100%;
         display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "radio name price" "radio dur perday";
         align-items: center; column-gap: 12px; row-gap: 2px; padding: 16px 16px;
     }
-    .qsub-plan .qsub-plan-radio { grid-area: radio; position: static; }
-    .qsub-plan .qsub-plan-name { grid-area: name; margin: 0; }
-    .qsub-plan .qsub-plan-price { grid-area: price; margin: 0; justify-self: end; }
-    .qsub-plan .qsub-plan-amount { font-size: 1.7rem; }
-    .qsub-plan .qsub-plan-duration { grid-area: dur; margin: 0; }
-    .qsub-plan .qsub-plan-per-day { grid-area: perday; margin: 0; justify-self: end; }
-    .qsub-cta-wrap {
-        position: sticky; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); z-index: 5;
-        padding: 10px 0 6px; background: linear-gradient(to top, #fdf7ff 70%, rgba(253, 247, 255, 0));
-    }
-}
-@media (max-width: 576px) {
-    html[data-theme="dark"] .qsub-cta-wrap { background: linear-gradient(to top, #0b1120 70%, rgba(11, 17, 32, 0)); }
 }
 
 /* Result / completion action rows: a sideways-scrolling row hid "Share Result" / "Challenge a
@@ -1494,7 +1508,7 @@ html[data-theme][data-theme] body:not(.admin-body) :is(.qresult-actions, .gresul
     html[data-theme][data-theme] body:not(.admin-body) .of-card .of-card-footer { padding-top: 6px; }
     html[data-theme][data-theme] body:not(.admin-body) .of-card .of-card-footer .of-btn-enroll { align-self: flex-start; flex: 0 0 auto; }
     html[data-theme][data-theme] body:not(.admin-body) .of-card .of-card-footer { justify-content: flex-start; }
-    html[data-theme][data-theme] body:not(.admin-body) .of-card .of-card-badges > * { font-size: 0.72rem; padding: 3px 8px; }
+    html[data-theme][data-theme] body:not(.admin-body) .of-card .of-card-badges > * { font-size: 0.75rem; padding: 3px 8px; }
 }
 
 @media (max-width: 576px) {
@@ -1533,9 +1547,8 @@ html[data-theme][data-theme] body:not(.admin-body) :is(.qresult-actions, .gresul
 @media (max-width: 576px) {
     html[data-theme][data-theme] body:not(.admin-body) .qresult-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
     html[data-theme][data-theme] body:not(.admin-body) .qresult-stat { padding: 12px 4px; min-width: 0; }
-    html[data-theme][data-theme] body:not(.admin-body) .qresult-stat .qresult-stat-num,
     html[data-theme][data-theme] body:not(.admin-body) .qresult-stat > div:first-child { font-size: 1.4rem; }
-    html[data-theme][data-theme] body:not(.admin-body) .qresult-stat .qresult-stat-label { font-size: 0.68rem; line-height: 1.2; }
+    html[data-theme][data-theme] body:not(.admin-body) .qresult-stat .qresult-stat-label { font-size: 0.75rem; line-height: 1.2; }
     html[data-theme][data-theme] body:not(.admin-body) .qresult-hero { padding: 20px 16px; }
     html[data-theme][data-theme] body:not(.admin-body) .qresult-score-circle { transform: scale(0.82); margin: -14px auto; }
 }
@@ -1546,16 +1559,6 @@ html[data-theme][data-theme] body:not(.admin-body) :is(.qresult-actions, .gresul
 }
 
 /* Learner home: detailed charts fold behind a button on phones (home-individual.ftl). */
-.an-more-toggle { display: none; }
-@media (max-width: 768px) {
-    .an-more-toggle {
-        display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
-        min-height: 48px; margin: 4px 0 16px; border-radius: 14px; cursor: pointer;
-        border: 1.5px solid rgba(255, 106, 0, 0.35); background: #fff7f0; color: #c2410c; font-weight: 700; font-size: 0.95rem;
-    }
-    html[data-theme="dark"] .an-more-toggle { background: rgba(255, 106, 0, 0.08); color: #fb923c; }
-    .an-more:not(.is-open) { display: none; }
-}
 
 @media (max-width: 576px) {
     /* Learner home: seven big stat tiles were a screen and a half on a phone. Compact 3-across. */
@@ -1563,7 +1566,7 @@ html[data-theme][data-theme] body:not(.admin-body) :is(.qresult-actions, .gresul
     html[data-theme][data-theme] body:not(.admin-body) .an-kpi-grid .an-kpi-card { padding: 10px 10px 12px; min-height: 0; grid-column: auto !important; }
     html[data-theme][data-theme] body:not(.admin-body) .an-kpi-grid .an-kpi-icon { width: 28px; height: 28px; font-size: 0.8rem; border-radius: 8px; margin-bottom: 6px; }
     html[data-theme][data-theme] body:not(.admin-body) .an-kpi-grid .an-kpi-value { font-size: 1.3rem; line-height: 1.1; }
-    html[data-theme][data-theme] body:not(.admin-body) .an-kpi-grid .an-kpi-label { font-size: 0.7rem; line-height: 1.25; }
+    html[data-theme][data-theme] body:not(.admin-body) .an-kpi-grid .an-kpi-label { font-size: 0.75rem; line-height: 1.25; }
 }
 @media (max-width: 576px) {
     /* 7th tile: full row, icon + number + label side by side (no lone tile). */
@@ -1576,7 +1579,7 @@ html[data-theme][data-theme] body:not(.admin-body) :is(.qresult-actions, .gresul
     html[data-theme][data-theme] body:not(.admin-body) .an-radial-grid > * { padding: 10px 2px; min-width: 0; }
     html[data-theme][data-theme] body:not(.admin-body) .an-radial-grid svg,
     html[data-theme][data-theme] body:not(.admin-body) .an-radial-grid canvas { width: 58px !important; height: 58px !important; }
-    html[data-theme][data-theme] body:not(.admin-body) .an-radial-grid .an-radial-label { font-size: 0.66rem; line-height: 1.2; text-align: center; }
+    html[data-theme][data-theme] body:not(.admin-body) .an-radial-grid .an-radial-label { font-size: 0.75rem; line-height: 1.2; text-align: center; }
 }
 @media (max-width: 576px) {
     html[data-theme][data-theme] body:not(.admin-body) .an-radial-grid .an-ring { width: 60px; height: 60px; }
@@ -1611,13 +1614,13 @@ html[data-theme][data-theme] body:not(.admin-body) :is(.qresult-actions, .gresul
         background: radial-gradient(120% 90% at 0% 0%, #cc4a00 0%, transparent 55%), radial-gradient(120% 90% at 100% 100%, #7c3aed 0%, transparent 60%), #1e1b4b;
     }
     .nav-mega-promo:hover { color: #fff; filter: brightness(1.06); }
-    .nav-mega-promo-eyebrow { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; }
+    .nav-mega-promo-eyebrow { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; }
     .nav-mega-promo-title { font-size: 1.3rem; font-weight: 900; line-height: 1.2; letter-spacing: -0.01em; }
     .nav-mega-promo-text { font-size: 0.86rem; line-height: 1.5; color: rgba(255, 255, 255, 0.85); }
     .nav-mega-promo-cta { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
         padding: 9px 14px; border-radius: 999px; background: #fff; color: #c2410c; font-weight: 800; font-size: 0.84rem; }
     .nav-mega-col { display: flex; flex-direction: column; gap: 2px; padding: 10px 4px; min-width: 0; }
-    .nav-mega-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #94a3b8; padding: 0 10px 8px; }
+    .nav-mega-label { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #94a3b8; padding: 0 10px 8px; }
     .nav-mega-item { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 12px; text-decoration: none; color: inherit; }
     .nav-mega-item:hover, .nav-mega-item:focus-visible { background: rgba(255, 106, 0, 0.07); text-decoration: none; }
     .nav-mega-item .nav-di-name { font-size: 0.92rem; font-weight: 700; color: #0f172a; }
@@ -1647,7 +1650,7 @@ html[data-theme][data-theme] body:not(.admin-body) :is(.qresult-actions, .gresul
         left: 0; right: 0; margin-left: auto; margin-right: auto; transform: none;
     }
 }
-.nav-mega-label i { color: #ff6a00; margin-right: 4px; }
+.nav-mega-label i { color: var(--primary-orange); margin-right: 4px; }
 
 /* ═══════════════════════════════════════════════════════════════════════
    PHONE TRIM (2026-11-04) — every phone screen does one job, and the first screen shows it.
@@ -1686,9 +1689,7 @@ body.fc-study-active .fc-points-toast--show { transform: translate(-50%, 0); }
 
     /* Home: greeting is one line; the tagline under it said nothing */
     html[data-theme][data-theme] body:not(.admin-body) .admin-hub-title { font-size: 1.45rem !important; margin-bottom: 4px !important; }
-    html[data-theme][data-theme] body:not(.admin-body) .admin-hub-subtitle,
-    html[data-theme][data-theme] body:not(.admin-body) .admin-hub-title + .vb-underline,
-    html[data-theme][data-theme] body:not(.admin-body) .admin-hub-header .vb-underline { display: none !important; }
+    html[data-theme][data-theme] body:not(.admin-body) .admin-hub-subtitle { display: none !important; }
 
     /* Account: a compact profile row instead of a banner + big avatar + kicker + tagline */
     html[data-theme][data-theme] body:not(.admin-body) .account-hero-cover { height: 44px !important; min-height: 0 !important; }
@@ -1712,7 +1713,7 @@ body.fc-study-active .fc-points-toast--show { transform: translate(-50%, 0); }
     html[data-theme][data-theme] body:not(.admin-body) .qmode-card-features { display: none !important; }
     html[data-theme][data-theme] body:not(.admin-body) .qmode-card-desc { font-size: 0.84rem !important; margin: 4px 0 12px !important; }
     html[data-theme][data-theme] body:not(.admin-body) .qmode-card-title { font-size: 1.2rem !important; margin: 0 !important; }
-    html[data-theme][data-theme] body:not(.admin-body) .qmode-card-badge { position: static !important; display: inline-block; margin-bottom: 6px; font-size: 0.62rem !important; padding: 3px 8px !important; }
+    html[data-theme][data-theme] body:not(.admin-body) .qmode-card-badge { position: static !important; display: inline-block; margin-bottom: 6px; font-size: 0.75rem !important; padding: 3px 8px !important; }
 }
 /* Phone trim, round 2 (from the re-check screenshots) */
 body.fc-study-active .fc-points-toast { bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
@@ -1722,8 +1723,8 @@ body.fc-study-active .fc-points-toast { bottom: calc(150px + env(safe-area-inset
     html[data-theme][data-theme] body:not(.admin-body) .qmode-card-badge { align-self: flex-start !important; width: auto !important; }
     html[data-theme][data-theme] body:not(.admin-body) .qmode-card-desc { display: none !important; }
     html[data-theme][data-theme] body:not(.admin-body) .qmode-count-box { padding: 10px !important; margin: 10px 0 12px !important; }
-    html[data-theme][data-theme] body:not(.admin-body) .qmode-count-label { font-size: 0.68rem !important; margin-bottom: 6px !important; }
-    html[data-theme][data-theme] body:not(.admin-body) .qmode-count-pill { min-height: 40px !important; padding: 6px !important; }
+    html[data-theme][data-theme] body:not(.admin-body) .qmode-count-label { font-size: 0.75rem !important; margin-bottom: 6px !important; }
+    html[data-theme][data-theme] body:not(.admin-body) .qmode-count-pill { min-height: 44px !important; padding: 6px !important; }
 }
 @media (max-width: 640px) {
     /* Home greeting: left-aligned single line, no decorative underline, tight to the content */

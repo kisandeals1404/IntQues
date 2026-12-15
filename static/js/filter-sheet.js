@@ -261,7 +261,10 @@
             if (!changed) { close(false); return; }
             // Pop the sheet's history entry first and submit once that lands — submitting straight
             // away would leave a duplicate of this page behind the results in Back history.
-            if (pushed) { submitAfterBack = true; history.back(); }
+            // pushed is cleared here, not when popstate lands: a quick second tap on Apply went
+            // history.back() again and left the page for whatever came before it.
+            if (pushed) { pushed = false; submitAfterBack = true; history.back(); }
+            else if (submitAfterBack) { /* already on its way */ }
             else { close(true); submit(form); }
         });
     }

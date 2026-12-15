@@ -11,15 +11,15 @@
    exceptions are KPI icon colours, which are set as inline styles in the templates).
 
    Palette is lifted straight from the home hero (home.css .hero-v3):
-   orange #ff6a00 → pink #ff3d81 → violet #7c3aed, over a warm-white / lavender base.
+   orange var(--primary-orange) → pink #ff3d81 → violet #7c3aed, over a warm-white / lavender base.
    ========================================================================================= */
 
 html[data-auth] {
-    --vb-orange: #ff6a00;
+    --vb-orange: var(--primary-orange);
     --vb-pink: #ff3d81;
     --vb-violet: #7c3aed;
-    --vb-grad: linear-gradient(120deg, #cc4a00 0%, #e11d6b 100%); /* AA with white text (was #ff6a00 → #ff3d81) */
-    --vb-grad-3: linear-gradient(90deg, #ff6a00 0%, #ff3d81 55%, #7c3aed 100%);
+    --vb-grad: linear-gradient(120deg, #cc4a00 0%, #e11d6b 100%); /* AA with white text (was var(--primary-orange) → #ff3d81) */
+    --vb-grad-3: linear-gradient(90deg, var(--primary-orange) 0%, #ff3d81 55%, #7c3aed 100%);
 
     /* Re-pointing the brand tokens recolours every button / progress fill / icon chip that already
        uses them (assignments, certificates, share, game, quiz, resume, admin-btn-primary, …) in
@@ -32,7 +32,7 @@ html[data-auth] {
 
 /* Gradient headline words — same treatment as the home hero's "Get Hired." */
 .vb-grad-text {
-    background: linear-gradient(270deg, #ff6a00, #ff3d81, #ff9d00, #ff6a00);
+    background: linear-gradient(270deg, var(--primary-orange), #ff3d81, #ff9d00, var(--primary-orange));
     background-size: 300% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -101,7 +101,7 @@ html .navbar::after {
     bottom: 0;
     height: 2px;
     pointer-events: none;
-    background: linear-gradient(90deg, transparent, #ff6a00 22%, #ff3d81 50%, #7c3aed 78%, transparent);
+    background: linear-gradient(90deg, transparent, var(--primary-orange) 22%, #ff3d81 50%, #7c3aed 78%, transparent);
 }
 
 /* ═════════════════════════════════════════════════════════════════════════════════════════
@@ -116,8 +116,7 @@ html[data-auth] body:not(.admin-body) :is(
     line-height: 1.1;
 }
 html[data-auth] .admin-hub-title { font-size: clamp(2rem, 4.6vw, 2.9rem); margin-bottom: 10px; }
-html[data-auth] .dash-title,
-html[data-auth] .admin-title { font-size: clamp(1.7rem, 3.6vw, 2.25rem); }
+html[data-auth] .dash-title { font-size: clamp(1.7rem, 3.6vw, 2.25rem); }
 
 /* Accent bar under page titles */
 html[data-auth] body:not(.admin-body) :is(.admin-hub-title, .dash-title, .admin-title)::after {
@@ -132,8 +131,7 @@ html[data-auth] body:not(.admin-body) :is(.admin-hub-title, .dash-title, .admin-
 html[data-auth] body:not(.admin-body) .admin-hub-title::after { margin-left: auto; margin-right: auto; }
 
 html[data-auth] .admin-hub-subtitle,
-html[data-auth] .dash-subtitle,
-html[data-auth] .admin-subtitle { font-size: 0.98rem; }
+html[data-auth] .dash-subtitle { font-size: 0.98rem; }
 
 /* ═════════════════════════════════════════════════════════════════════════════════════════
    4. CARDS — brand-gradient top edge + a warm/violet ambient glow instead of flat gray shadow
@@ -141,13 +139,12 @@ html[data-auth] .admin-subtitle { font-size: 0.98rem; }
    can't collide with cards that already use ::before/::after.
    ═════════════════════════════════════════════════════════════════════════════════════════ */
 html[data-auth] body:not(.admin-body) :is(.admin-card, .dash-card, .an-card) {
-    background: linear-gradient(90deg, #ff6a00, #ff3d81 55%, #7c3aed) top / 100% 3px no-repeat, #ffffff;
+    background: linear-gradient(90deg, var(--primary-orange), #ff3d81 55%, #7c3aed) top / 100% 3px no-repeat, #ffffff;
     border-color: rgba(124, 58, 237, 0.10);
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 16px 36px rgba(124, 58, 237, 0.08), 0 6px 14px rgba(255, 106, 0, 0.06);
 }
 html[data-auth] body:not(.admin-body) .an-radial-card,
-html[data-auth] body:not(.admin-body) .of-card,
-html[data-auth] body:not(.admin-body) .dash-stat {
+html[data-auth] body:not(.admin-body) .of-card {
     border-color: rgba(124, 58, 237, 0.10);
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 28px rgba(124, 58, 237, 0.07), 0 4px 10px rgba(255, 106, 0, 0.05);
 }
@@ -179,7 +176,7 @@ html[data-auth] .an-kpi-card:nth-child(8n+2) { --k1: #10b981; --k2: #14b8a6; }
 html[data-auth] .an-kpi-card:nth-child(8n+3) { --k1: #7c3aed; --k2: #c026d3; }
 /* darker amber pair — the light #f59e0b start was only ~2:1 against white as the KPI number */
 html[data-auth] .an-kpi-card:nth-child(8n+4) { --k1: #d97706; --k2: #ea580c; }
-html[data-auth] .an-kpi-card:nth-child(8n+5) { --k1: #ff6a00; --k2: #ef4444; }
+html[data-auth] .an-kpi-card:nth-child(8n+5) { --k1: var(--primary-orange); --k2: #ef4444; }
 html[data-auth] .an-kpi-card:nth-child(8n+6) { --k1: #ec4899; --k2: #ff3d81; }
 html[data-auth] .an-kpi-card:nth-child(8n+7) { --k1: #16a34a; --k2: #22c55e; }
 html[data-auth] .an-kpi-card:nth-child(8n+8) { --k1: #0ea5e9; --k2: #06b6d4; }
@@ -217,52 +214,58 @@ html[data-auth] .an-kpi-value {
 }
 html[data-auth] .an-kpi-label { font-weight: 700; }
 
-/* "Next up" — full-bleed hero gradient card, white type, white button (the home hero's energy) */
+/* "Next up" — the home's interview hero (2026-12-08). It was a full orange→pink gradient slab with a
+   white pill button, which in dark mode read as a white blob and made the card, not the action, the
+   focal point. Now a warm brand-tinted surface in both themes, with the brand gradient on the one
+   thing to press: the primary button (base .an-next-btn in analytics-dashboard.css). */
 html[data-auth] body:not(.admin-body) .an-next {
-    /* the flat 10% scrim keeps white small text legible on the bright orange end (~3:1 without it) */
     background:
-        linear-gradient(rgba(15, 23, 42, 0.10), rgba(15, 23, 42, 0.10)),
-        radial-gradient(ellipse 60% 120% at 100% 0%, rgba(124, 58, 237, 0.55) 0%, transparent 60%),
-        linear-gradient(120deg, #cc4a00 0%, #e11d6b 100%);
-    border-color: transparent;
-    box-shadow: 0 18px 44px rgba(255, 61, 129, 0.28), 0 8px 20px rgba(255, 106, 0, 0.22);
+        radial-gradient(ellipse 55% 120% at 100% 0%, rgba(225, 29, 107, 0.10) 0%, transparent 60%),
+        linear-gradient(120deg, #fff3e8 0%, #ffffff 65%);
+    border: 1px solid rgba(255, 106, 0, 0.22);
+    box-shadow: 0 16px 36px -18px rgba(255, 106, 0, 0.35), 0 2px 6px rgba(15, 23, 42, 0.04);
 }
-html[data-auth] body:not(.admin-body) .an-next :is(.an-next-title, .an-next-eyebrow) { color: #fff; }
-html[data-auth] body:not(.admin-body) .an-next :is(.an-next-eyebrow, .an-next-sub) { text-shadow: 0 1px 2px rgba(15, 23, 42, 0.28); }
-html[data-auth] body:not(.admin-body) .an-next .an-next-sub { color: #fff; font-weight: 600; }
-html[data-auth] body:not(.admin-body) .an-next .an-next-btn {
-    background: #fff;
-    color: #c2410c;
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+html[data-auth] body:not(.admin-body) .an-next .an-next-eyebrow { color: #c2410c; }
+html[data-auth] body:not(.admin-body) .an-next .an-next-title { color: var(--an-ink); }
+html[data-auth] body:not(.admin-body) .an-next .an-next-sub { color: #475569; font-weight: 500; }
+html[data-auth] body:not(.admin-body) .an-next .an-next-stat { background: rgba(255, 106, 0, 0.08); }
+html[data-auth] body:not(.admin-body) .an-next .an-next-stat i { color: #ea580c; }
+html[data-auth] body:not(.admin-body) .an-next .an-next-stat strong { color: var(--an-ink); }
+html[data-auth] body:not(.admin-body) .an-next .an-next-stat span { color: var(--an-muted); }
+html[data-auth] body:not(.admin-body) .an-next .an-iv-trend { background: rgba(255, 106, 0, 0.12); color: #c2410c; }
+html[data-auth] body:not(.admin-body) .an-next .an-iv-trend--down { background: rgba(15, 23, 42, 0.07); color: #475569; }
+html[data-auth] body:not(.admin-body) .an-next .an-next-btn:not(.an-next-btn--ghost) { color: #fff; }
+html[data-auth][data-theme="dark"] body:not(.admin-body) .an-next {
+    background:
+        radial-gradient(ellipse 55% 120% at 100% 0%, rgba(225, 29, 107, 0.16) 0%, transparent 60%),
+        linear-gradient(120deg, rgba(255, 106, 0, 0.14) 0%, rgba(255, 106, 0, 0) 65%),
+        #1a2332;
+    border-color: rgba(255, 154, 77, 0.28);
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.6);
 }
-html[data-auth] body:not(.admin-body) .an-next .an-next-btn:hover { color: #9a3412; box-shadow: 0 14px 30px rgba(15, 23, 42, 0.24); }
-html[data-auth] body:not(.admin-body) .an-next .an-next-btn--ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.7); box-shadow: none; }
-html[data-auth] body:not(.admin-body) .an-next .an-next-btn--ghost:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
-html[data-auth] body:not(.admin-body) .an-next .an-next-btn:focus-visible { outline-color: #fff; }
-html[data-auth] body:not(.admin-body) .an-next .an-next-stat { background: rgba(255, 255, 255, 0.18); }
-html[data-auth] body:not(.admin-body) .an-next .an-next-stat :is(i, strong, span) { color: #fff; }
-html[data-auth] body:not(.admin-body) .an-next .an-next-stat span { color: rgba(255, 255, 255, 0.9); }
+html[data-auth][data-theme="dark"] body:not(.admin-body) .an-next .an-next-eyebrow { color: #fdba74; }
+html[data-auth][data-theme="dark"] body:not(.admin-body) .an-next .an-next-sub { color: #cbd5e1; }
+html[data-auth][data-theme="dark"] body:not(.admin-body) .an-next .an-next-stat { background: rgba(255, 255, 255, 0.05); }
+html[data-auth][data-theme="dark"] body:not(.admin-body) .an-next .an-next-stat i { color: #fdba74; }
+html[data-auth][data-theme="dark"] body:not(.admin-body) .an-next .an-iv-trend { background: rgba(255, 154, 77, 0.16); color: #fdba74; }
+html[data-auth][data-theme="dark"] body:not(.admin-body) .an-next .an-iv-trend--down { background: rgba(255, 255, 255, 0.08); color: #cbd5e1; }
+html[data-auth][data-theme="dark"] body:not(.admin-body) .an-next .an-next-btn:focus-visible { outline-color: #fdba74; }
 
 /* Radial rings — a glow in the ring's own colour */
 html[data-auth] body:not(.admin-body) .an-ring {
-    filter: drop-shadow(0 6px 12px color-mix(in srgb, var(--ring-color, #ff6a00) 32%, transparent));
+    filter: drop-shadow(0 6px 12px color-mix(in srgb, var(--ring-color, var(--primary-orange)) 32%, transparent));
 }
 html[data-auth] body:not(.admin-body) .an-ring-value { font-size: 1.15rem; }
 
 /* Business/admin-style stat tiles: gradient numbers, matching the tile's accent colour */
-html[data-auth] body:not(.admin-body) .dash-stat--total    { --k1: #6366f1; --k2: #8b5cf6; }
-html[data-auth] body:not(.admin-body) .dash-stat--active   { --k1: #10b981; --k2: #14b8a6; }
-html[data-auth] body:not(.admin-body) .dash-stat--workshop { --k1: #ff6a00; --k2: #ff3d81; }
-html[data-auth] body:not(.admin-body) .dash-stat--live     { --k1: #7c3aed; --k2: #c026d3; }
-html[data-auth] body:not(.admin-body) .dash-stat--enroll   { --k1: #0ea5e9; --k2: #06b6d4; }
-html[data-auth] body:not(.admin-body) :is(.dash-stat--total, .dash-stat--active, .dash-stat--workshop, .dash-stat--live, .dash-stat--enroll) {
+html[data-auth] body:not(.admin-body) :is(.dash-stat--total, .dash-stat--active) {
     background: linear-gradient(160deg, #ffffff 35%, color-mix(in srgb, var(--k1) 10%, #ffffff) 100%);
 }
-html[data-auth] body:not(.admin-body) :is(.dash-stat--total, .dash-stat--active, .dash-stat--workshop, .dash-stat--live, .dash-stat--enroll)::before {
+html[data-auth] body:not(.admin-body) :is(.dash-stat--total, .dash-stat--active)::before {
     width: 4px;
     background: linear-gradient(180deg, var(--k1), var(--k2));
 }
-html[data-auth] body:not(.admin-body) :is(.dash-stat--total, .dash-stat--active, .dash-stat--workshop, .dash-stat--live, .dash-stat--enroll) .dash-stat-val {
+html[data-auth] body:not(.admin-body) :is(.dash-stat--total, .dash-stat--active) .dash-stat-val {
     background: linear-gradient(120deg, var(--k1), var(--k2));
     -webkit-background-clip: text;
     background-clip: text;
@@ -331,7 +334,7 @@ html :is(.of-list-hero, .qz-list-hero, .fc-list-hero, .fc-hero, .fc-study-hero, 
 html :is(.of-list-hero-title, .qz-list-hero-title, .fc-list-hero-title) {
     font-size: clamp(1.9rem, 4vw, 2.6rem);
     letter-spacing: -0.035em;
-    background: linear-gradient(120deg, #0f172a 0%, #0f172a 30%, #ff6a00 72%, #ff3d81 100%);
+    background: linear-gradient(120deg, #0f172a 0%, #0f172a 30%, var(--primary-orange) 72%, #ff3d81 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -365,7 +368,7 @@ html[data-auth][data-theme="dark"] body:not(.admin-body):not(.game-play-page)::a
     background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
 }
 html[data-auth][data-theme="dark"] body:not(.admin-body) :is(.admin-card, .dash-card, .an-card) {
-    background: linear-gradient(90deg, #ff6a00, #ff3d81 55%, #7c3aed) top / 100% 3px no-repeat, var(--white);
+    background: linear-gradient(90deg, var(--primary-orange), #ff3d81 55%, #7c3aed) top / 100% 3px no-repeat, var(--white);
     border-color: rgba(255, 255, 255, 0.08);
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
 }

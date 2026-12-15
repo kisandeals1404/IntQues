@@ -1,0 +1,103 @@
+/* Interview report + interview submitted pages (interview-report.ftl, interview-submitted.ftl).
+   Everything is scoped under the page body class so it beats the shared growth.css rules
+   without touching them. Orange brand; dark variants for every pill and link. */
+
+/* ── Hero: one primary action, PDF + Share as equal-height secondary buttons ── */
+.iv-report-page .iv-rep-head { margin-bottom: 18px; }
+.iv-report-page .ivr-actions { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 8px; margin-top: 14px; }
+.iv-report-page .ivr-actions .pr-btn { min-height: 48px; height: 48px; border-radius: 12px; padding: 0 18px; white-space: nowrap; }
+.iv-report-page .ivr-actions-main { flex: 0 1 auto; }
+.iv-report-page .ivr-actions-sub { flex: none; gap: 8px; }
+.iv-report-page .ivr-actions-note { margin: 8px 0 0; font-size: 0.85rem; color: #64748b; }
+@media (max-width: 575.98px) {
+    .iv-report-page .ivr-actions-main { flex: 1 1 auto; min-width: 0; }
+    .iv-report-page .ivr-actions-sub { width: 48px; padding: 0; }
+    .iv-report-page .ivr-actions-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* ── Card title icons: brand orange instead of blue / purple ── */
+.iv-report-page .ivr-ico { color: #ea580c; }
+
+/* "How you spoke" score pill: orange, not sky blue */
+.iv-report-page .iv-delivery-score { background: rgba(234, 88, 12, 0.1); color: #c2410c; }
+
+/* Radar: orange instead of purple */
+.iv-report-page .iv-radar-area { fill: rgba(255, 106, 0, 0.18); stroke: #ea580c; }
+.iv-report-page .iv-radar-val { fill: #c2410c; }
+
+/* ── Study next: one row per destination ── */
+.iv-report-page .iv-rep-grid { align-items: start; }
+.iv-report-page .ivr-study { gap: 8px; }
+.iv-report-page .ivr-study li { display: block; }
+.iv-report-page .ivr-study-link {
+    display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 12px;
+    border-radius: 12px; border: 1px solid rgba(15, 23, 42, 0.08); background: #fff7ed;
+    color: #0f172a; text-decoration: none; transition: border-color 160ms ease, background 160ms ease;
+}
+.iv-report-page .ivr-study-link:hover { border-color: rgba(234, 88, 12, 0.45); background: #ffedd5; color: #0f172a; }
+.iv-report-page .ivr-study-link:focus-visible { outline: 3px solid rgba(234, 88, 12, 0.55); outline-offset: 2px; }
+.iv-report-page .ivr-study-ico { flex: none; width: 36px; height: 36px; display: grid; place-content: center; border-radius: 10px; background: #fff; color: #c2410c; }
+.iv-report-page .ivr-study-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.iv-report-page .ivr-study-label { font-weight: 800; color: #c2410c; font-size: 0.95rem; line-height: 1.3; overflow-wrap: anywhere; }
+.iv-report-page .ivr-study-for { font-size: 0.82rem; color: #475569; line-height: 1.35; }
+.iv-report-page .ivr-study-go { flex: none; color: #c2410c; font-size: 0.8rem; }
+
+/* ── Question by question: chevron + "Show answer feedback" on collapsed cards ── */
+.iv-report-page .iv-qrev summary { flex-wrap: wrap; align-items: flex-start; border-radius: 16px; }
+.iv-report-page .iv-qrev summary:focus-visible { outline: 3px solid rgba(234, 88, 12, 0.55); outline-offset: 2px; }
+.iv-report-page .iv-qrev summary:hover .iv-qrev-q { color: #c2410c; }
+.iv-report-page .iv-qrev-num { min-width: 28px; }
+.iv-report-page .ivr-qrev-toggle {
+    flex: 1 0 100%; display: inline-flex; align-items: center; gap: 6px;
+    padding-left: 38px; /* under the question text: Q-number width + gap */
+    font-size: 0.82rem; font-weight: 800; color: #c2410c;
+}
+.iv-report-page .ivr-qrev-toggle i { font-size: 0.72rem; transition: transform 160ms ease; }
+.iv-report-page .ivr-qrev-hide { display: none; }
+.iv-report-page .iv-qrev[open] .ivr-qrev-show { display: none; }
+.iv-report-page .iv-qrev[open] .ivr-qrev-hide { display: inline; }
+.iv-report-page .iv-qrev[open] .ivr-qrev-toggle i { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .iv-report-page .ivr-qrev-toggle i { transition: none; } }
+
+/* Chip row sits inside the card padding, aligned with the answer below it */
+.iv-report-page .iv-qrev-meta { margin: 0 0 4px; padding: 0 18px; }
+
+/* ── Interview submitted: one primary + one secondary, side by side ── */
+.iv-submitted-page .ivr-pair { display: flex; flex-wrap: nowrap; gap: 10px; justify-content: center; }
+.iv-submitted-page .ivr-pair .pr-btn { flex: 1 1 0; max-width: 240px; min-height: 48px; border-radius: 12px; padding: 0 14px; font-size: 0.92rem; text-align: center; line-height: 1.2; white-space: nowrap; }
+
+/* ── Dark mode ── */
+:root[data-theme="dark"] .iv-report-page .ivr-ico { color: #fb923c; }
+:root[data-theme="dark"] .iv-report-page .ivr-actions-note { color: #94a3b8; }
+:root[data-theme="dark"] .iv-report-page .iv-delivery-score { background: rgba(251, 146, 60, 0.16); color: #fdba74; }
+:root[data-theme="dark"] .iv-report-page .iv-radar-area { fill: rgba(251, 146, 60, 0.22); stroke: #fb923c; }
+:root[data-theme="dark"] .iv-report-page .iv-radar-val { fill: #fdba74; }
+
+/* Verdict pill: tinted, not a white box */
+:root[data-theme="dark"] .iv-report-page .iv-verdict--strong_hire, :root[data-theme="dark"] .iv-report-page .iv-verdict--hire { background: rgba(22, 163, 74, 0.2); color: #86efac; }
+:root[data-theme="dark"] .iv-report-page .iv-verdict--lean_no { background: rgba(217, 119, 6, 0.2); color: #fcd34d; }
+:root[data-theme="dark"] .iv-report-page .iv-verdict--no { background: rgba(220, 38, 38, 0.22); color: #fca5a5; }
+
+/* Per-question score pill */
+:root[data-theme="dark"] .iv-report-page .iv-qrev-score { background: #2d3b52; color: #f1f5f9; }
+:root[data-theme="dark"] .iv-report-page .iv-qrev-num,
+:root[data-theme="dark"] .iv-report-page .ivr-qrev-toggle { color: #fdba74; }
+:root[data-theme="dark"] .iv-report-page .iv-qrev summary:hover .iv-qrev-q { color: #fdba74; }
+
+/* Study links: readable orange on the dark card */
+:root[data-theme="dark"] .iv-report-page .ivr-study-link { background: rgba(251, 146, 60, 0.08); border-color: rgba(251, 146, 60, 0.18); color: #f1f5f9; }
+:root[data-theme="dark"] .iv-report-page .ivr-study-link:hover { background: rgba(251, 146, 60, 0.14); border-color: rgba(251, 146, 60, 0.4); }
+:root[data-theme="dark"] .iv-report-page .ivr-study-ico { background: rgba(251, 146, 60, 0.16); color: #fdba74; }
+:root[data-theme="dark"] .iv-report-page .ivr-study-label, :root[data-theme="dark"] .iv-report-page .ivr-study-go { color: #fdba74; }
+:root[data-theme="dark"] .iv-report-page .ivr-study-for { color: #cbd5e1; }
+
+@media print {
+    .iv-report-page .ivr-qrev-toggle { display: none; }
+}
+
+/* ── Company-specific interview: "Prepared for: Microsoft" under the role/level line ── */
+.iv-report-page .iv-rep-company { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 3px 10px; border-radius: 999px;
+    background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; font-size: 0.82rem; font-weight: 600; max-width: 100%; }
+.iv-report-page .iv-rep-company strong { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.iv-report-page .iv-rep-company i { font-size: 0.78rem; }
+:root[data-theme="dark"] .iv-report-page .iv-rep-company { background: rgba(251, 146, 60, 0.12); border-color: rgba(251, 146, 60, 0.35); color: #fdba74; }

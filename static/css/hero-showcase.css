@@ -188,7 +188,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--primary-orange, #ff6a00);
+    background: var(--primary-orange, var(--primary-orange));
     animation: hsPulseDot 2.2s ease-in-out infinite;
 }
 .hs-phone-index {
@@ -283,7 +283,7 @@
 .hs-flash-hint {
     font-size: 10.5px;
     font-weight: 700;
-    color: var(--primary-orange, #ff6a00);
+    color: var(--primary-orange, var(--primary-orange));
     letter-spacing: 0.03em;
     text-transform: uppercase;
 }
@@ -333,7 +333,7 @@
     height: 100%;
     width: 100%;
     border-radius: inherit;
-    background: linear-gradient(90deg, #ff6a00, #ff9f1c);
+    background: linear-gradient(90deg, var(--primary-orange), #ff9f1c);
     transform-origin: left center;
     transform: scaleX(0.30);
     transition: transform 700ms var(--hero-showcase-smooth-ease);
@@ -382,8 +382,8 @@
     background: rgba(255,106,0,0.06);
 }
 .hs-quiz-option.is-correct .hs-quiz-radio {
-    background: var(--primary-orange, #ff6a00);
-    border-color: var(--primary-orange, #ff6a00);
+    background: var(--primary-orange, var(--primary-orange));
+    border-color: var(--primary-orange, var(--primary-orange));
     box-shadow: 0 0 0 4px rgba(255,106,0,0.18);
 }
 
@@ -451,7 +451,7 @@
 .hs-quiz-bar-fill {
     height: 100%;
     border-radius: inherit;
-    background: linear-gradient(90deg, #ff6a00, #ffbc00);
+    background: linear-gradient(90deg, var(--primary-orange), #ffbc00);
     transform-origin: left center;
     transform: scaleX(0);
     transition: transform 700ms var(--hero-showcase-smooth-ease);
@@ -540,7 +540,7 @@
     display: inline-block;
     width: 1.5px;
     height: 13px;
-    background: var(--primary-orange, #ff6a00);
+    background: var(--primary-orange, var(--primary-orange));
     animation: hsCaretBlink 900ms step-end infinite;
 }
 .hs-resume-chips {
@@ -595,7 +595,7 @@
 .hs-resume-loading-fill {
     height: 100%;
     border-radius: inherit;
-    background: linear-gradient(90deg, #ff6a00, #ffbc00);
+    background: linear-gradient(90deg, var(--primary-orange), #ffbc00);
     transform-origin: left center;
     transform: scaleX(0);
     transition: transform 1300ms var(--hero-showcase-smooth-ease);
@@ -706,7 +706,7 @@
     z-index: 4;
     white-space: nowrap;
 }
-.hs-badge i { color: var(--primary-orange, #ff6a00); font-size: 12px; }
+.hs-badge i { color: var(--primary-orange, var(--primary-orange)); font-size: 12px; }
 .hs-badge--a { top: 2%; left: -6%; animation: hsBadgeFloat 5.5s ease-in-out infinite; }
 .hs-badge--b { bottom: 4%; right: -4%; animation: hsBadgeFloat 5.5s ease-in-out infinite reverse; }
 
@@ -730,7 +730,7 @@
     transition: transform 260ms var(--hero-showcase-spring-ease), background-color 260ms ease;
 }
 .hs-dot.is-active {
-    background: var(--primary-orange, #ff6a00);
+    background: var(--primary-orange, var(--primary-orange));
     transform: scale(1.35);
 }
 

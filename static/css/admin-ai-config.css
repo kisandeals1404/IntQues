@@ -1,0 +1,36 @@
+/* /admin/ai-config: AI models & pricing (admin-ai-config*.ftl). Tables scroll inside their card, never the page. */
+.aic-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.aic-card { margin-bottom: 20px; }
+.aic-body { padding: 14px 20px 16px; }
+.aic-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82em; overflow-wrap: anywhere; }
+.aic-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+.aic-scroll .dash-table { min-width: 640px; }
+.aic-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 20px; margin: 0 0 10px; }
+.aic-facts dt { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.aic-facts dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.aic-upload { display: flex; flex-direction: column; gap: 12px; }
+.aic-f { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.85rem; }
+.aic-f small { font-weight: 400; color: var(--text-muted); }
+.aic-upload textarea { width: 100%; box-sizing: border-box; margin-top: 8px; }
+.aic-notes { max-width: 320px; overflow-wrap: anywhere; }
+.aic-row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.aic-problems { margin: 0; padding: 12px 20px 12px 40px; line-height: 1.6; }
+.aic-problems code { font-size: 0.82em; padding: 1px 5px; border-radius: 4px; background: rgba(220, 38, 38, 0.08); color: #b91c1c; overflow-wrap: anywhere; }
+.aic-warn code { background: rgba(217, 119, 6, 0.1); color: #92400e; }
+.aic-errors { border-left: 4px solid #dc2626; }
+.aic-diff .aic-before { color: #b91c1c; }
+.aic-diff .aic-after { color: #15803d; }
+.aic-diff tr.aic-price td { background: rgba(255, 107, 0, 0.08); }
+.aic-tag { display: inline-block; padding: 1px 6px; border-radius: 999px; background: #cc4a00; color: #fff; font-size: 0.7rem; font-weight: 700; font-family: inherit; }
+.aic-confirm p { margin: 0 0 12px; color: var(--text-muted); }
+.aic-confirm .aic-f { margin-bottom: 12px; }
+.aic-json { margin: 0; padding: 16px 20px; max-height: 70vh; overflow: auto; font-size: 0.8rem; line-height: 1.5; white-space: pre; }
+[data-theme="dark"] .aic-problems code { background: rgba(248, 113, 113, 0.15); color: #fca5a5; }
+[data-theme="dark"] .aic-warn code { background: rgba(251, 191, 36, 0.15); color: #fcd34d; }
+[data-theme="dark"] .aic-diff .aic-before { color: #fca5a5; }
+[data-theme="dark"] .aic-diff .aic-after { color: #86efac; }
+[data-theme="dark"] .aic-diff tr.aic-price td { background: rgba(255, 107, 0, 0.14); }
+@media (max-width: 600px) {
+  .aic-body { padding: 12px 14px 14px; }
+  .aic-actions .admin-btn { flex: 1 1 auto; justify-content: center; }
+}

@@ -47,33 +47,16 @@
 
 .iq-tab[aria-selected="true"] {
     background: #ffffff;
-    color: var(--primary-orange, #ff6a00);
+    color: var(--primary-orange, var(--primary-orange));
     box-shadow: var(--shadow-xs, 0 1px 3px rgba(15, 23, 42, 0.08));
 }
 
 .iq-tab:focus-visible {
-    outline: 2.5px solid var(--primary-orange, #ff6a00);
+    outline: 2.5px solid var(--primary-orange, var(--primary-orange));
     outline-offset: 2px;
 }
 
 /* Optional small badge inside a tab, e.g. a count or "New" flag */
-.iq-tab-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 18px;
-    height: 18px;
-    padding: 0 5px;
-    border-radius: 999px;
-    background: rgba(15, 23, 42, 0.08);
-    color: var(--text-muted, #64748b);
-    font-size: 0.7rem;
-    font-weight: 800;
-}
-.iq-tab[aria-selected="true"] .iq-tab-badge {
-    background: rgba(255, 106, 0, 0.12);
-    color: var(--primary-orange, #ff6a00);
-}
 
 .iq-tabpanel {
     animation: iqTabFadeIn 260ms cubic-bezier(0.2, 0.9, 0.2, 1) both;

@@ -16,7 +16,7 @@
 }
 .qplay-tb-progress > #qplay-progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #ff6a00, #ff3d81);
+    background: linear-gradient(90deg, var(--primary-orange), #ff3d81);
     transition: width 0.3s ease;
 }
 .qplay-topbar { position: sticky; }
@@ -26,7 +26,7 @@ html[data-theme][data-theme] body.quiz-play-page .qplay-pgbar-wrap { display: no
 
 /* Question meta: "Question 3 of 20" + tags on one small line */
 html[data-theme][data-theme] body.quiz-play-page .qplay-qcard-top { margin-bottom: 10px; gap: 8px; align-items: center; }
-html[data-theme][data-theme] body.quiz-play-page .qplay-qtag { font-size: 0.68rem; padding: 2px 8px; }
+html[data-theme][data-theme] body.quiz-play-page .qplay-qtag { font-size: 0.75rem; padding: 2px 8px; }
 
 html[data-theme="dark"][data-theme] body.quiz-play-page .qplay-qtag:not([class*="qplay-qtag--"]) { background: rgba(255,255,255,0.08); color: #cbd5e1; }
 

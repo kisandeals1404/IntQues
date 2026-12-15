@@ -17,7 +17,7 @@
     height: 15px;
     margin-top: -7.5px;
     border: 2px solid rgba(255,106,0,0.18);
-    border-top-color: #ff6a00;
+    border-top-color: var(--primary-orange);
     border-radius: 50%;
     opacity: 0;
     pointer-events: none;

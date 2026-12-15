@@ -23,7 +23,7 @@
     background-position: right 10px center;
     padding-right: 28px;
 }
-.rb-select:focus { border-color: #ff6a00; box-shadow: 0 0 0 3px rgba(255,106,0,0.10); }
+.rb-select:focus { border-color: var(--primary-orange); box-shadow: 0 0 0 3px rgba(255,106,0,0.10); }
 .rb-select.rb-err { border-color: #ef4444; }
 
 /* ── Date pair (month + year selects side-by-side) ── */
@@ -47,7 +47,7 @@
     user-select: none;
 }
 .rb-current-label input[type="checkbox"] {
-    width: 15px; height: 15px; accent-color: #ff6a00; cursor: pointer;
+    width: 15px; height: 15px; accent-color: var(--primary-orange); cursor: pointer;
 }
 
 /* ── Validation error state ── */
@@ -108,8 +108,7 @@
 }
 
 .rb-breadcrumb a { color: #64748b; text-decoration: none; }
-.rb-breadcrumb a:hover { color: #ff6a00; }
-.rb-breadcrumb-sep { color: #cbd5e1; }
+.rb-breadcrumb a:hover { color: var(--primary-orange); }
 .rb-breadcrumb-current { font-weight: 700; color: var(--text-main, #0f172a); }
 
 .rb-header-actions { display: flex; align-items: center; gap: 10px; }
@@ -125,30 +124,10 @@
 .rb-btn-save:hover { transform: translateY(-2px); box-shadow: var(--shadow-orange-md, 0 12px 32px rgba(255,106,0,0.22)); }
 .rb-btn-save:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
 .rb-btn-save-only {
-    background: transparent; color: #ff6a00;
-    border: 1.5px solid #ff6a00;
+    background: transparent; color: var(--primary-orange);
+    border: 1.5px solid var(--primary-orange);
 }
 .rb-btn-save-only:hover { background: #fff4ee; transform: translateY(-1px); }
-
-.rb-btn-sample {
-    display: inline-flex; align-items: center; gap: 7px;
-    background: #fff; color: #475569;
-    border: 1.5px solid #e2e8f0; border-radius: 10px;
-    padding: 8px 14px; font-size: 0.85rem; font-weight: 700;
-    text-decoration: none; cursor: pointer;
-    transition: border-color 160ms ease, color 160ms ease;
-}
-.rb-btn-sample:hover { border-color: #ff6a00; color: #ff6a00; }
-
-.rb-btn-preview {
-    display: inline-flex; align-items: center; gap: 7px;
-    background: #fff; color: #0f172a;
-    border: 1.5px solid #e2e8f0; border-radius: 10px;
-    padding: 8px 18px; font-size: 0.88rem; font-weight: 700;
-    text-decoration: none; cursor: pointer;
-    transition: border-color 160ms ease, color 160ms ease;
-}
-.rb-btn-preview:hover { border-color: #ff6a00; color: #ff6a00; }
 
 .rb-btn-import {
     display: inline-flex; align-items: center; gap: 7px;
@@ -175,7 +154,7 @@
     transition: border-color 160ms ease, color 160ms ease;
 }
 .rb-btn-more:hover,
-.rb-btn-more[aria-expanded="true"] { border-color: #ff6a00; color: #ff6a00; }
+.rb-btn-more[aria-expanded="true"] { border-color: var(--primary-orange); color: var(--primary-orange); }
 
 .rb-more-menu {
     position: absolute; top: calc(100% + 6px); left: 0;
@@ -192,9 +171,9 @@
     text-decoration: none; cursor: pointer; width: 100%;
     font-family: inherit;
 }
-.rb-more-item:hover { background: #f8fafc; color: #ff6a00; }
+.rb-more-item:hover { background: #f8fafc; color: var(--primary-orange); }
 .rb-more-item i { width: 18px; color: #94a3b8; flex-shrink: 0; text-align: center; }
-.rb-more-item:hover i { color: #ff6a00; }
+.rb-more-item:hover i { color: var(--primary-orange); }
 .rb-more-item:disabled { opacity: 0.6; cursor: not-allowed; }
 
 @media (min-width: 701px) {
@@ -212,7 +191,7 @@
         border: 1.5px solid #e2e8f0; border-radius: 10px;
         padding: 8px 14px; font-size: 0.85rem;
     }
-    .rb-more-item:hover { border-color: #ff6a00; color: #ff6a00; background: #fff; }
+    .rb-more-item:hover { border-color: var(--primary-orange); color: var(--primary-orange); background: #fff; }
     .rb-more-item i { color: inherit; width: auto; }
 }
 
@@ -256,8 +235,8 @@
     text-align: left; border-left: 3px solid transparent;
     transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
 }
-.rb-nav-item:hover { color: #ff6a00; background: rgba(255,106,0,0.04); }
-.rb-nav-item.active { color: #ff6a00; background: rgba(255,106,0,0.06); border-left-color: #ff6a00; }
+.rb-nav-item:hover { color: var(--primary-orange); background: rgba(255,106,0,0.04); }
+.rb-nav-item.active { color: var(--primary-orange); background: rgba(255,106,0,0.06); border-left-color: var(--primary-orange); }
 .rb-nav-item i { width: 16px; text-align: center; }
 
 .rb-content {
@@ -300,13 +279,11 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 0.95rem;
 }
-.rb-section-icon.orange { background: rgba(255,106,0,0.10); color: #ea580c; }
-.rb-section-icon.indigo { background: rgba(99,102,241,0.10); color: #4f46e5; }
-.rb-section-icon.green  { background: rgba(22,163,74,0.10);  color: #16a34a; }
-.rb-section-icon.blue   { background: rgba(14,165,233,0.10); color: #0284c7; }
-.rb-section-icon.purple { background: rgba(168,85,247,0.10); color: #9333ea; }
-.rb-section-icon.teal   { background: rgba(20,184,166,0.10); color: #0d9488; }
-.rb-section-icon.rose   { background: rgba(244,63,94,0.10);  color: #e11d48; }
+/* One brand tint for every section icon (was a rainbow: indigo, green, blue, purple, teal, rose).
+   The colour classes stay in the markup but all paint the same. */
+.rb-section-icon,
+.rb-section-icon.orange, .rb-section-icon.indigo, .rb-section-icon.green, .rb-section-icon.blue,
+.rb-section-icon.purple, .rb-section-icon.teal, .rb-section-icon.rose { background: rgba(234, 88, 12, 0.10); color: #c2410c; }
 
 .rb-section-toggle { color: #94a3b8; transition: transform 200ms ease; font-size: 0.75rem; }
 .rb-section.open .rb-section-toggle { transform: rotate(180deg); }
@@ -332,10 +309,10 @@
     box-sizing: border-box;
 }
 .rb-input:focus {
-    border-color: #ff6a00;
+    border-color: var(--primary-orange);
     box-shadow: 0 0 0 3px rgba(255,106,0,0.10);
 }
-.rb-input::placeholder { color: #94a3b8; }
+.rb-input::placeholder { color: #64748b; }
 textarea.rb-input { resize: vertical; min-height: 100px; }
 
 /* ── Dynamic item cards ── */
@@ -384,7 +361,7 @@ textarea.rb-input { resize: vertical; min-height: 100px; }
     cursor: pointer; transition: border-color 160ms, color 160ms;
     margin-top: 4px;
 }
-.rb-add-btn:hover { border-color: #ff6a00; color: #ff6a00; }
+.rb-add-btn:hover { border-color: var(--primary-orange); color: var(--primary-orange); }
 
 /* ── Bullets ── */
 .rb-bullets { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
@@ -404,7 +381,7 @@ textarea.rb-input { resize: vertical; min-height: 100px; }
     font-size: 0.82rem; font-weight: 600; color: #64748b;
     padding: 0; transition: color 150ms;
 }
-.rb-add-bullet:hover { color: #ff6a00; }
+.rb-add-bullet:hover { color: var(--primary-orange); }
 
 /* ── Skills / chips input ── */
 /* One line (product rule: chip rows never wrap) — added skills scroll sideways, with the
@@ -418,7 +395,7 @@ textarea.rb-input { resize: vertical; min-height: 100px; }
     transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 .rb-chips-wrap:focus-within {
-    border-color: #ff6a00;
+    border-color: var(--primary-orange);
     box-shadow: 0 0 0 3px rgba(255,106,0,0.10);
 }
 .rb-chips-wrap::-webkit-scrollbar { display: none; }
@@ -437,7 +414,7 @@ textarea.rb-input { resize: vertical; min-height: 100px; }
     font-size: 0.85rem; min-width: 150px; flex: 1 0 150px;
     color: #0f172a; font-family: inherit;
 }
-.rb-chip-input::placeholder { color: #94a3b8; }
+.rb-chip-input::placeholder { color: #64748b; }
 
 /* ── Tips ── */
 .rb-tip {
@@ -453,7 +430,7 @@ textarea.rb-input { resize: vertical; min-height: 100px; }
     height: 5px; background: #f1f5f9; border-radius: 999px; overflow: hidden;
 }
 .rb-progress-fill {
-    height: 100%; background: linear-gradient(90deg, #ff6a00, #ff9a3c);
+    height: 100%; background: linear-gradient(90deg, var(--primary-orange), #ff9a3c);
     border-radius: 999px; transition: width 400ms ease;
 }
 
@@ -484,7 +461,7 @@ textarea.rb-input { resize: vertical; min-height: 100px; }
     cursor: pointer; transition: border-color 150ms, color 150ms;
     font-family: inherit;
 }
-.rb-photo-btn:hover { border-color: #ff6a00; color: #ff6a00; }
+.rb-photo-btn:hover { border-color: var(--primary-orange); color: var(--primary-orange); }
 .rb-photo-remove {
     background: none; border: none; cursor: pointer;
     font-size: 0.78rem; color: #94a3b8; font-weight: 600;
@@ -529,7 +506,7 @@ textarea.rb-input { resize: vertical; min-height: 100px; }
     cursor: pointer; transition: border-color 150ms, color 150ms;
     font-family: inherit;
 }
-.rb-score-refresh:hover { border-color: #ff6a00; color: #ff6a00; }
+.rb-score-refresh:hover { border-color: var(--primary-orange); color: var(--primary-orange); }
 .rb-score-refresh:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .rb-score-tips { display: flex; flex-direction: column; gap: 5px; }
@@ -583,12 +560,8 @@ textarea.rb-input { resize: vertical; min-height: 100px; }
 }
 
 @media (max-width: 480px) {
-    .rb-btn-import span,
-    .rb-btn-sample span,
-    .rb-btn-preview span { display: none; }
-    .rb-btn-import,
-    .rb-btn-sample,
-    .rb-btn-preview {
+    .rb-btn-import span { display: none; }
+    .rb-btn-import {
         padding: 8px 12px;
         min-width: 44px;
         justify-content: center;
@@ -601,4 +574,23 @@ textarea.rb-input { resize: vertical; min-height: 100px; }
     0%, 100% { box-shadow: 0 0 0 0 rgba(255, 106, 0, 0); }
     30% { box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.45); transform: scale(1.06); }
 }
-@media (prefers-reduced-motion: reduce) { .rb-chip--dupe { animation: none; outline: 2px solid #ff6a00; } }
+@media (prefers-reduced-motion: reduce) { .rb-chip--dupe { animation: none; outline: 2px solid var(--primary-orange); } }
+
+/* ── UX review (learner): 16px inputs on phones (iOS zooms below that), 44px checkbox row ── */
+@media (max-width: 575px) {
+    .rb-input, .rb-select, .rb-chip-input { font-size: 16px; }
+    .rb-current-label { min-height: 44px; }
+}
+
+/* ── Dark: the "More options" button, section icons and photo placeholder were light boxes ── */
+:root[data-theme="dark"] .rb-btn-more { background: #1e293b; color: #cbd5e1; border-color: rgba(148, 163, 184, 0.3); }
+:root[data-theme="dark"] .rb-btn-more:hover,
+:root[data-theme="dark"] .rb-btn-more[aria-expanded="true"] { border-color: #fb923c; color: #fdba74; }
+:root[data-theme="dark"] .rb-section-icon { background: rgba(251, 146, 60, 0.14); color: #fdba74; }
+:root[data-theme="dark"] .rb-photo-placeholder { background: rgba(148, 163, 184, 0.1); border-color: rgba(148, 163, 184, 0.35); color: #94a3b8; }
+:root[data-theme="dark"] .rb-photo-preview { border-color: rgba(148, 163, 184, 0.3); }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .rb-btn-more { background: #1e293b; color: #cbd5e1; border-color: rgba(148, 163, 184, 0.3); }
+    :root:not([data-theme="light"]) .rb-section-icon { background: rgba(251, 146, 60, 0.14); color: #fdba74; }
+    :root:not([data-theme="light"]) .rb-photo-placeholder { background: rgba(148, 163, 184, 0.1); border-color: rgba(148, 163, 184, 0.35); color: #94a3b8; }
+}

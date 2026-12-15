@@ -12,6 +12,14 @@
     var box   = document.getElementById('heroSearchSuggest');
     if (!form || !input || !box) return;
 
+    // One search box at a time: the header's own box hides while this one is on screen
+    // (navbar.css html.hero-search-on), and comes back once the hero scrolls away.
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+            document.documentElement.classList.toggle('hero-search-on', entries[0].isIntersecting);
+        }).observe(form);
+    }
+
     var DEBOUNCE_MS = 250;
     var debounceTimer = null;
     var requestSeq = 0;
@@ -25,6 +33,9 @@
     }
 
     function closeSuggest() {
+        // A request still in flight (or about to fire) must not reopen a list the visitor dismissed.
+        clearTimeout(debounceTimer);
+        requestSeq++;
         box.hidden = true;
         box.innerHTML = '';
         items = [];
@@ -71,7 +82,7 @@
                     '<span class="hvss-item-icon"><i class="fa-solid ' + icon + '" aria-hidden="true"></i></span>' +
                     '<span class="hvss-item-text">' +
                         '<span class="hvss-item-name">' + escapeHtml(item.name) + '</span>' +
-                        '<span class="hvss-item-meta">' + escapeHtml(item.type) + ' · ' + escapeHtml(item.meta) + '</span>' +
+                        '<span class="hvss-item-meta">' + escapeHtml(item.type) + (item.meta ? ' · ' + escapeHtml(item.meta) : '') + '</span>' +
                     '</span>' +
                 '</a>'
             );
@@ -120,6 +131,8 @@
     }
 
     input.addEventListener('keydown', function (e) {
+        // Escape first: the "No matching…" panel has no items but must still close.
+        if (e.key === 'Escape') { if (!box.hidden) closeSuggest(); return; }
         if (box.hidden || items.length === 0) return;
         if (e.key === 'ArrowDown') {
             e.preventDefault();
@@ -130,8 +143,6 @@
         } else if (e.key === 'Enter' && activeIndex >= 0) {
             e.preventDefault();
             window.location.href = items[activeIndex].url;
-        } else if (e.key === 'Escape') {
-            closeSuggest();
         }
     });
 

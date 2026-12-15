@@ -25,7 +25,7 @@
         return clone.textContent.trim().replace(/\s*\*\s*$/, '');
     }
 
-    // "amountRupees" -> "Amount Rupees", "student_group_ids" -> "Student Group Ids" — a last
+    // "amountCredits" -> "Amount Credits", "student_group_ids" -> "Student Group Ids" — a last
     // resort for a field with no real label at all, so the message at least reads as English
     // instead of a raw HTML attribute.
     function humanizeName(name) {
@@ -67,6 +67,7 @@
         // A label phrased as a question ("What should it cover?") reads badly as "… is required."
         if (validity && validity.valueMissing) return /\?$/.test(label) ? 'Please answer: ' + label : label + ' is required.';
         if (validity && validity.typeMismatch && field.type === 'email') return 'Enter a valid email address, like name@example.com.';
+        if (validity && validity.patternMismatch && field.getAttribute('data-pattern-message')) return field.getAttribute('data-pattern-message');
         if (validity && validity.tooShort) return label + ' is too short.';
         if (validity && validity.tooLong) return label + ' is too long.';
         if (validity && (validity.rangeUnderflow || validity.rangeOverflow)) return label + ' is out of range.';
@@ -79,15 +80,25 @@
         if (field.id && !existing && field.parentElement) {
             var msg = document.createElement('span');
             msg.className = 'iq-field-error';
+            msg.id = field.id + '-iq-error';
             msg.setAttribute('data-for', field.id);
             msg.textContent = fieldMessage(field);
             field.insertAdjacentElement('afterend', msg);
+            // Announced with the field: the red text alone wasn't tied to it for screen readers.
+            var described = (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+            if (described.indexOf(msg.id) === -1) described.push(msg.id);
+            field.setAttribute('aria-describedby', described.join(' '));
         }
+        field.setAttribute('aria-invalid', 'true');
     }
 
     function clearInvalid(field) {
         field.classList.remove('is-invalid');
+        field.removeAttribute('aria-invalid');
         if (field.id) {
+            var rest = (field.getAttribute('aria-describedby') || '').split(/\s+/)
+                .filter(function (t) { return t && t !== field.id + '-iq-error'; });
+            if (rest.length) field.setAttribute('aria-describedby', rest.join(' ')); else field.removeAttribute('aria-describedby');
             var msg = field.parentElement && field.parentElement.querySelector(':scope > .iq-field-error[data-for="' + field.id + '"]');
             if (msg) msg.remove();
         }
@@ -143,6 +154,21 @@
             clearInvalid(field);
         }
     }, true);
+
+    /* <input type="datetime-local" data-min-now>: the picker starts at the present, so a past time can't be
+       chosen and only rejected on submit (local time, which is what the server reads these as). */
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function nowLocal() {
+        var d = new Date();
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+    function applyMinNow(root) {
+        (root || document).querySelectorAll('input[type="datetime-local"][data-min-now]').forEach(function (el) {
+            if (!el.min) el.min = nowLocal();
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { applyMinNow(); });
+    else applyMinNow();
 
     window.IqFormValidation = {
         // For AJAX-only buttons that never trigger a native form submission. Returns whether

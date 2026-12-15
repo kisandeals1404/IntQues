@@ -358,6 +358,9 @@
         els.changeBtn.addEventListener('click', function () {
             state.userId  = null;
             state.otpSent = false;
+            // The old address's digits and "wrong code" error were still there for the new address.
+            if (loginOtpBoxes) loginOtpBoxes.reset();
+            showOtpError('');
             showStep1();
             els.emailInput.focus();
         });
@@ -394,6 +397,8 @@
     if (els.verifyOtpBtn) {
         els.verifyOtpBtn.addEventListener('click', function () {
             if (!state.userId) { toast('Request a code first.', 'error'); return; }
+            // A part-typed code went to the server and came back as a wrong-code error that wiped the boxes.
+            if (loginOtpBoxes && loginOtpBoxes.getValue().length !== 6) { showOtpError('Enter all 6 digits of the code.'); return; }
             showOtpError('');
             setLoading(els.verifyOtpBtn, els.verifyOtpLoader, true);
             postJson('/api/auth/login/verify', {
