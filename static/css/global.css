@@ -781,6 +781,11 @@ section > .container {
 .iq-ac-option { padding: 9px 12px; border-radius: 8px; cursor: pointer; font-size: 0.92rem; line-height: 1.3; }
 .iq-ac-option:hover, .iq-ac-option.is-active { background: var(--surface-subtle); color: var(--primary-orange-solid, var(--primary-orange)); }
 .iq-ac-empty { padding: 9px 12px; font-size: 0.88rem; color: var(--text-muted); }
+/* On a phone: 44px rows, and a list short enough (about five) to leave the rest of the form in view. */
+@media (max-width: 575px) {
+    .iq-ac-list { max-height: 236px; padding: 6px; }
+    .iq-ac-option { min-height: 44px; display: flex; align-items: center; padding: 10px 14px; font-size: 0.98rem; font-weight: 600; }
+}
 
 /* ── UX review (learner): placeholders, pager and checkbox hit areas on touch screens ── */
 ::placeholder { color: #64748b; opacity: 1; }
