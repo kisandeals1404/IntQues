@@ -1273,6 +1273,7 @@ a.iv-tl-dot:hover, a.iv-tl-dot:focus-visible { outline: 2.5px solid var(--primar
 /* Hands-free interview: the interviewer asks, the mic opens by itself and the answer is sent when you stop talking,
    so the Speak button goes away and Submit becomes a quiet "I'm done" link. */
 .iv-room.iv-handsfree #ivMic { display: none; }
+.iv-room .ivz-send.is-counting { min-width: 15.5em; border-color: #f59e0b; color: #fbbf24; }
 .iv-room.iv-handsfree.iv-mic-needed #ivMic:not(.is-on) { display: inline-flex; }
 /* Captions of what was said, not a text box: no caret, no typing cursor. */
 .iv-room.iv-voice-only #ivAnswer { caret-color: transparent; cursor: default; resize: none; }
