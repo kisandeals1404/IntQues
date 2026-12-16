@@ -43,7 +43,8 @@
         if (err) p.reject(err); else p.resolve(token);
     }
 
-    function getToken(containerId) {
+    // Runs the check (script, widget, token). getToken() and prefetch() both use it.
+    function solve(containerId) {
         if (!siteKey) return Promise.resolve('');
         return loadScript().then(function () {
             return new Promise(function (resolve, reject) {
@@ -82,11 +83,48 @@
         });
     }
 
-    // Warm up on pages that use it, so the first click doesn't wait for the script.
-    if (siteKey) {
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadScript);
-        else loadScript();
+    var ready = {};     // containerId -> {token, at}: a check finished before anyone clicked
+    var inflight = {};  // containerId -> promise of a check that is still running
+    var MAX_AGE_MS = 240000; // Cloudflare tokens last 5 minutes; use them within 4
+
+    /** Starts the check early, so by the time the person presses the button the token is usually ready. */
+    function prefetch(containerId) {
+        if (!siteKey || ready[containerId] || inflight[containerId] || !document.getElementById(containerId)) return;
+        var p = solve(containerId);
+        inflight[containerId] = p;
+        p.then(function (token) {
+            if (inflight[containerId] !== p) return; // already taken by a click
+            delete inflight[containerId];
+            if (token) ready[containerId] = { token: token, at: Date.now() };
+        }, function () {
+            if (inflight[containerId] === p) delete inflight[containerId];
+        });
     }
 
-    window.IqCaptcha = { enabled: !!siteKey, getToken: getToken };
+    /** A ready token if there is one, else the running check, else a fresh check. Tokens are single-use. */
+    function getToken(containerId) {
+        if (!siteKey) return Promise.resolve('');
+        var r = ready[containerId];
+        if (r) {
+            delete ready[containerId];
+            if (r.token && Date.now() - r.at < MAX_AGE_MS) return Promise.resolve(r.token);
+        }
+        var running = inflight[containerId];
+        if (running) { delete inflight[containerId]; return running; }
+        return solve(containerId);
+    }
+
+    // Warm up on pages that use it: load the script, then start the check so the first click doesn't wait for it.
+    function warm() {
+        loadScript().then(function () {
+            prefetch('signupCaptcha');
+            prefetch('loginCaptcha');
+        }, function () { /* the click reports it */ });
+    }
+    if (siteKey) {
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', warm);
+        else warm();
+    }
+
+    window.IqCaptcha = { enabled: !!siteKey, getToken: getToken, prefetch: prefetch };
 })();

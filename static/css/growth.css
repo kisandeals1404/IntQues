@@ -1269,3 +1269,8 @@ a.iv-tl-dot:hover, a.iv-tl-dot:focus-visible { outline: 2.5px solid var(--primar
 /* Interviewer picker: the AI-generated portrait in place of the initial (interviews.ftl). */
 .iv-who-dot { overflow: hidden; }
 .iv-who-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; }
+
+/* Hands-free interview: the interviewer asks, the mic opens by itself and the answer is sent when you stop talking,
+   so the Speak button goes away and Submit becomes a quiet "I'm done" link. */
+.iv-room.iv-handsfree #ivMic { display: none; }
+.iv-room.iv-handsfree .ivz-send { min-height: 36px; background: transparent; color: inherit; box-shadow: none; border: 1px solid rgba(148, 163, 184, 0.45); font-size: 0.85rem; font-weight: 600; opacity: 0.85; }

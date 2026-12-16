@@ -3857,7 +3857,9 @@ html[data-theme="dark"][data-theme] body:not(.admin-body) .nav-more-menu {
 .nav-notif-menu.show, .nav-account-menu.show { translate: var(--dd-shift, 0) 0; max-width: calc(100vw - 16px); }
 
 /* Flashcards: "Didn't know / Knew it" once the answer is shown */
-.fc-rate-row { display: flex; gap: 10px; justify-content: center; margin: 0 0 10px; }
+.fc-rate-row { display: flex; gap: 12px; justify-content: center; max-width: 520px; margin: 18px auto 0; }
+.fc-rate-row .fc-rate-btn { flex: 1; justify-content: center; }
+.fc-rate-row + .fc-nav-row { margin-top: 12px; }
 .fc-rate-row[hidden] { display: none; }
 .fc-rate-btn { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 .fc-rate-btn--yes { border-color: #059669; color: #047857; }
@@ -3937,3 +3939,6 @@ html[data-theme="dark"][data-theme] body:not(.admin-body) .nav-more-menu {
 #hm-greet + .vb-grad-text, .admin-hub-title { overflow-wrap: anywhere; }
 .lbrd-name, .qlb-name, .nav-account-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lbrd-name .lbrd-you-tag { margin-left: 6px; }
+
+/* Organisation flashcards share the study page; notes and Smart Review ratings belong to the public catalog */
+.fc-org .fc-note-add, .fc-org .fc-note-view, .fc-org #fc-rate-row { display: none !important; }
