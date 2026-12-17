@@ -1079,8 +1079,10 @@ button.ivz-ctl:hover { background: rgba(255, 255, 255, 0.08); }
 /* AI interviewer variants (sections/interviewer-avatar.ftl): the persona sets data-* flags on the svg */
 .iv-face:not([data-hair="long"]) .iv-v-long { display: none; }
 .iv-face:not([data-hair="bob"]) .iv-v-bob { display: none; }
-.iv-face[data-hair="short"] .iv-v-fem { display: none; }
+.iv-face[data-hair="short"] .iv-v-fem, .iv-face[data-hair="side"] .iv-v-fem { display: none; }
 .iv-face:not([data-hair="short"]) .iv-v-short { display: none; }
+.iv-face:not([data-hair="side"]) .iv-v-side { display: none; }
+.iv-face:not([data-hair="short"]):not([data-hair="side"]) .iv-v-male { display: none; }
 .iv-face:not([data-glasses="on"]) .iv-v-glasses { display: none; }
 .iv-face[data-beard="off"] .iv-v-beard { display: none; }
 .iv-face[data-beard="stubble"] .iv-v-beard { opacity: .38; }
