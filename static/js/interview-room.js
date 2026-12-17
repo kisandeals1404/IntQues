@@ -19,6 +19,15 @@
     var countEl = document.getElementById('ivCount');
     var answer = document.getElementById('ivAnswer');
     var micBtn = document.getElementById('ivMic');
+    // Captions (the question as text) are off, as in a real interview; the candidate can switch them on.
+    (function () {
+        var cc = document.getElementById('ivCC');
+        if (!cc) return;
+        function set(on) { root.classList.toggle('iv-cc', on); cc.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+        var saved = false; try { saved = localStorage.getItem('iq-iv-cc') === '1'; } catch (x) { /* storage off */ }
+        set(saved);
+        cc.addEventListener('click', function () { var on = !root.classList.contains('iv-cc'); set(on); try { localStorage.setItem('iq-iv-cc', on ? '1' : '0'); } catch (x) { /* storage off */ } });
+    })();
     var sendBtn = document.getElementById('ivSend');
     var sendHTML = sendBtn.innerHTML, sendCounting = false; // the Submit button counts the pause down (see showSendCount)
     var endBtn = document.getElementById('ivEnd');
@@ -47,7 +56,8 @@
     function sayList(key, strict) { var v = strict && LT[key + 'Strict'] ? LT[key + 'Strict'] : LT[key]; return Array.isArray(v) ? v : []; }
     var cfg = {
         lobby: ds.lobby !== 'false', breath: Math.max(0, parseInt(ds.breath, 10) || 0), nod: ds.nod !== 'false',
-        autoSend: ds.autosend !== 'false', silenceMs: Math.max(2, Math.min(15, parseInt(ds.silence, 10) || 5)) * 1000,
+        autoSend: true, // there is no Submit button: the answer is sent when the candidate stops speaking
+         silenceMs: Math.max(2, Math.min(15, parseInt(ds.silence, 10) || 5)) * 1000,
         lowBwAuto: ds.lowbwAuto !== 'false', first: ds.first === 'true', eye: ds.eye !== 'false',
         // Pacing (admin: Interview experience > Pacing).
         cancelBar: ds.cancelbar !== 'false', cancelMs: Math.max(1, Math.min(6, parseInt(ds.cancelbarS, 10) || 3)) * 1000,
@@ -846,6 +856,8 @@
     var fullBtn = document.getElementById('ivFull');
     var docEl = document.documentElement;
     var canFull = !!(document.fullscreenEnabled && docEl.requestFullscreen);
+    /** On a computer the interview must stay in full screen (a phone has no full screen to stay in). */
+    function fullRequired() { return canFull && !(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); }
     function isFull() { return !!document.fullscreenElement; }
     function enterFull() {
         if (!canFull || isFull()) return;
@@ -858,7 +870,8 @@
         fullBtn.title = on ? 'Exit full screen' : 'Full screen';
         fullBtn.innerHTML = '<i class="fa-solid ' + (on ? 'fa-compress' : 'fa-expand') + '" aria-hidden="true"></i>';
     }
-    if (fullBtn && canFull) {
+    if (fullBtn && canFull && fullRequired()) fullBtn.hidden = true; // leaving full screen is a violation, so no button offers it
+    else if (fullBtn && canFull) {
         fullBtn.hidden = false;
         fullBtn.addEventListener('click', function () {
             if (isFull()) { var p = document.exitFullscreen(); if (p && p.catch) p.catch(function () {}); } else enterFull();
@@ -952,28 +965,37 @@
         }
         ov.appendChild(box); document.body.appendChild(ov); alertEl = ov;
     }
+    /** A photo of the moment something was flagged: only assigned and job interviews have a proctor, so practice never takes one. */
+    function evidence() { if (proctor && proctor.snapNow) { try { proctor.snapNow(); } catch (x) { /* best effort */ } } }
     function warnViolation(type, message, count, max) {
         if (finished || closing) return;
+        evidence();
         showAlert({
             title: 'Not allowed during the interview', body: message, count: count, meter: 'Violation ' + count + ' of ' + max,
             note: 'At ' + max + ' the interview ends and is reported to ' + (assigned ? 'the organisation' : 'your record') + ' as a violation.',
             button: 'I understand, continue',
-            onClose: function () { if (guard) guard.acknowledge(); }
+            onClose: function () { if (guard) guard.acknowledge(); enterFull(); }
         });
     }
     /** The strike limit was reached (the server has ended and scored the interview, or is about to). */
-    function endForViolations(message) {
+    function endForViolations(message, faceLost, type) {
         if (closing) return;
+        faceBack();
         closing = true; finished = true;
         stopListening(); quiet();
-        if (proctor) { proctor.stop(); proctor = null; }
+        evidence();
+        if (proctor) { var pr = proctor; proctor = null; setTimeout(function () { pr.stop(); }, 1500); }
         if (presence) { presence.stop(); presence = null; }
         stopMeter();
         if (selfVid && selfVid.srcObject) selfVid.srcObject.getTracks().forEach(function (t) { t.stop(); });
         if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (x) { /* nothing to leave */ } }
         showAlert({
             fatal: true, title: 'Interview ended',
-            body: (message ? message + ' ' : '') + 'You reached ' + MAX_STRIKES + ' violations, so this interview has been ended and reported as a violation. The answers you gave are being scored.'
+            body: (type === 'camera-lost' || type === 'mic-lost')
+                ? 'Your ' + (type === 'camera-lost' ? 'camera' : 'microphone') + ' was turned off during the interview, so it has been cancelled and reported as a violation. The answers you gave are being scored.'
+                : faceLost
+                ? 'Your face was not visible on the camera for more than ' + FACE_LIMIT + ' seconds, so this interview has been cancelled and reported as a violation. The answers you gave are being scored.'
+                : (message ? message + ' ' : '') + 'You reached ' + MAX_STRIKES + ' violations, so this interview has been ended and reported as a violation. The answers you gave are being scored.'
         });
         var gone = false;
         function go(url) {
@@ -987,13 +1009,41 @@
             post('/api/interviews/' + encodeURIComponent(id) + '/finish').then(function (j) { go(j.reportUrl); }).catch(function () { go(); });
         }, 12000);
     }
+    // The face must stay on camera. It is reported as gone after about 6 seconds without one (face-presence.js), with a gentle
+    // toast; after FACE_COUNT seconds a red countdown shows, and at FACE_LIMIT seconds the interview is cancelled and reported
+    // as a violation.
+    var FACE_COUNT = 15, FACE_LIMIT = 30, FACE_SEEN_MS = 6000;
+    var faceAbsent = false, missTimer = null, faceGoneAt = 0, faceBar = null;
+    function faceBarText(left) {
+        if (!faceBar) {
+            faceBar = document.createElement('div');
+            faceBar.className = 'ivz-facebar'; faceBar.setAttribute('role', 'alert');
+            document.body.appendChild(faceBar);
+        }
+        faceBar.innerHTML = '<i class="fa-solid fa-user-slash" aria-hidden="true"></i><span><b>We can’t see your face.</b> Look at the camera now: the interview is cancelled in <b>' + left + 's</b>.</span>';
+    }
+    function faceBarOff() { if (faceBar) { faceBar.remove(); faceBar = null; } }
+    function faceTick() {
+        if (!faceAbsent || !guard || finished || closing || checking) { faceBarOff(); return; }
+        var gone = Math.floor((Date.now() - faceGoneAt) / 1000), left = Math.max(0, FACE_LIMIT - gone);
+        if (left <= 0) { faceBarOff(); closeAlert(); guard.registerFatal('face-lost'); return; }
+        if (gone >= FACE_COUNT) faceBarText(left);
+        missTimer = setTimeout(faceTick, 500);
+    }
+    function faceGone() {
+        if (faceAbsent) return;
+        faceAbsent = true; faceGoneAt = Date.now() - FACE_SEEN_MS;
+        ivToast('We can’t see you. Please sit in front of the camera and keep your face in the picture.');
+        clearTimeout(missTimer); faceTick();
+    }
+    function faceBack() { faceAbsent = false; clearTimeout(missTimer); faceBarOff(); }
     function startProctoring(stream) {
         if (!guard && window.ExamIntegrity) {
             guard = new ExamIntegrity({
-                maxViolations: MAX_STRIKES, attemptId: id, skipFullscreen: true, armed: false,
+                maxViolations: MAX_STRIKES, attemptId: id, skipFullscreen: !fullRequired(), trackBlur: true, armed: false,
                 reportUrl: '/api/interviews/' + encodeURIComponent(id) + '/violation',
                 onWarning: warnViolation,
-                onTerminate: function (type, message) { endForViolations(message); },
+                onTerminate: function (type, message) { endForViolations(message, type === 'face-lost', type); },
                 onServer: function (d) { if (d && d.terminated) { if (!closing) endForViolations(); if (closing && closing.go) setTimeout(closing.go, 1800); } }
             });
             // Strikes already on record (a reload does not give them back).
@@ -1008,14 +1058,48 @@
                 active: function () { return !finished && !checking; },
                 onEvent: function (ev) {
                     if (!guard || finished) return;
-                    if (ev === 'no-face') { guard.note('no-face'); ivToast('We can’t see you. Please sit in front of the camera and keep your face in the picture.'); }
-                    else if (ev === 'face-back') guard.note('face-back');
+                    if (ev === 'no-face') { guard.note('no-face'); evidence(); faceGone(); }
+                    else if (ev === 'face-back') { guard.note('face-back'); faceBack(); }
+                    else if (ev === 'looking-away') { guard.note('looking-away'); evidence(); ivToast('Please look at the screen. Looking away for long is reported.'); }
+                    else if (ev === 'looking-back') guard.note('looking-back');
                     else if (ev === 'multiple-faces') guard.register('multiple-faces');
                 }
             });
             presence.start().catch(function () { presence = null; });
         }
     }
+
+    // If the browser did not go full screen (or it was left some other way), a popup asks for it again: nothing else can be done meanwhile.
+    setInterval(function () {
+        if (!fullRequired() || !devicesOk || finished || closing || checking || alertEl || isFull()) return;
+        showAlert({
+            title: 'Full screen is required',
+            body: 'This interview must stay in full screen, the way a real one stays on the call. Go back to full screen to continue.',
+            button: 'Go full screen',
+            onClose: enterFull
+        });
+    }, 2000);
+
+    // The proctoring heartbeat (assigned interviews): every 10 s the server hears how many faces the camera shows. It cancels the
+    // interview itself after 45 s without one, and treats a room that goes quiet while answers keep arriving as tampered with.
+    function beat() {
+        if (!assigned || !guard || !devicesOk || finished || closing) return;
+        var faces = presence ? presence.count() : -1;
+        fetch('/api/interviews/' + encodeURIComponent(id) + '/heartbeat?faces=' + faces, { method: 'POST', credentials: 'same-origin' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) { if (d && d.terminated && !closing && !finished) endForViolations(); })
+            .catch(function () { /* the next beat tries again */ });
+    }
+    setInterval(beat, 10000);
+    // A second screen plugged in or switched on during an assigned interview is a violation; elsewhere it is only noted.
+    var screenSeen = false;
+    setInterval(function () {
+        if (!guard || !devicesOk || finished || closing || checking || !window.screen || !('isExtended' in window.screen)) return;
+        if (!window.screen.isExtended) { screenSeen = false; return; }
+        if (screenSeen) return;
+        screenSeen = true;
+        if (assigned) guard.register('second-screen'); else guard.note('second-screen-seen');
+    }, 2000);
 
     function useDevices(stream) {
         devicesOk = true;
@@ -1032,8 +1116,10 @@
         }
         stream.getTracks().forEach(function (t) {
             t.addEventListener('ended', function () {
-                // Turning the camera or microphone off in the middle of an interview is a strike (as in an exam).
-                if (guard && !finished && devicesOk) guard.register(t.kind === 'video' ? 'camera-blocked' : 'mic-blocked');
+                // Turning the camera or microphone off in the middle of an interview is a strike (fatal when assigned, as in a proctored exam).
+                // In an assigned interview, as in a proctored exam, that ends the interview at once.
+                if (guard && !finished && devicesOk && assigned) guard.registerFatal(t.kind === 'video' ? 'camera-lost' : 'mic-lost');
+                else if (guard && !finished && devicesOk) guard.register(t.kind === 'video' ? 'camera-blocked' : 'mic-blocked');
                 devicesLost();
             });
         });
@@ -1045,6 +1131,7 @@
         if (selfBox) selfBox.hidden = true;
         if (proctor) { proctor.stop(); proctor = null; }
         if (presence) { presence.stop(); presence = null; }
+        faceBack();
         stopMeter();
         quiet();
         stopListening();
@@ -1065,12 +1152,14 @@
             requireRecognition: true,
             // The candidate must be on camera, alone, before the interview starts (and again after the camera comes back).
             requireFace: true,
+            strictFace: !!assigned,
+            requireSingleScreen: !!assigned,
             onFace: function (r) { faceInfo = r; },
             keepStream: true,
             note: (proctorAttempt
                 ? 'Like a real video interview, keep your camera and microphone on. This interview is proctored: camera photos are taken at random times and shared with the organisation.'
                 : 'Like a real video interview, keep your camera and microphone on. Your camera is shown only to you and is never recorded.')
-                + ' Stay on this screen: leaving it, pasting or a second person on camera are violations, and ' + MAX_STRIKES + ' end the interview.'
+                + ' The interview runs in full screen: leaving it, opening another tab or app, pasting or a second person on camera are violations, and ' + MAX_STRIKES + ' end the interview. Your face must stay on camera: if it is missing for more than ' + FACE_LIMIT + ' seconds the interview is cancelled.'
                 + (assigned ? ' Pasted answers and time spent away from this screen are shared with the organisation.' : '')
         }).then(function (stream) {
             checking = false;

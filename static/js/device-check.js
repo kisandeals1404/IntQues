@@ -57,6 +57,9 @@
         var ctl = { stream: opts.stream || null, ok: false, stop: stop };
         // An AI interview needs the candidate on camera: a face must be seen before it can start, and only one.
         var needFace = !!opts.requireFace && !!global.IqFacePresence;
+        // Assigned interviews: a second connected screen (Chrome and Edge can tell) must be switched off first.
+        var needScreen = !!opts.requireSingleScreen && ('isExtended' in global.screen);
+        var screenOk = !needScreen, screenTimer = null;
         var faceOk = false, faceGood = 0, faceBad = 0, faceDet = null, faceTimer = null;
         var cameraOk = false, micOk = false, heardMs = 0, goodFrames = 0;
         var timer = null, audioCtx = null, analyser = null, raf = null, lastTick = 0;
@@ -76,6 +79,8 @@
             '<span class="dc-meter" aria-hidden="true"><span></span></span></span></li>' +
             (needFace ? '<li class="dc-check" data-k="face"><span class="dc-ico" aria-hidden="true"></span>' +
             '<span class="dc-check-text"><strong>Your face</strong><small>Waiting for the camera…</small></span></li>' : '') +
+            (needScreen ? '<li class="dc-check" data-k="screen"><span class="dc-ico" aria-hidden="true"></span>' +
+            '<span class="dc-check-text"><strong>One screen</strong><small>Checking…</small></span></li>' : '') +
             '</ul>' +
             '<div class="dc-devices" hidden>' +
             '<label><span>Camera</span><select class="dc-select" data-kind="videoinput"></select></label>' +
@@ -102,7 +107,7 @@
         }
 
         function update() {
-            var ok = cameraOk && micOk && (!needFace || faceOk);
+            var ok = cameraOk && micOk && (!needFace || faceOk) && screenOk;
             if (ok !== ctl.ok) {
                 ctl.ok = ok;
                 if (opts.onChange) opts.onChange(ok);
@@ -256,6 +261,13 @@
         function stopFace() { if (faceDet) { faceDet.stop(); faceDet = null; } clearTimeout(faceTimer); }
         function faceUnavailable() {
             stopFace();
+            if (opts.strictFace) {
+                // An assigned interview does not start without the face check: say how to fix it.
+                faceOk = false; ctl.faceUnavailable = false;
+                setCheck('face', 'bad', 'The face check could not start in this browser. Use the latest Chrome or Edge on a laptop or desktop, allow the camera, then reload this page.');
+                update();
+                return;
+            }
             ctl.faceUnavailable = true;
             faceOk = true;
             setCheck('face', 'ok', 'Face check isn’t available in this browser');
@@ -265,7 +277,7 @@
             stopFace();
             faceOk = false; faceGood = 0; faceBad = 0; ctl.faceUnavailable = false;
             setCheck('face', 'wait', 'Loading the face check…');
-            faceTimer = setTimeout(faceUnavailable, 45000);
+            faceTimer = setTimeout(faceUnavailable, opts.strictFace ? 90000 : 45000);
             faceDet = global.IqFacePresence.create(video, { everyMs: 500, onCount: function (n) {
                 clearTimeout(faceTimer);
                 if (n === 1) {
@@ -310,12 +322,21 @@
 
         function stop(keepStream) {
             stopFace();
+            clearInterval(screenTimer);
             clearInterval(timer);
             cancelAnimationFrame(raf);
             if (audioCtx && audioCtx.close) { try { audioCtx.close(); } catch (e) {} }
             audioCtx = null;
             if (!keepStream && ownsStream && ctl.stream) ctl.stream.getTracks().forEach(function (t) { t.stop(); });
         }
+
+        function screenLook() {
+            var one = !global.screen.isExtended;
+            screenOk = one;
+            setCheck('screen', one ? 'ok' : 'bad', one ? 'One screen' : 'A second screen is connected. Disconnect it, or set your display to show on this screen only. This clears by itself.');
+            update();
+        }
+        if (needScreen) { screenLook(); screenTimer = setInterval(screenLook, 1000); }
 
         if (opts.stream) attach(opts.stream); else acquire();
         return ctl;
@@ -353,6 +374,8 @@
                 requireSpeech: o.requireSpeech !== false,
                 requireRecognition: !!o.requireRecognition,
                 requireFace: !!o.requireFace,
+                strictFace: !!o.strictFace,
+                requireSingleScreen: !!o.requireSingleScreen,
                 onChange: function (ok) {
                     go.disabled = !ok;
                     go.innerHTML = '<i class="fa-solid ' + (ok ? 'fa-play' : 'fa-lock') + '" aria-hidden="true"></i> ' + label;

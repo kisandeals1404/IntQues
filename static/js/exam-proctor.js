@@ -98,6 +98,14 @@
         scheduleNext();
     };
 
+    /** A photo right now (evidence of what was just flagged), at most one every 8 seconds. */
+    ExamProctor.prototype.snapNow = function () {
+        var now = Date.now();
+        if (this._stopped || now - (this._lastNow || 0) < 8000) return;
+        this._lastNow = now;
+        this._takeSnapshot();
+    };
+
     ExamProctor.prototype._takeSnapshot = function () {
         var video = this.videoEl;
         if (!video || video.readyState < 2) return;

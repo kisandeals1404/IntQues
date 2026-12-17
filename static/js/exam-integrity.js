@@ -26,6 +26,11 @@
 
     var LABELS = {
         'tab-switch':      'You switched tabs or windows.',
+        'window-blur':     'You left this window: another window or app was in front.',
+        'camera-lost':     'Your camera was turned off or disconnected.',
+        'mic-lost':        'Your microphone was turned off or disconnected.',
+        'second-screen':   'A second screen is connected. Use only this screen during the interview.',
+        'face-lost':       'Your face was not visible on the camera for more than 30 seconds.',
         'fullscreen-exit': 'You exited fullscreen mode.',
         'copy':            'Copying question content is not allowed.',
         'paste':           'Pasting content is not allowed.',
@@ -49,6 +54,7 @@
         this.attemptId      = opts.attemptId   || null;
         this.reportUrl      = opts.reportUrl   || '/api/proctor/violation';
         this.onServer       = opts.onServer    || null;   // called with the server's JSON answer to each report (interviews: strikes / terminated)
+        this.trackBlur = !!opts.trackBlur;                 // also count another window taking focus (side by side, second screen, Alt+Tab), and leaving the moment the page is hidden
         this.skipFullscreen = !!opts.skipFullscreen;       // screens that do not require fullscreen (a phone cannot) never count leaving it
         this.violationCount = 0;
         this.violationLog   = [];
@@ -155,14 +161,38 @@
             }
         });
 
+        // trackBlur: leaving counts at the moment it happens (not when the person comes back), whether the page was hidden
+        // (another tab, minimised) or only lost focus (another window beside it, a second screen, Alt+Tab). One strike per
+        // time away.
+        var away = false, blurTimer = null;
+        function leave(type) {
+            if (away || !self._armed || self.terminated) return;
+            away = true;
+            self.register(type);
+        }
+        function back() { away = false; clearTimeout(blurTimer); blurTimer = null; }
         this._on(document, 'visibilitychange', function () {
             if (document.hidden) {
+                if (self.trackBlur) { leave('tab-switch'); return; }
                 self._wasHidden = true;
+            } else if (self.trackBlur) {
+                back();
             } else if (self._wasHidden) {
                 self._wasHidden = false;
                 self.register('tab-switch');
             }
         });
+        if (this.trackBlur) {
+            this._on(global, 'blur', function () {
+                clearTimeout(blurTimer);
+                // A moment's grace: a click into the browser's own bar or a system popup is not "leaving".
+                blurTimer = setTimeout(function () {
+                    blurTimer = null;
+                    if (!document.hidden && !document.hasFocus()) leave('window-blur');
+                }, 1500);
+            });
+            this._on(global, 'focus', back);
+        }
 
         var fsHandler = function () {
             var inFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
