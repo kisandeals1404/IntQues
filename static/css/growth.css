@@ -1332,7 +1332,7 @@ a.iv-tl-dot:hover, a.iv-tl-dot:focus-visible { outline: 2.5px solid var(--primar
 .iv-zoom .ivz-notices .iv-status { justify-self: center; padding: 7px 14px; border-radius: 999px; background: rgba(8, 10, 15, 0.82); color: #e5e7eb; font-size: 0.88rem; }
 .iv-zoom .ivz-notices .iv-status:empty, .iv-zoom .ivz-notices [hidden] { display: none; }
 .iv-zoom .ivz-notices .iv-error { padding: 10px 14px; border-radius: 12px; background: rgba(127, 29, 29, 0.92); color: #fecaca; font-size: 0.9rem; }
-.iv-zoom .ivz-notices .iv-hear-hint { justify-self: center; padding: 8px 14px; border-radius: 999px; background: #cc4a00; color: #fff; font-size: 0.88rem; font-weight: 700; }
+.iv-zoom .ivz-notices .iv-hear-hint { justify-self: center; border: 0; cursor: pointer; font-size: 0 !important; width: 56px; height: 56px; padding: 0 !important; border-radius: 50% !important; display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; border-radius: 999px; background: #cc4a00; color: #fff; font-size: 0.88rem; font-weight: 700; }
 .iv-zoom .ivz-notices .iv-unsupported { padding: 14px 16px; border-radius: 14px; background: #1f232b; color: #e5e7eb; display: grid; gap: 6px; }
 /* The call bar: round icon buttons, centred. */
 .iv-zoom .ivz-controls { justify-content: center; gap: 16px; padding: 14px 16px calc(18px + env(safe-area-inset-bottom, 0px)); background: transparent; }
@@ -1356,16 +1356,20 @@ a.iv-tl-dot:hover, a.iv-tl-dot:focus-visible { outline: 2.5px solid var(--primar
     .iv-zoom .ivz-grid { position: relative; display: block; flex: 1 1 auto; height: 100%; min-height: 0; }
     .iv-zoom .ivz-tile--ai { position: absolute; inset: 0; border-radius: 0; }
     .iv-zoom .ivz-tile--self { position: absolute; z-index: 3; right: 12px; bottom: 12px; top: auto; width: 96px; height: 128px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, 0.75); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); }
-    .iv-zoom .ivz-tile--self .ivz-name, .iv-zoom .ivz-tile--self .ivz-voice { display: none; }
-    .iv-zoom .ivz-state .iv-stage-label { display: none; }
+    .iv-zoom .ivz-tile--self .ivz-name { display: none; }
+    .iv-zoom .ivz-state { top: calc(46px + env(safe-area-inset-top, 0px)); left: 12px; z-index: 4; }
     .iv-zoom .ivz-name .iv-stage-role { display: none; }
     .iv-zoom .ivz-controls { position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; padding-top: 28px; background: linear-gradient(0deg, rgba(0, 0, 0, 0.7), transparent); gap: 14px; }
     .iv-zoom .ivz-notices { bottom: calc(var(--ivz-btn) + 40px + env(safe-area-inset-bottom, 0px)); }
     .iv-zoom.iv-cc .ivz-caption { bottom: calc(var(--ivz-btn) + 40px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 820px) {
-    .iv-zoom .ivz-state { display: none; }
     .iv-zoom .ivz-tile--self { top: calc(52px + env(safe-area-inset-top, 0px)); bottom: auto; }
     .iv-zoom .ivz-ai-feed .iv-face { width: auto; height: 66%; max-width: none; flex: none; }
 }
 .iv-zoom .ivz-controls { border-top: 0; box-shadow: none; }
+
+/* Only the interviewer, you and the leave button. No captions, no status chatter (a problem with the mic or camera still says so). */
+.iv-zoom .ivz-caption, .iv-zoom #ivCC { display: none !important; }
+.iv-zoom:not(.iv-mic-needed) .ivz-notices .iv-status { display: none; }
+.iv-zoom .iv-hear-hint i { font-size: 1.4rem; }

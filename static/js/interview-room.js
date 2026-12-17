@@ -73,7 +73,7 @@
     // ── On-screen interviewer (sections/interviewer-avatar.ftl) ──────────────
     var stage = document.getElementById('ivStage');
     var stageLabel = stage.querySelector('.iv-stage-label');
-    var hearHint = document.getElementById('ivHearHint');
+    var hearHint = document.getElementById('ivReplay'); // shown only when the browser blocked the first reading
     var hearingTimer = null;
     if (cfg.nod) stage.classList.add('iv-nodcues');
     function setStage(state, label) {

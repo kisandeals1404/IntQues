@@ -3942,3 +3942,23 @@ html[data-theme="dark"][data-theme] body:not(.admin-body) .nav-more-menu {
 
 /* Organisation flashcards share the study page; notes and Smart Review ratings belong to the public catalog */
 .fc-org .fc-note-add, .fc-org .fc-note-view, .fc-org #fc-rate-row { display: none !important; }
+
+/* ── One button system. Every main action button (the pages each had their own: pill here, 12px there, 40 to 52 px tall,
+      13 to 16 px text) now shares one shape: 12px corners, 46 px tall on a computer and 48 px on a phone, bold 15 px text,
+      centred icon + label. Small buttons are 38/44 px, never less. Page CSS loads after this file, hence the doubled class names. ── */
+html body :is(.pr-btn, .jb-btn, .sp-btn, .game-btn, .asn-btn, .ac-sub-btn, .auth-btn-primary, .account-type-btn, .sr-submit, .an-next-btn, .rb-btn-save,
+              .btn-primary-custom, .btn-outline-custom, .of-btn-enroll):is(a, button, input) {
+    border-radius: 12px; min-height: 46px; font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-align: center; box-sizing: border-box;
+}
+html body :is(.jb-btn--sm, .pr-btn--sm, .asn-btn--sm, .of-btn-enroll, .rb-photo-btn, .rb-more-item):is(a, button) { min-height: 38px; font-size: 0.88rem; padding-left: 14px; padding-right: 14px; }
+html body .of-vt-btn { min-width: 40px; min-height: 40px; }
+html body .wt-link { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 767.98px) {
+    html body :is(.pr-btn, .jb-btn, .sp-btn, .game-btn, .asn-btn, .ac-sub-btn, .auth-btn-primary, .account-type-btn, .sr-submit, .an-next-btn, .rb-btn-save,
+                  .btn-primary-custom, .btn-outline-custom):is(a, button, input) { min-height: 48px; }
+    html body :is(.jb-btn--sm, .pr-btn--sm, .asn-btn--sm, .of-btn-enroll, .rb-photo-btn, .rb-more-item):is(a, button) { min-height: 44px; }
+    html body .iq-voice-btn { min-width: 44px; min-height: 44px; }
+}
+html body :is(.rb-photo-btn, .rb-more-item, .btn:not(.btn-close)):is(a, button) { border-radius: 12px; }
+html body :is(.rb-btn-save, .auth-btn-primary) { font-size: 0.95rem; font-weight: 700; }
