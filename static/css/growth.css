@@ -833,7 +833,7 @@ button.ivz-ctl:hover { background: rgba(255, 255, 255, 0.08); }
     .ivz-top-btn { width: 36px; height: 36px; }
     .ivz-body { padding: 8px; gap: 8px; grid-template-rows: auto auto; }
     .ivz-stage { gap: 8px; }
-    .ivz-grid { position: relative; display: block; flex: 0 0 auto; height: 34vh; height: 34dvh; min-height: 200px; }
+    .ivz-grid { position: relative; display: block; flex: 0 0 auto; height: 30vh; height: 30dvh; min-height: 190px; }
     .ivz-tile--ai { position: absolute; inset: 0; }
     .ivz-tile--self { position: absolute; right: 8px; top: 8px; z-index: 3; width: 88px; height: 118px; border-radius: 10px; border: 2px solid rgba(255, 255, 255, 0.7); }
     .ivz-tile--self .ivz-name { left: 4px; bottom: 4px; padding: 1px 6px; font-size: 0.75rem; }
@@ -843,6 +843,11 @@ button.ivz-ctl:hover { background: rgba(255, 255, 255, 0.08); }
     .ivz-caption { max-height: none; padding: 12px 14px; }
     .ivz-caption .iv-question { font-size: 1.05rem; }
     .ivz-panel { padding: 12px; }
+    /* The main action stays in view above the call controls however long the panel gets; the extras are trimmed to fit a phone. */
+    .ivz-panel-sub, .ivz-panel .iv-hint, .ivz-panel .ivz-heard { display: none; }
+    .ivz-clock { margin: 2px 0; padding: 0; gap: 4px; }
+    .ivz-clock-time { font-size: 1.8rem; }
+    .ivz-panel .ivz-send { position: sticky; bottom: 4px; z-index: 3; box-shadow: 0 0 0 6px #171a21; }
     .ivz-controls { padding-left: 8px; padding-right: 8px; gap: 6px; }
     .ivz-ctl-group { gap: 0; }
     .ivz-ctl { min-width: 58px; padding: 4px; font-size: 0.75rem; }
@@ -1294,6 +1299,16 @@ a.iv-tl-dot:hover, a.iv-tl-dot:focus-visible { outline: 2.5px solid var(--primar
 .ivz-panel .iv-status, .ivz-panel .iv-error, .ivz-panel .ivz-silence, .ivz-panel .ivz-wave, .ivz-panel .ivz-heard { flex: none; min-width: 0; order: 0; flex-basis: auto; }
 /* Voice-only interview: nothing of what was heard is shown; a quiet count shows the mic is working. */
 .iv-voice-only #ivAnswer { display: none; }
+/* The answer clock sits in the free space of the answer panel, between the listening bar and the Submit button. */
+.ivz-clock { margin: auto 0; display: grid; justify-items: center; gap: 8px; padding: 8px 4px; text-align: center; }
+.ivz-clock[hidden] { display: none; }
+.ivz-clock-time { font-size: 2.6rem; font-weight: 800; line-height: 1; color: #e5e7eb; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.ivz-clock-cap { min-height: 1.2em; font-size: 0.85rem; color: #9ca3af; }
+.ivz-clock-bar { width: min(220px, 80%); height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.ivz-clock-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: #22c55e; transition: width 0.4s linear, background 0.4s ease; }
+.ivz-clock.is-long .ivz-clock-time { color: #fbbf24; }
+.ivz-clock.is-long .ivz-clock-cap { color: #fbbf24; }
+.ivz-clock.is-long .ivz-clock-bar i { background: #f59e0b; }
 .ivz-heard { margin: 6px 2px 0; font-size: 0.82rem; font-weight: 600; color: #64748b; font-variant-numeric: tabular-nums; }
 .ivz-heard[hidden] { display: none; }
 .iv-unsupported { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 12px; background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; font-size: 0.92rem; line-height: 1.45; }
