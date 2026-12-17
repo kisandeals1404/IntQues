@@ -1,1 +1,196 @@
-!function(t){"use strict";var e={"tab-switch":"You switched tabs or windows.","fullscreen-exit":"You exited fullscreen mode.",copy:"Copying question content is not allowed.",paste:"Pasting content is not allowed.",cut:"Cutting content is not allowed.","context-menu":"Right-click is disabled during the exam.","devtools-key":"Developer tools shortcuts are disabled.",print:"Printing is disabled during the exam.","loud-audio":"Sustained loud audio was detected — talking or a second person nearby is not allowed.","camera-blocked":"Your camera was turned off or disconnected.","mic-blocked":"Your microphone was turned off or disconnected."},i={i:1,j:1,c:1};function n(t){t=t||{},this.maxViolations=t.maxViolations||3,this.onWarning=t.onWarning||function(){},this.onTerminate=t.onTerminate||function(){},this.attemptId=t.attemptId||null,this.reportUrl=t.reportUrl||"/api/proctor/violation",this.violationCount=0,this.violationLog=[],this.terminated=!1,this._active=!1,this._lastAt=0,this._wasHidden=!1,this._armed=!1!==t.armed,this.pending=[],this._handlers=[]}n.prototype._report=function(t){if(this.attemptId&&"function"==typeof fetch)try{fetch(this.reportUrl,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"attemptId="+encodeURIComponent(this.attemptId)+"&type="+encodeURIComponent(t)}).catch(function(){})}catch(t){}},n.prototype.arm=function(){this._armed=!0,this._lastAt=0},n.prototype.acknowledge=function(){this.pending=[]},n.prototype.register=function(t){if(this._active&&this._armed&&!this.terminated){var i=Date.now();if(!(i-this._lastAt<700)){this._lastAt=i,this.violationCount++,this.violationLog.push(t+"@"+i),this._report(t);var n=e[t]||"Suspicious activity detected.";this.violationCount>=this.maxViolations?(this.terminated=!0,this.onTerminate(t,n)):(this.pending.push(n),this.onWarning(t,n,this.violationCount,this.maxViolations,this.pending.slice()))}}},n.prototype.registerFatal=function(t){this._active&&this._armed&&!this.terminated&&(this.terminated=!0,this.violationCount++,this.violationLog.push(t+"@"+Date.now()),this._report(t),this.onTerminate(t,e[t]||"Suspicious activity detected."))},n.prototype._on=function(t,e,i,n){t.addEventListener(e,i,n),this._handlers.push([t,e,i,n])},n.prototype.start=function(){if(!this._active){this._active=!0;var e=this,n=!(!t.matchMedia||!t.matchMedia("(pointer: coarse)").matches);this._on(document,"contextmenu",function(t){t.preventDefault(),n||e.register("context-menu")}),this._on(document,"copy",function(t){t.preventDefault(),e.register("copy")}),this._on(document,"cut",function(t){t.preventDefault(),e.register("cut")}),this._on(document,"paste",function(t){t.preventDefault(),e.register("paste")}),this._on(document,"dragstart",function(t){t.preventDefault()}),this._on(document,"keydown",function(t){var n=t.key||"",o=n.toLowerCase(),s="F12"===n||(t.ctrlKey||t.metaKey)&&t.shiftKey&&i[o],a=(t.ctrlKey||t.metaKey)&&"u"===o,r=(t.ctrlKey||t.metaKey)&&"s"===o,c=(t.ctrlKey||t.metaKey)&&"p"===o;s||a||r?(t.preventDefault(),e.register("devtools-key")):c&&(t.preventDefault(),e.register("print"))}),this._on(document,"visibilitychange",function(){document.hidden?e._wasHidden=!0:e._wasHidden&&(e._wasHidden=!1,e.register("tab-switch"))});var o=function(){!(!document.fullscreenElement&&!document.webkitFullscreenElement)||e.register("fullscreen-exit")};this._on(document,"fullscreenchange",o),this._on(document,"webkitfullscreenchange",o)}},n.prototype.stop=function(){this._active=!1,this._handlers.forEach(function(t){t[0].removeEventListener(t[1],t[2],t[3])}),this._handlers=[]},n.prototype.getReport=function(){return{violationCount:this.violationCount,terminated:this.terminated,violationLog:this.violationLog}},t.ExamIntegrity=n}(window);
+/**
+ * Shared anti-fraud guard for timed exam / assignment pages.
+ * Blocks copy/paste/right-click and common devtools shortcuts, and detects
+ * tab-switching, fullscreen exit, and devtools being opened. Every detected
+ * event is a "violation" — after `maxViolations` the caller is told to
+ * terminate the attempt. Best-effort deterrent only: none of this can stop
+ * a determined user with a second device, but it raises the bar and gives
+ * something concrete to log server-side.
+ *
+ * Usage:
+ *   var guard = new ExamIntegrity({
+ *       maxViolations: 3,
+ *       attemptId: 'abc123',   // when set, each violation is also POSTed to the server
+ *                               // immediately (see reportUrl) so a page reload can't wipe
+ *                               // the accumulated count — see AssignmentService#recordViolation.
+ *       onWarning:   function (type, message, count, max) { ... },
+ *       onTerminate: function (type, message) { ... }
+ *   });
+ *   guard.start();
+ *   ...
+ *   guard.stop();           // call when the attempt ends (submit/navigate away)
+ *   guard.getReport();      // { violationCount, terminated, violationLog }
+ */
+(function (global) {
+    'use strict';
+
+    var LABELS = {
+        'tab-switch':      'You switched tabs or windows.',
+        'fullscreen-exit': 'You exited fullscreen mode.',
+        'copy':            'Copying question content is not allowed.',
+        'paste':           'Pasting content is not allowed.',
+        'cut':             'Cutting content is not allowed.',
+        'context-menu':    'Right-click is disabled during the exam.',
+        'devtools-key':    'Developer tools shortcuts are disabled.',
+        'print':           'Printing is disabled during the exam.',
+        'loud-audio':      'Sustained loud audio was detected — talking or a second person nearby is not allowed.',
+        'camera-blocked':  'Your camera was turned off or disconnected.',
+        'multiple-faces':  'More than one person was seen on your camera. Only you may be in the picture.',
+        'mic-blocked':     'Your microphone was turned off or disconnected.'
+    };
+
+    var DEVTOOLS_KEYS = { i: 1, j: 1, c: 1 };
+
+    function ExamIntegrity(opts) {
+        opts = opts || {};
+        this.maxViolations = opts.maxViolations || 3;
+        this.onWarning      = opts.onWarning   || function () {};
+        this.onTerminate    = opts.onTerminate || function () {};
+        this.attemptId      = opts.attemptId   || null;
+        this.reportUrl      = opts.reportUrl   || '/api/proctor/violation';
+        this.onServer       = opts.onServer    || null;   // called with the server's JSON answer to each report (interviews: strikes / terminated)
+        this.skipFullscreen = !!opts.skipFullscreen;       // screens that do not require fullscreen (a phone cannot) never count leaving it
+        this.violationCount = 0;
+        this.violationLog   = [];
+        this.terminated     = false;
+        this._active        = false;
+        this._lastAt        = 0;
+        this._wasHidden     = false;
+        // armed:false = listeners are on but nothing counts yet (the "Ready to Begin?" screen); arm() on Start.
+        this._armed         = opts.armed !== false;
+        this.pending        = [];   // warning texts the student has not dismissed yet: every counted violation is shown
+        this._handlers      = [];
+    }
+
+    /** Fire-and-forget POST — a failed/blocked report must never interrupt the exam, and the
+     *  client-side count/log above still work as a fallback for this session either way. */
+    ExamIntegrity.prototype._report = function (type) {
+        if (!this.attemptId || typeof fetch !== 'function') return;
+        try {
+            var self = this;
+            fetch(this.reportUrl, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'attemptId=' + encodeURIComponent(this.attemptId) + '&type=' + encodeURIComponent(type)
+            }).then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (d) { if (d && self.onServer) self.onServer(d, type); })
+              .catch(function () {});
+        } catch (e) { /* ignore — best-effort only */ }
+    };
+
+    /** Starts counting. Called when the student clicks Start / Resume; nothing before that is a violation. */
+    ExamIntegrity.prototype.arm = function () { this._armed = true; this._lastAt = 0; };
+    /** Stops counting without removing the listeners (a device check or a dialog is open: nothing then is a violation). */
+    ExamIntegrity.prototype.disarm = function () { this._armed = false; this._wasHidden = false; };
+    /** Reports an event that is not a strike (the face left the picture…): logged for the reviewer, never counted here. */
+    ExamIntegrity.prototype.note = function (type) { if (this._active && this._armed && !this.terminated) this._report(type); };
+    /** The student dismissed the warning: the next one starts a fresh list. */
+    ExamIntegrity.prototype.acknowledge = function () { this.pending = []; };
+
+    ExamIntegrity.prototype.register = function (type) {
+        if (!this._active || !this._armed || this.terminated) return;
+        var now = Date.now();
+        if (now - this._lastAt < 700) return; // debounce rapid-fire duplicate events
+        this._lastAt = now;
+
+        this.violationCount++;
+        this.violationLog.push(type + '@' + now);
+        this._report(type);
+
+        var message = LABELS[type] || 'Suspicious activity detected.';
+        if (this.violationCount >= this.maxViolations) {
+            this.terminated = true;
+            this.onTerminate(type, message);
+        } else {
+            this.pending.push(message);
+            this.onWarning(type, message, this.violationCount, this.maxViolations, this.pending.slice());
+        }
+    };
+
+    /** Skips the warning budget entirely — for events serious enough (camera/mic lost while
+     *  mandatory) that a single occurrence should end the attempt, not count toward maxViolations. */
+    ExamIntegrity.prototype.registerFatal = function (type) {
+        if (!this._active || !this._armed || this.terminated) return;
+        this.terminated = true;
+        this.violationCount++;
+        this.violationLog.push(type + '@' + Date.now());
+        this._report(type);
+        this.onTerminate(type, LABELS[type] || 'Suspicious activity detected.');
+    };
+
+    ExamIntegrity.prototype._on = function (target, evt, fn, capture) {
+        target.addEventListener(evt, fn, capture);
+        this._handlers.push([target, evt, fn, capture]);
+    };
+
+    ExamIntegrity.prototype.start = function () {
+        if (this._active) return;
+        this._active = true;
+        var self = this;
+
+        // On touch devices a long-press (the normal way to select text / scroll-hold) raises 'contextmenu'
+        // — that is not a right-click, so it is blocked but never counted as a violation.
+        var isTouch = !!(global.matchMedia && global.matchMedia('(pointer: coarse)').matches);
+        this._on(document, 'contextmenu', function (e) { e.preventDefault(); if (!isTouch) self.register('context-menu'); });
+        this._on(document, 'copy',  function (e) { e.preventDefault(); self.register('copy'); });
+        this._on(document, 'cut',   function (e) { e.preventDefault(); self.register('cut'); });
+        this._on(document, 'paste', function (e) { e.preventDefault(); self.register('paste'); });
+        this._on(document, 'dragstart', function (e) { e.preventDefault(); });
+
+        this._on(document, 'keydown', function (e) {
+            var k = e.key || '';
+            var lower = k.toLowerCase();
+            var isDevtoolsCombo = k === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && DEVTOOLS_KEYS[lower]);
+            var isViewSource    = (e.ctrlKey || e.metaKey) && lower === 'u';
+            var isSave          = (e.ctrlKey || e.metaKey) && lower === 's';
+            var isPrint         = (e.ctrlKey || e.metaKey) && lower === 'p';
+
+            if (isDevtoolsCombo || isViewSource || isSave) {
+                e.preventDefault();
+                self.register('devtools-key');
+            } else if (isPrint) {
+                e.preventDefault();
+                self.register('print');
+            }
+        });
+
+        this._on(document, 'visibilitychange', function () {
+            if (document.hidden) {
+                self._wasHidden = true;
+            } else if (self._wasHidden) {
+                self._wasHidden = false;
+                self.register('tab-switch');
+            }
+        });
+
+        var fsHandler = function () {
+            var inFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+            if (!inFs) self.register('fullscreen-exit');
+        };
+        if (!this.skipFullscreen) {
+            this._on(document, 'fullscreenchange', fsHandler);
+            this._on(document, 'webkitfullscreenchange', fsHandler);
+        }
+
+        // No window-size (outer vs inner) "dev tools open" heuristic: Chrome side panels, browser zoom and vertical tabs
+        // all change that gap, so it flagged honest students. Only the explicit shortcuts above (F12, Ctrl+Shift+I/J/C,
+        // Ctrl+U) count; they are blocked and counted when pressed.
+    };
+
+    ExamIntegrity.prototype.stop = function () {
+        this._active = false;
+        this._handlers.forEach(function (h) { h[0].removeEventListener(h[1], h[2], h[3]); });
+        this._handlers = [];
+    };
+
+    ExamIntegrity.prototype.getReport = function () {
+        return {
+            violationCount: this.violationCount,
+            terminated:     this.terminated,
+            violationLog:   this.violationLog
+        };
+    };
+
+    global.ExamIntegrity = ExamIntegrity;
+})(window);

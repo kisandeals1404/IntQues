@@ -1,1 +1,221 @@
-!function(){"use strict";var t=window.CT_PLAY;if(t){var e="/api/contests/"+encodeURIComponent(t.id),n=t.maxViolations||5,i=["A","B","C","D"],o=function(t){return document.getElementById(t)},a=o("ctGate"),r=o("ctExam"),c=o("ctDone"),s=o("ctStartBtn"),u=o("ctGateMsg"),l=null,d=0,f={},m=0,h=!1,v=!1,w=null,g=null,p=null;s.addEventListener("click",function(){s.disabled=!0,u.textContent="Starting…",function(){var t=document.documentElement;try{(t.requestFullscreen||t.webkitRequestFullscreen||function(){}).call(t)}catch(t){}}(),y(e+"/start").then(C).catch(function(e){s.disabled=!1,u.textContent=e.message,401===e.status&&(location.href="/login?next="+encodeURIComponent("/contests/"+t.id))})});var b=!1;o("ctPrev").addEventListener("click",function(){d>0&&(d--,S())}),o("ctNext").addEventListener("click",function(){d<l.questions.length-1?(d++,S()):I()}),o("ctSubmitTop").addEventListener("click",I);var x=0}function y(t,e){return fetch(t,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(e||{})}).then(function(t){return t.json().catch(function(){return{}}).then(function(e){if(!t.ok){var n=new Error(e.error||"Something went wrong.");throw n.status=t.status,n}return e})})}function C(t){var i;l=t,f=Object.assign({},t.answers||{}),m=Date.now()+1e3*t.remainingSeconds,a.hidden=!0,r.hidden=!1,(i=o("ctDots")).innerHTML="",l.questions.forEach(function(t,e){var n=document.createElement("button");n.type="button",n.className="ct-dot",n.textContent=String(e+1),n.setAttribute("aria-label","Question "+(e+1)),n.addEventListener("click",function(){d=e,S()}),i.appendChild(n)}),S(),k(),g=setInterval(k,500),setInterval(function(){v&&T()},15e3),window.addEventListener("beforeunload",E),window.ExamIntegrity&&(w=new window.ExamIntegrity({maxViolations:n,attemptId:t.entryId,reportUrl:e+"/violation",onWarning:function(t,e,n,i,o){var a=(o&&o.length?o.join(" "):e)+" ("+n+"/"+i+"). Repeated leaving submits your contest automatically.";window.IqToast?window.IqToast.show(a,"error",{duration:7e3}):alert(a)},onTerminate:function(){L(!0,"violations")}})).start()}function E(t){h||(v&&T(),t.preventDefault(),t.returnValue="")}function S(){var t=l.questions,e=t[d],n=t.length,a=Object.keys(f).filter(function(e){return t.some(function(t){return t.id===e})}).length;o("ctCounter").textContent="Question "+(d+1)+" of "+n,o("ctQNum").textContent=(e.topic?e.topic+" · ":"")+a+" of "+n+" answered",o("ctQText").textContent=e.question,o("ctProgress").style.width=Math.round(a/n*100)+"%";var r=o("ctOpts");r.innerHTML="",e.options.forEach(function(t,n){var o=document.createElement("button");o.type="button",o.className="ct-opt"+(f[e.id]===t.key?" is-picked":""),o.setAttribute("role","radio"),o.setAttribute("aria-checked",f[e.id]===t.key?"true":"false");var a=document.createElement("span");a.className="ct-opt-key",a.textContent=i[n];var c=document.createElement("span");c.textContent=t.text,o.appendChild(a),o.appendChild(c),o.addEventListener("click",function(){!function(t,e){if(h)return;f[t]=e,v=!0,S(),clearTimeout(p),p=setTimeout(T,800)}(e.id,t.key)}),r.appendChild(o)}),o("ctPrev").disabled=0===d,o("ctNext").innerHTML=d===n-1?'Submit <i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>':'Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>',Array.prototype.forEach.call(o("ctDots").children,function(e,n){e.classList.toggle("is-done",!!f[t[n].id]),e.classList.toggle("is-current",n===d)})}function T(){b||h||!v||(b=!0,v=!1,o("ctSave").textContent="Saving…",y(e+"/autosave",{answers:f}).then(function(){o("ctSave").textContent="All answers saved"}).catch(function(t){v=!0,o("ctSave").textContent=409===t.status?t.message:"Not saved yet — check your connection. We'll keep trying."}).then(function(){b=!1}))}function k(){var t=Math.max(0,m-Date.now()),e=Math.ceil(t/1e3),n=o("ctTimer");n.textContent=Math.floor(e/60)+":"+("0"+e%60).slice(-2),n.classList.toggle("is-low",e<=60),t<=0&&L(!0,"time")}function I(){var t=l.questions,e=t.length-t.filter(function(t){return!!f[t.id]}).length,n=(e>0?e+" question"+(1===e?" is":"s are")+" unanswered. ":"")+"You can’t change your answers afterwards.";window.IntQuesConfirm?IntQuesConfirm.show({title:"Submit your answers?",body:n,confirmText:"Submit",cancelText:"Keep going"}).then(function(t){t&&L(!1,null)}):confirm("Submit your answers? "+n)&&L(!1,null)}function L(t,n){h||(h=!0,clearInterval(g),w&&w.stop(),o("ctNext").disabled=!0,o("ctSubmitTop").disabled=!0,o("ctSave").textContent="Submitting…",y(e+"/submit",{answers:f}).then(function(){window.removeEventListener("beforeunload",E);try{document.fullscreenElement&&document.exitFullscreen()}catch(t){}r.hidden=!0,c.hidden=!1,"time"===n&&(o("ctDoneTitle").textContent="Time's up — submitted!"),"violations"===n&&(o("ctDoneTitle").textContent="Submitted after repeated leaving")}).catch(function(e){if(409===e.status&&/already/i.test(e.message)){window.removeEventListener("beforeunload",E);try{document.fullscreenElement&&document.exitFullscreen()}catch(t){}return r.hidden=!0,void(c.hidden=!1)}if(t&&x<4)return x++,h=!1,void setTimeout(function(){L(!0,n)},3e3);h=!1,o("ctNext").disabled=!1,o("ctSubmitTop").disabled=!1,o("ctSave").textContent=e.message+" Your answers are saved — try Submit again.",m>Date.now()&&(clearInterval(g),g=setInterval(k,500),w&&w.start())}))}}();
+/* Taking a contest: the server starts the clock and sends the questions (no answer key); answers
+   autosave as you go; time-up or repeated leaving submits automatically. */
+(function () {
+    'use strict';
+    var cfg = window.CT_PLAY;
+    if (!cfg) return;
+    var base = '/api/contests/' + encodeURIComponent(cfg.id);
+    var MAX_VIOLATIONS = cfg.maxViolations || 5; // admin-set on /admin/limits
+    var LETTERS = ['A', 'B', 'C', 'D'];
+
+    var $ = function (id) { return document.getElementById(id); };
+    var gate = $('ctGate'), exam = $('ctExam'), done = $('ctDone');
+    var startBtn = $('ctStartBtn'), gateMsg = $('ctGateMsg');
+
+    var session = null, idx = 0, answers = {}, deadline = 0, finished = false, dirty = false, guard = null, timer = null, saveTimer = null;
+
+    function post(url, body) {
+        return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
+            .then(function (r) {
+                return r.json().catch(function () { return {}; }).then(function (d) {
+                    if (!r.ok) { var e = new Error(d.error || 'Something went wrong.'); e.status = r.status; throw e; }
+                    return d;
+                });
+            });
+    }
+
+    function enterFullscreen() {
+        var el = document.documentElement;
+        try { (el.requestFullscreen || el.webkitRequestFullscreen || function () {}).call(el); } catch (e) { /* best effort */ }
+    }
+
+    startBtn.addEventListener('click', function () {
+        startBtn.disabled = true;
+        gateMsg.textContent = 'Starting…';
+        enterFullscreen();
+        post(base + '/start').then(begin).catch(function (err) {
+            startBtn.disabled = false;
+            gateMsg.textContent = err.message;
+            if (err.status === 401) location.href = '/login?next=' + encodeURIComponent('/contests/' + cfg.id);
+        });
+    });
+
+    function begin(s) {
+        session = s;
+        answers = Object.assign({}, s.answers || {});
+        deadline = Date.now() + s.remainingSeconds * 1000;
+        gate.hidden = true;
+        exam.hidden = false;
+        buildDots();
+        render();
+        tickTimer();
+        timer = setInterval(tickTimer, 500);
+        setInterval(function () { if (dirty) save(); }, 15000);
+        window.addEventListener('beforeunload', warnLeave);
+        if (window.ExamIntegrity) {
+            guard = new window.ExamIntegrity({
+                maxViolations: MAX_VIOLATIONS,
+                attemptId: s.entryId,
+                reportUrl: base + '/violation',
+                onWarning: function (type, message, count, max, all) {
+                    var m = (all && all.length ? all.join(' ') : message) + ' (' + count + '/' + max + '). Repeated leaving submits your contest automatically.';
+                    if (window.IqToast) window.IqToast.show(m, 'error', { duration: 7000 }); else alert(m);
+                },
+                onTerminate: function () { submit(true, 'violations'); }
+            });
+            guard.start();
+        }
+    }
+
+    function warnLeave(e) {
+        if (finished) return;
+        if (dirty) save();
+        e.preventDefault();
+        e.returnValue = '';
+    }
+
+    function buildDots() {
+        var wrap = $('ctDots');
+        wrap.innerHTML = '';
+        session.questions.forEach(function (q, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'ct-dot';
+            b.textContent = String(i + 1);
+            b.setAttribute('aria-label', 'Question ' + (i + 1));
+            b.addEventListener('click', function () { idx = i; render(); });
+            wrap.appendChild(b);
+        });
+    }
+
+    function render() {
+        var qs = session.questions, q = qs[idx], total = qs.length;
+        var answered = Object.keys(answers).filter(function (k) { return qs.some(function (x) { return x.id === k; }); }).length;
+        $('ctCounter').textContent = 'Question ' + (idx + 1) + ' of ' + total;
+        $('ctQNum').textContent = (q.topic ? q.topic + ' · ' : '') + answered + ' of ' + total + ' answered';
+        $('ctQText').textContent = q.question;
+        $('ctProgress').style.width = Math.round(answered / total * 100) + '%';
+        var opts = $('ctOpts');
+        opts.innerHTML = '';
+        q.options.forEach(function (o, pos) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'ct-opt' + (answers[q.id] === o.key ? ' is-picked' : '');
+            b.setAttribute('role', 'radio');
+            b.setAttribute('aria-checked', answers[q.id] === o.key ? 'true' : 'false');
+            var k = document.createElement('span');
+            k.className = 'ct-opt-key';
+            k.textContent = LETTERS[pos];
+            var t = document.createElement('span');
+            t.textContent = o.text;
+            b.appendChild(k);
+            b.appendChild(t);
+            b.addEventListener('click', function () { pick(q.id, o.key); });
+            opts.appendChild(b);
+        });
+        $('ctPrev').disabled = idx === 0;
+        $('ctNext').innerHTML = idx === total - 1
+            ? 'Submit <i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>'
+            : 'Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>';
+        Array.prototype.forEach.call($('ctDots').children, function (d, i) {
+            d.classList.toggle('is-done', !!answers[qs[i].id]);
+            d.classList.toggle('is-current', i === idx);
+        });
+    }
+
+    function pick(qid, key) {
+        if (finished) return;
+        answers[qid] = key;
+        dirty = true;
+        render();
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(save, 800);
+    }
+
+    var saving = false;
+    function save() {
+        if (saving || finished || !dirty) return;
+        saving = true;
+        dirty = false;
+        $('ctSave').textContent = 'Saving…';
+        post(base + '/autosave', { answers: answers })
+            .then(function () { $('ctSave').textContent = 'All answers saved'; })
+            .catch(function (err) {
+                dirty = true;
+                $('ctSave').textContent = err.status === 409 ? err.message : 'Not saved yet — check your connection. We\'ll keep trying.';
+            })
+            .then(function () { saving = false; });
+    }
+
+    function tickTimer() {
+        var left = Math.max(0, deadline - Date.now());
+        var s = Math.ceil(left / 1000);
+        var el = $('ctTimer');
+        el.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+        el.classList.toggle('is-low', s <= 60);
+        if (left <= 0) submit(true, 'time');
+    }
+
+    $('ctPrev').addEventListener('click', function () { if (idx > 0) { idx--; render(); } });
+    $('ctNext').addEventListener('click', function () {
+        if (idx < session.questions.length - 1) { idx++; render(); } else confirmSubmit();
+    });
+    $('ctSubmitTop').addEventListener('click', confirmSubmit);
+
+    function confirmSubmit() {
+        var qs = session.questions, total = qs.length;
+        // Count only this paper's questions: saved answers can carry ids that aren't on it.
+        var left = total - qs.filter(function (q) { return !!answers[q.id]; }).length;
+        var body = (left > 0 ? left + ' question' + (left === 1 ? ' is' : 's are') + ' unanswered. ' : '') + 'You can\u2019t change your answers afterwards.';
+        if (!window.IntQuesConfirm) { if (confirm('Submit your answers? ' + body)) submit(false, null); return; }
+        IntQuesConfirm.show({ title: 'Submit your answers?', body: body, confirmText: 'Submit', cancelText: 'Keep going' })
+            .then(function (ok) { if (ok) submit(false, null); });
+    }
+
+    var submitTries = 0;
+    function submit(auto, reason) {
+        if (finished) return;
+        finished = true;
+        clearInterval(timer);
+        if (guard) guard.stop();
+        $('ctNext').disabled = true;
+        $('ctSubmitTop').disabled = true;
+        $('ctSave').textContent = 'Submitting…';
+        post(base + '/submit', { answers: answers }).then(function () {
+            window.removeEventListener('beforeunload', warnLeave);
+            try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { /* ignore */ }
+            exam.hidden = true;
+            done.hidden = false;
+            if (reason === 'time') $('ctDoneTitle').textContent = "Time's up — submitted!";
+            if (reason === 'violations') $('ctDoneTitle').textContent = 'Submitted after repeated leaving';
+        }).catch(function (err) {
+            if (err.status === 409 && /already/i.test(err.message)) {
+                // Already in (a retry after a lost reply): leaving still asked "changes you made may not be
+                // saved?" and the page stayed in fullscreen.
+                window.removeEventListener('beforeunload', warnLeave);
+                try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { /* ignore */ }
+                exam.hidden = true;
+                done.hidden = false;
+                return;
+            }
+            if (auto && submitTries < 4) {
+                submitTries++;
+                finished = false;
+                setTimeout(function () { submit(true, reason); }, 3000);
+                return;
+            }
+            finished = false;
+            $('ctNext').disabled = false;
+            $('ctSubmitTop').disabled = false;
+            $('ctSave').textContent = err.message + ' Your answers are saved — try Submit again.';
+            // The contest is still running: restart the clock (so time-up still submits) and the
+            // leave-the-page guard, both stopped when this submit began. Not once time is already
+            // up, or the ticker would re-post every half second.
+            if (deadline > Date.now()) {
+                clearInterval(timer);
+                timer = setInterval(tickTimer, 500);
+                if (guard) guard.start();
+            }
+        });
+    }
+})();

@@ -1,1 +1,41 @@
-!function(){"use strict";var e=["#ff6a00","#ff3d81","#7c3aed","#16a34a","#facc15","#0ea5e9"],t=!(!window.matchMedia||!window.matchMedia("(prefers-reduced-motion: reduce)").matches);window.IQCelebrate=function(a,n){if(!t&&a){var o=a.getBoundingClientRect();if(o.width||o.height){var d=document.createElement("div");d.className="qplay-confetti",d.setAttribute("aria-hidden","true"),d.style.left=o.left+o.width/2+"px",d.style.top=o.top+o.height/2+"px";for(var r=0;r<n;r++){var i=document.createElement("i"),s=2*Math.PI*r/n+.5*(Math.random()-.5),c=60+Math.random()*(n>20?150:80);i.style.setProperty("--dx",Math.round(Math.cos(s)*c)+"px"),i.style.setProperty("--dy",Math.round(Math.sin(s)*c-30)+"px"),i.style.setProperty("--rot",Math.round(540*Math.random()-270)+"deg"),i.style.background=e[r%e.length],i.style.animationDelay=Math.round(90*Math.random())+"ms",r%3==0&&(i.style.borderRadius="50%"),d.appendChild(i)}document.body.appendChild(d),setTimeout(function(){d.remove()},1400)}}},window.IQPracticeHeadline=function(e){return e>=80?"Excellent work!":e>=60?"Nicely done!":e>=40?"Good effort. Keep going!":"Every miss is a lesson"}}();
+/* A short confetti burst from an element — streak milestones and a strong finish in practice
+ * (quiz-play.ftl, my-course-quiz-play.ftl). Styles: ux-overrides.css (.qplay-confetti).
+ * Does nothing when the visitor prefers reduced motion. Usage: IQCelebrate(element, pieces). */
+(function () {
+    'use strict';
+    var COLORS = ['#ff6a00', '#ff3d81', '#7c3aed', '#16a34a', '#facc15', '#0ea5e9'];
+    var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    window.IQCelebrate = function (origin, count) {
+        if (reduced || !origin) return;
+        var r = origin.getBoundingClientRect();
+        if (!r.width && !r.height) return;
+        var layer = document.createElement('div');
+        layer.className = 'qplay-confetti';
+        layer.setAttribute('aria-hidden', 'true');
+        layer.style.left = (r.left + r.width / 2) + 'px';
+        layer.style.top = (r.top + r.height / 2) + 'px';
+        for (var i = 0; i < count; i++) {
+            var bit = document.createElement('i');
+            var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+            var reach = 60 + Math.random() * (count > 20 ? 150 : 80);
+            bit.style.setProperty('--dx', Math.round(Math.cos(angle) * reach) + 'px');
+            bit.style.setProperty('--dy', Math.round(Math.sin(angle) * reach - 30) + 'px');
+            bit.style.setProperty('--rot', Math.round(Math.random() * 540 - 270) + 'deg');
+            bit.style.background = COLORS[i % COLORS.length];
+            bit.style.animationDelay = Math.round(Math.random() * 90) + 'ms';
+            if (i % 3 === 0) bit.style.borderRadius = '50%';
+            layer.appendChild(bit);
+        }
+        document.body.appendChild(layer);
+        setTimeout(function () { layer.remove(); }, 1400);
+    };
+
+    /** The practice summary headline for a score out of 100 (same wording on every practice page). */
+    window.IQPracticeHeadline = function (score) {
+        return score >= 80 ? 'Excellent work!'
+            : score >= 60 ? 'Nicely done!'
+            : score >= 40 ? 'Good effort. Keep going!'
+            : 'Every miss is a lesson';
+    };
+})();

@@ -1,1 +1,241 @@
-!function(){"use strict";var e,t,n,a,i,r,o,s,l,d,u,c,h,p,v,y,x,m,f,q,b,w,g,C,L=!(!window.matchMedia||!window.matchMedia("(prefers-reduced-motion: reduce)").matches),k=["Nailed it!","Spot on!","Brilliant!","You got it!","Well done!","Sharp!"],M=["So close!","Not quite!","Almost there!","Good try!","Oops, not this one"],A=["Now you know it. It will stick next time.","Every miss makes the next one easier.","Read the why below, then keep going."],S=["Keep the run going.","Next one is waiting.","On to the next."];function T(e,t){var n=(t||"").length;return e?Math.min(8e3,Math.max(2600,1500+25*n)):Math.min(15e3,Math.max(7e3,3e3+60*n))}function P(e,t,n){return e?t>=10?"Legendary! 🏆 "+t+" in a row":t>=5?"Unstoppable! ⚡ "+t+" in a row":t>=3?"On fire! 🔥 "+t+" in a row":2===t?"Double! 2 in a row":k[n%k.length]:M[n%M.length]}var X=null,N=null,E=!1;function G(e,t,n){var a=document.createElement(e);return t&&(a.className=t),n&&n.appendChild(a),a}function D(e,t){var n=G("div","qrs-row "+e);G("span","qrs-key",n).setAttribute("aria-hidden","true");var a=G("div","qrs-row-body",n);return G("span","qrs-row-label",a).textContent=t,G("span","qrs-row-val",a),G("i","qrs-row-mark fa-solid "+("qrs-row--right"===e?"fa-check":"fa-xmark"),n).setAttribute("aria-hidden","true"),n}function O(){if(!u){(c=G("div","qrs-backdrop",document.body)).hidden=!0,(u=G("section","qrs",document.body)).hidden=!0,u.setAttribute("role","dialog"),u.setAttribute("aria-modal","false"),u.setAttribute("aria-labelledby","qrs-title");var L=G("div","qrs-head",u);(h=G("span","qrs-icon",L)).setAttribute("aria-hidden","true");var k=G("div","qrs-words",L);(p=G("h2","qrs-title",k)).id="qrs-title",v=G("p","qrs-sub",k),e=G("div","qrs-xp",u);var M=G("div","qrs-xp-row",e);t=G("span","qrs-xp-gain",M),n=G("span","qrs-xp-combo",M),a=G("span","qrs-xp-note",M);var A=G("div","qrs-level",e);i=G("span","qrs-level-label",A);var S=G("div","qrs-level-bar",A);S.setAttribute("role","progressbar"),r=G("span","",S),o=G("span","qrs-level-next",A),s=G("div","qrs-goal",e);var T=G("div","qrs-goal-head",s);G("span","qrs-goal-label",T).innerHTML='<i class="fa-solid fa-bullseye" aria-hidden="true"></i> Today’s goal',l=G("span","qrs-goal-text",T);var P=G("div","qrs-goal-bar",s);P.setAttribute("role","progressbar"),d=G("span","",P);var O=G("div","qrs-rows",u);y=D("qrs-row--yours","Your answer"),O.appendChild(y),x=D("qrs-row--right","Correct answer"),O.appendChild(x),m=G("div","qrs-expl",u),G("span","qrs-expl-label",m).innerHTML='<i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Why',f=G("p","qrs-expl-text",m);var R=G("div","qrs-foot",u);(C=G("button","qrs-stay",R)).type="button",C.textContent="Review",(q=G("button","qrs-next",R)).type="button",(w=G("span","qrs-next-fill",q)).setAttribute("aria-hidden","true"),b=G("span","qrs-next-label",q),(g=G("p","qrs-paused")).hidden=!0,u.insertBefore(g,R),g.textContent="Paused. Tap Continue when you are ready.",q.addEventListener("click",function(){if(E){var e=N;Y(),e&&e.onNext&&e.onNext()}}),C.addEventListener("click",function(){if(E){var e=N;Y(),e&&e.onStay&&e.onStay()}}),c.addEventListener("click",function(){C.click()}),u.addEventListener("pointerdown",function(e){q.contains(e.target)||C.contains(e.target)||function(){if(!X)return;clearTimeout(X),X=null,w.style.animationPlayState="paused",w.classList.add("is-paused"),g.hidden=!1}()}),document.addEventListener("keydown",function(e){E&&"Escape"===e.key&&(e.preventDefault(),C.click())})}}function R(e,t,n){t?(e.hidden=!1,e.querySelector(".qrs-key").textContent=t,e.querySelector(".qrs-row-val").textContent=n||""):e.hidden=!0}function Y(){clearTimeout(X),X=null,u&&E&&(E=!1,c.classList.remove("is-open"),u.classList.remove("is-open"),setTimeout(function(){E||(u.hidden=!0,c.hidden=!0)},L?0:260))}window.IQResultSheet={show:function(C){O(),clearTimeout(X),X=null,N=C;var k=Math.abs(C.seed||0);u.className="qrs "+(C.correct?"qrs--correct":"qrs--wrong"),u.classList.remove("qrs--levelup","qrs--goal"),h.innerHTML='<i class="fa-solid '+(C.correct?"fa-check":"fa-xmark")+'"></i>',p.textContent=P(C.correct,C.run||0,k),v.textContent=C.correct?S[k%S.length]:A[k%A.length],R(y,C.correct?null:C.yours&&C.yours.key,C.yours&&C.yours.text),R(x,C.right&&C.right.key,C.right&&C.right.text),f.textContent=C.explanation||"",function(u){if(u&&"number"==typeof u.total){e.hidden=!1;var c=u.earned||0;t.hidden=c<=0,n.hidden=!(c>0&&u.multiplier>1),n.textContent="combo ×"+u.multiplier,a.hidden=c>0,a.textContent="Already counted today";var h=Math.max(1,u.nextLevelAt-u.levelStart),p=Math.min(100,Math.max(0,(u.total-u.levelStart)/h*100)),v=u.levelUp?0:Math.min(100,Math.max(0,(u.total-c-u.levelStart)/h*100));if(i.textContent="Level "+u.level,o.textContent=u.nextLevelAt-u.total+" XP to level "+(u.level+1),"number"==typeof u.dailyGoal&&u.dailyGoal>0){s.hidden=!1;var y=u.todayXp||0;l.textContent=y>=u.dailyGoal?y+" XP · done ✓":y+" / "+u.dailyGoal+" XP",s.classList.toggle("is-done",y>=u.dailyGoal),d.parentNode.setAttribute("aria-label","Today: "+y+" of "+u.dailyGoal+" XP");var x=Math.min(100,y/u.dailyGoal*100),m=Math.min(100,Math.max(0,(y-c)/u.dailyGoal*100));d.style.transition="none",d.style.width=(L?x:m)+"%",L||setTimeout(function(){d.style.transition="width .8s cubic-bezier(.2,.8,.2,1)",d.style.width=x+"%"},220)}else s.hidden=!0;if(r.parentNode.setAttribute("aria-label","Level "+u.level+": "+(u.total-u.levelStart)+" of "+h+" XP"),r.style.transition="none",r.style.width=(L?p:v)+"%",c>0&&!L){var f=null;t.textContent="+0 XP";var q=function(e){null===f&&(f=e);var n=Math.min(1,(e-f)/650);t.textContent="+"+Math.round(c*(1-Math.pow(1-n,3)))+" XP",n<1&&requestAnimationFrame(q)};requestAnimationFrame(q),setTimeout(function(){r.style.transition="width .8s cubic-bezier(.2,.8,.2,1)",r.style.width=p+"%"},120)}else t.textContent="+"+c+" XP",r.style.width=p+"%"}else e.hidden=!0}(C.xp),C.xp&&C.xp.levelUp?(p.textContent="Level up! You reached level "+C.xp.level+" 🎉",v.textContent="Your practice is paying off.",u.classList.add("qrs--levelup")):C.xp&&C.xp.goalReached&&(p.textContent="Daily goal reached! 🎯",v.textContent=C.xp.todayXp+" XP today. Come back tomorrow to keep it going.",u.classList.add("qrs--goal")),m.hidden=!C.explanation,b.textContent=C.isLast?"See results":"Continue",g.hidden=!0,w.classList.remove("is-paused"),w.style.animation="none",c.hidden=!1,u.hidden=!1,u.offsetWidth,c.classList.add("is-open"),u.classList.add("is-open"),E=!0,u.scrollTop=0;try{q.focus({preventScroll:!0})}catch(e){}if(C.autoAdvance){var M=T(C.correct,C.explanation);L||(w.style.animation="",w.style.animationDuration=M+"ms",w.style.animationPlayState="running"),X=setTimeout(function(){X=null,E&&q.click()},M)}},hide:Y,isOpen:function(){return E},iconEl:function(){return h},headline:P,countdownMs:T}}();
+/* Practice answer popup: after each answer a sheet slides up from the bottom with a lively headline
+ * ("Nailed it!", "On fire! 3 in a row", "So close!"), the learner's answer and the right one, the
+ * explanation, and a Continue button that fills up as a countdown and then moves on by itself.
+ * Tapping the sheet pauses the countdown; "Review" closes it to look at the question again.
+ * Used by quiz-play.ftl and my-course-quiz-play.ftl. Styles: ux-overrides.css (.qrs-*).
+ * Everything from the server is set with textContent. Usage: IQResultSheet.show({...}). */
+(function () {
+    'use strict';
+    var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var CORRECT = ['Nailed it!', 'Spot on!', 'Brilliant!', 'You got it!', 'Well done!', 'Sharp!'];
+    var WRONG = ['So close!', 'Not quite!', 'Almost there!', 'Good try!', 'Oops, not this one'];
+    var WRONG_SUB = ['Now you know it. It will stick next time.', 'Every miss makes the next one easier.', 'Read the why below, then keep going.'];
+    var CORRECT_SUB = ['Keep the run going.', 'Next one is waiting.', 'On to the next.'];
+    var MS_CORRECT = 2600, MS_WRONG = 7000;
+
+    /** Countdown length: longer explanations get more reading time (same rule as the app's ResultSheet).
+     *  Wrong: 7 s, growing about 1 s per 16 characters, up to 15 s. Right: 2.6 s, gently, up to 8 s. */
+    function countdownMs(correct, explanation) {
+        var len = (explanation || '').length;
+        return correct
+            ? Math.min(8000, Math.max(MS_CORRECT, 1500 + len * 25))
+            : Math.min(15000, Math.max(MS_WRONG, 3000 + len * 60));
+    }
+
+    /** Headline for an answer: streak milestones first, otherwise a varied cheer or a gentle miss. */
+    function headline(correct, run, seed) {
+        if (correct) {
+            if (run >= 10) return 'Legendary! 🏆 ' + run + ' in a row';
+            if (run >= 5) return 'Unstoppable! ⚡ ' + run + ' in a row';
+            if (run >= 3) return 'On fire! 🔥 ' + run + ' in a row';
+            if (run === 2) return 'Double! 2 in a row';
+            return CORRECT[seed % CORRECT.length];
+        }
+        return WRONG[seed % WRONG.length];
+    }
+
+    var xpBox, xpGain, xpCombo, xpNote, lvlLabel, lvlBar, lvlNext, goalBox, goalText, goalBar;
+    var root, backdrop, icon, title, sub, rowYours, rowRight, explWrap, expl, btnNext, btnNextLabel, fill, paused, btnStay;
+    var timer = null, opts = null, open = false;
+
+    function el(tag, cls, parent) { var e = document.createElement(tag); if (cls) e.className = cls; if (parent) parent.appendChild(e); return e; }
+
+    function row(cls, label) {
+        var r = el('div', 'qrs-row ' + cls);
+        var key = el('span', 'qrs-key', r); key.setAttribute('aria-hidden', 'true');
+        var body = el('div', 'qrs-row-body', r);
+        el('span', 'qrs-row-label', body).textContent = label;
+        el('span', 'qrs-row-val', body);
+        var mark = el('i', 'qrs-row-mark fa-solid ' + (cls === 'qrs-row--right' ? 'fa-check' : 'fa-xmark'), r);
+        mark.setAttribute('aria-hidden', 'true');
+        return r;
+    }
+
+    function build() {
+        if (root) return;
+        backdrop = el('div', 'qrs-backdrop', document.body);
+        backdrop.hidden = true;
+        root = el('section', 'qrs', document.body);
+        root.hidden = true;
+        root.setAttribute('role', 'dialog');
+        root.setAttribute('aria-modal', 'false');
+        root.setAttribute('aria-labelledby', 'qrs-title');
+        var head = el('div', 'qrs-head', root);
+        icon = el('span', 'qrs-icon', head); icon.setAttribute('aria-hidden', 'true');
+        var words = el('div', 'qrs-words', head);
+        title = el('h2', 'qrs-title', words); title.id = 'qrs-title';
+        sub = el('p', 'qrs-sub', words);
+        // XP for this answer and the level bar (filled from what the server returned).
+        xpBox = el('div', 'qrs-xp', root);
+        var gainRow = el('div', 'qrs-xp-row', xpBox);
+        xpGain = el('span', 'qrs-xp-gain', gainRow);
+        xpCombo = el('span', 'qrs-xp-combo', gainRow);
+        xpNote = el('span', 'qrs-xp-note', gainRow);
+        var lvl = el('div', 'qrs-level', xpBox);
+        lvlLabel = el('span', 'qrs-level-label', lvl);
+        var track = el('div', 'qrs-level-bar', lvl);
+        track.setAttribute('role', 'progressbar');
+        lvlBar = el('span', '', track);
+        lvlNext = el('span', 'qrs-level-next', lvl);
+        // Today's goal: XP earned today against the daily goal.
+        goalBox = el('div', 'qrs-goal', xpBox);
+        var goalHead = el('div', 'qrs-goal-head', goalBox);
+        el('span', 'qrs-goal-label', goalHead).innerHTML = '<i class="fa-solid fa-bullseye" aria-hidden="true"></i> Today’s goal';
+        goalText = el('span', 'qrs-goal-text', goalHead);
+        var goalTrack = el('div', 'qrs-goal-bar', goalBox);
+        goalTrack.setAttribute('role', 'progressbar');
+        goalBar = el('span', '', goalTrack);
+        var rows = el('div', 'qrs-rows', root);
+        rowYours = row('qrs-row--yours', 'Your answer'); rows.appendChild(rowYours);
+        rowRight = row('qrs-row--right', 'Correct answer'); rows.appendChild(rowRight);
+        explWrap = el('div', 'qrs-expl', root);
+        el('span', 'qrs-expl-label', explWrap).innerHTML = '<i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Why';
+        expl = el('p', 'qrs-expl-text', explWrap);
+        var foot = el('div', 'qrs-foot', root);
+        btnStay = el('button', 'qrs-stay', foot); btnStay.type = 'button'; btnStay.textContent = 'Review';
+        btnNext = el('button', 'qrs-next', foot); btnNext.type = 'button';
+        fill = el('span', 'qrs-next-fill', btnNext); fill.setAttribute('aria-hidden', 'true');
+        btnNextLabel = el('span', 'qrs-next-label', btnNext);
+        // Above the buttons, so the full-screen phone layout keeps Continue pinned at the bottom.
+        paused = el('p', 'qrs-paused'); paused.hidden = true;
+        root.insertBefore(paused, foot);
+        paused.textContent = 'Paused. Tap Continue when you are ready.';
+
+        // Only while open: the sheet stays on screen for its 260ms slide-out, and a second tap on Continue
+        // in that window called onNext again and skipped the next question.
+        btnNext.addEventListener('click', function () { if (!open) return; var o = opts; hide(); if (o && o.onNext) o.onNext(); });
+        btnStay.addEventListener('click', function () { if (!open) return; var o = opts; hide(); if (o && o.onStay) o.onStay(); });
+        backdrop.addEventListener('click', function () { btnStay.click(); });
+        // Any tap on the sheet itself (reading the explanation, scrolling) pauses the countdown.
+        root.addEventListener('pointerdown', function (e) { if (!btnNext.contains(e.target) && !btnStay.contains(e.target)) pause(); });
+        document.addEventListener('keydown', function (e) {
+            if (!open) return;
+            if (e.key === 'Escape') { e.preventDefault(); btnStay.click(); }
+        });
+    }
+
+    function fillRow(r, key, text) {
+        if (!key) { r.hidden = true; return; }
+        r.hidden = false;
+        r.querySelector('.qrs-key').textContent = key;
+        r.querySelector('.qrs-row-val').textContent = text || '';
+    }
+
+    /** XP: "+20 XP" counting up, "combo x2", and the level bar sliding from where it was. */
+    function showXp(x) {
+        if (!x || typeof x.total !== 'number') { xpBox.hidden = true; return; }
+        xpBox.hidden = false;
+        var earned = x.earned || 0;
+        xpGain.hidden = earned <= 0;
+        xpCombo.hidden = !(earned > 0 && x.multiplier > 1);
+        xpCombo.textContent = 'combo ×' + x.multiplier;
+        xpNote.hidden = earned > 0;
+        xpNote.textContent = 'Already counted today';
+        var span = Math.max(1, x.nextLevelAt - x.levelStart);
+        var nowPct = Math.min(100, Math.max(0, (x.total - x.levelStart) / span * 100));
+        var wasPct = x.levelUp ? 0 : Math.min(100, Math.max(0, (x.total - earned - x.levelStart) / span * 100));
+        lvlLabel.textContent = 'Level ' + x.level;
+        lvlNext.textContent = (x.nextLevelAt - x.total) + ' XP to level ' + (x.level + 1);
+        if (typeof x.dailyGoal === 'number' && x.dailyGoal > 0) {
+            goalBox.hidden = false;
+            var today = x.todayXp || 0;
+            goalText.textContent = today >= x.dailyGoal ? today + ' XP · done ✓' : today + ' / ' + x.dailyGoal + ' XP';
+            goalBox.classList.toggle('is-done', today >= x.dailyGoal);
+            var gTrack = goalBar.parentNode;
+            gTrack.setAttribute('aria-label', 'Today: ' + today + ' of ' + x.dailyGoal + ' XP');
+            var gNow = Math.min(100, today / x.dailyGoal * 100);
+            var gWas = Math.min(100, Math.max(0, (today - earned) / x.dailyGoal * 100));
+            goalBar.style.transition = 'none';
+            goalBar.style.width = (reduced ? gNow : gWas) + '%';
+            if (!reduced) setTimeout(function () { goalBar.style.transition = 'width .8s cubic-bezier(.2,.8,.2,1)'; goalBar.style.width = gNow + '%'; }, 220);
+        } else {
+            goalBox.hidden = true;
+        }
+        var track = lvlBar.parentNode;
+        track.setAttribute('aria-label', 'Level ' + x.level + ': ' + (x.total - x.levelStart) + ' of ' + span + ' XP');
+        lvlBar.style.transition = 'none';
+        lvlBar.style.width = (reduced ? nowPct : wasPct) + '%';
+        if (earned > 0 && !reduced) {
+            var start = null, dur = 650;
+            xpGain.textContent = '+0 XP';
+            var step = function (ts) {
+                if (start === null) start = ts;
+                var t = Math.min(1, (ts - start) / dur);
+                xpGain.textContent = '+' + Math.round(earned * (1 - Math.pow(1 - t, 3))) + ' XP';
+                if (t < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+            setTimeout(function () { lvlBar.style.transition = 'width .8s cubic-bezier(.2,.8,.2,1)'; lvlBar.style.width = nowPct + '%'; }, 120);
+        } else {
+            xpGain.textContent = '+' + earned + ' XP';
+            lvlBar.style.width = nowPct + '%';
+        }
+    }
+
+    function pause() {
+        if (!timer) return;
+        clearTimeout(timer); timer = null;
+        fill.style.animationPlayState = 'paused';
+        fill.classList.add('is-paused');
+        paused.hidden = false;
+    }
+
+    /** o: { correct, run, seed, yours: {key, text}, right: {key, text}, explanation, isLast, autoAdvance, onNext, onStay } */
+    function show(o) {
+        build();
+        clearTimeout(timer); timer = null;
+        opts = o;
+        var seed = Math.abs(o.seed || 0);
+        root.className = 'qrs ' + (o.correct ? 'qrs--correct' : 'qrs--wrong');
+        root.classList.remove('qrs--levelup', 'qrs--goal');
+        icon.innerHTML = '<i class="fa-solid ' + (o.correct ? 'fa-check' : 'fa-xmark') + '"></i>';
+        title.textContent = headline(o.correct, o.run || 0, seed);
+        sub.textContent = o.correct ? CORRECT_SUB[seed % CORRECT_SUB.length] : WRONG_SUB[seed % WRONG_SUB.length];
+        fillRow(rowYours, o.correct ? null : o.yours && o.yours.key, o.yours && o.yours.text);
+        fillRow(rowRight, o.right && o.right.key, o.right && o.right.text);
+        expl.textContent = o.explanation || '';
+        showXp(o.xp);
+        if (o.xp && o.xp.levelUp) {
+            title.textContent = 'Level up! You reached level ' + o.xp.level + ' 🎉';
+            sub.textContent = 'Your practice is paying off.';
+            root.classList.add('qrs--levelup');
+        } else if (o.xp && o.xp.goalReached) {
+            title.textContent = 'Daily goal reached! 🎯';
+            sub.textContent = o.xp.todayXp + ' XP today. Come back tomorrow to keep it going.';
+            root.classList.add('qrs--goal');
+        }
+        explWrap.hidden = !o.explanation;
+        btnNextLabel.textContent = o.isLast ? 'See results' : 'Continue';
+        paused.hidden = true;
+        fill.classList.remove('is-paused');
+        fill.style.animation = 'none';
+        backdrop.hidden = false; root.hidden = false;
+        void root.offsetWidth; // reflow so the slide-in transition runs
+        backdrop.classList.add('is-open'); root.classList.add('is-open');
+        open = true;
+        root.scrollTop = 0;
+        try { btnNext.focus({ preventScroll: true }); } catch (e) { /* old browsers */ }
+        if (o.autoAdvance) {
+            var ms = countdownMs(o.correct, o.explanation);
+            if (!reduced) { fill.style.animation = ''; fill.style.animationDuration = ms + 'ms'; fill.style.animationPlayState = 'running'; }
+            timer = setTimeout(function () { timer = null; if (open) btnNext.click(); }, ms);
+        }
+    }
+
+    function hide() {
+        clearTimeout(timer); timer = null;
+        if (!root || !open) return;
+        open = false;
+        backdrop.classList.remove('is-open'); root.classList.remove('is-open');
+        setTimeout(function () { if (!open) { root.hidden = true; backdrop.hidden = true; } }, reduced ? 0 : 260);
+    }
+
+    window.IQResultSheet = {
+        show: show,
+        hide: hide,
+        isOpen: function () { return open; },
+        iconEl: function () { return icon; },
+        headline: headline,
+        countdownMs: countdownMs
+    };
+})();

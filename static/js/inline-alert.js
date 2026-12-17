@@ -1,1 +1,37 @@
-window.InlineAlert={show:function(e,r,t){if(e){var a=e.querySelector(".admin-alert");a&&a.remove();var n=document.createElement("div");n.className="admin-alert admin-alert-"+("error"===t?"error":"success"),n.setAttribute("role","alert");var o="error"===t?"fa-circle-exclamation":"fa-circle-check",i=document.createElement("i");i.className="fa-solid "+o,i.setAttribute("aria-hidden","true");var c=document.createElement("span");c.textContent=" "+r,n.appendChild(i),n.appendChild(c),e.prepend(n),n.scrollIntoView({behavior:"smooth",block:"nearest"}),"error"!==t&&setTimeout(function(){n.parentNode&&n.remove()},4e3)}}};
+/**
+ * Lightweight inline success/error banner for AJAX form flows — same visual language as the
+ * server-rendered .admin-alert-success/.admin-alert-error flash messages (admin-courses.css),
+ * just shown/hidden without a page reload/redirect round-trip.
+ *
+ * Usage: InlineAlert.show(containerEl, 'Saved.', 'success')
+ */
+(function (global) {
+    function show(containerEl, message, type) {
+        if (!containerEl) return;
+        var existing = containerEl.querySelector('.admin-alert');
+        if (existing) existing.remove();
+
+        var div = document.createElement('div');
+        div.className = 'admin-alert admin-alert-' + (type === 'error' ? 'error' : 'success');
+        div.setAttribute('role', 'alert');
+        var icon = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check';
+        var iconEl = document.createElement('i');
+        iconEl.className = 'fa-solid ' + icon;
+        iconEl.setAttribute('aria-hidden', 'true');
+        var textEl = document.createElement('span');
+        textEl.textContent = ' ' + message;
+        div.appendChild(iconEl);
+        div.appendChild(textEl);
+
+        containerEl.prepend(div);
+        div.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        if (type !== 'error') {
+            setTimeout(function () {
+                if (div.parentNode) div.remove();
+            }, 4000);
+        }
+    }
+
+    global.InlineAlert = { show: show };
+})(window);

@@ -1,1 +1,1117 @@
-!function(){"use strict";var e=document.querySelector(".iv-room");if(e){var t=e.dataset.id,n=new Date(e.dataset.endsAt).getTime(),i=parseInt(e.dataset.serverNow,10)-Date.now()||0,a=document.getElementById("ivQuestion"),o=document.getElementById("ivTopic"),r=document.getElementById("ivCount"),s=document.getElementById("ivAnswer"),c=document.getElementById("ivMic"),l=document.getElementById("ivSend"),u=l.innerHTML,d=!1,f=document.getElementById("ivEnd"),m=document.getElementById("ivClose"),h=document.getElementById("ivStatus"),v=document.getElementById("ivError"),p=document.querySelector("#ivTimer span"),g=!1,y=!1,w=!1,S=!1,E=e.dataset.back||"/interviews",k="/assignments"===E,I=e.dataset,b="STRICT"===I.ivMode,x={};try{var C=document.getElementById("ivLangPack");C&&(x=JSON.parse(C.textContent)||{})}catch(e){x={}}var L=x.text||{},M=x.patterns||{},T=x.speechLocale||"en-IN",B=T.toLowerCase().split("-")[0],q={lobby:"false"!==I.lobby,breath:Math.max(0,parseInt(I.breath,10)||0),nod:"false"!==I.nod,autoSend:"false"!==I.autosend,silenceMs:1e3*Math.max(2,Math.min(15,parseInt(I.silence,10)||5)),lowBwAuto:"false"!==I.lowbwAuto,first:"true"===I.first,eye:"false"!==I.eye,cancelBar:"false"!==I.cancelbar,cancelMs:1e3*Math.max(1,Math.min(6,parseInt(I.cancelbarS,10)||3)),thinkMs:1e3*Math.max(5,Math.min(30,parseInt(I.thinkS,10)||12)),moreTimeMs:1e3*Math.max(8,Math.min(60,parseInt(I.moretimeS,10)||15)),skipOfferMs:1e3*Math.max(8,Math.min(60,parseInt(I.skipofferS,10)||20))},D=Date.now(),A=0,F=document.getElementById("ivStage"),R=F.querySelector(".iv-stage-label"),Y=document.getElementById("ivHearHint"),P=null;q.nod&&F.classList.add("iv-nodcues");var O=document.getElementById("ivWave"),z=[.55,.85,1,.8,.5],N=bt(O&&O.querySelector(".ivz-wave-bars"),36),j=bt(document.getElementById("ivSelfWave"),z.length),H=[],Q=null,U=0,W=!1,V=Math.max(0,Math.round((n-ht())/1e3));setInterval(Mt,1e3),Mt();var _=/natural|neural|online|enhanced|premium|siri|google/i,G=/neerja|heera|swara|kajal|veena|lekha|aditi|raveena|aria|jenny|sonia|libby|natasha|clara|emma|ava|samantha|karen|moira|tessa|serena|zira|female|google uk english female|google us english/i,J=/prabhat|ravi|rishi|hemant|madhur|guy|ryan|davis|david|mark|daniel|george|james|male|thomas|fred|alex\b/i,K=null,$=F.dataset||{},X=($.voiceGender||"F").toUpperCase(),Z=($.voiceAccents||"en-in").split(","),ee=parseInt($.voiceSlot||"0",10)||0,te=.97*(parseFloat($.voicePitch||"1.02")||1.02),ne=.93*(parseFloat($.voiceRate||"0.98")||.98);"speechSynthesis"in window&&(Tt(),window.speechSynthesis.addEventListener&&window.speechSynthesis.addEventListener("voiceschanged",Tt));var ie=F.querySelector(".iv-face-mouth-open")?F.querySelectorAll(".iv-face-mouth-open"):[],ae=F.querySelector(".iv-face-lip-low"),oe=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,re=F.querySelector(".iv-photo-talk"),se=0,ce=0;window.addEventListener("pagehide",qt),document.getElementById("ivReplay").addEventListener("click",function(){It(!1),Bt(a.textContent,{question:!0})});var le,ue=null,de=vt("repeat"),fe=0,me=0,he=0,ve=!1,pe=document.getElementById("ivLight"),ge=wt("iq-iv-light");At("1"===ge||"0"!==ge&&(q.lowBwAuto&&!!((le=navigator.connection||navigator.mozConnection||navigator.webkitConnection)&&(le.saveData||/^(slow-2g|2g|3g)$/.test(le.effectiveType||""))||navigator.deviceMemory&&navigator.deviceMemory<=2||navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2))),pe&&pe.addEventListener("click",function(){At(!ve),St("iq-iv-light",ve?"1":"0")});var ye=window.SpeechRecognition||window.webkitSpeechRecognition,we=null,Se=!1,Ee="",ke=c.querySelector(".ivz-ctl-label")||c.querySelector("span");if(ye){(we=new ye).lang=T,we.continuous=!0,we.interimResults=!0,we.onresult=function(e){for(var t,n="",i="",o=e.resultIndex;o<e.results.length;o++)e.results[o].isFinal?n+=e.results[o][0].transcript:i+=e.results[o][0].transcript;if(A=Date.now(),D=Date.now(),Te=!1,n&&!Ee&&((t=(n||"").toLowerCase().replace(/[.,?!;:]/g," ").replace(/\s+/g," ").trim())&&t.split(" ").length<=6&&pt(de,t)))return s.value="",Nt(),h.textContent="Repeating the question…",void Bt(a.textContent,{resume:!0,question:!0});n&&(Ee=(Ee+" "+n).trim()),s.value=(Ee+" "+i).trim(),clearTimeout(Xe),Xe=setTimeout(Zt,600),F.classList.add("is-hearing"),clearTimeout(P),P=setTimeout(function(){F.classList.remove("is-hearing")},900)};var Ie=0;we.onerror=function(t){var n=t&&t.error||"unknown";if("no-speech"!==n&&"aborted"!==n){var i=null;if("not-allowed"===n||"service-not-allowed"===n)i="The microphone is blocked. Allow it in your browser’s address bar, then tap Speak.";else{if(Se&&Ie<2)return Ie++,void setTimeout(function(){if(Se)try{we.start()}catch(e){}},700);i="audio-capture"===n?"No microphone was found. Check that it is connected and chosen in your browser, then tap Speak.":"network"===n?"Voice input needs an internet connection. Check it, then tap Speak.":"language-not-supported"===n||"phrases-not-supported"===n?"This browser can’t recognise speech here. Try Google Chrome.":"Voice input stopped ("+n+"). Tap Speak to try again."}Rt(),Le=!0,Ot(),c.hidden=!1,e.classList.add("iv-mic-needed"),h.textContent=i}},we.addEventListener("result",function(){Ie=0}),we.onend=function(){if(Se)try{we.start()}catch(e){Rt()}}}else{c.hidden=!0,e.classList.add("iv-unsupported-on");var be=document.getElementById("ivUnsupported");be&&(be.hidden=!1),h.textContent=""}c.addEventListener("click",function(){Se?Rt():Ft()});var xe=document.getElementById("ivAuto"),Ce=document.getElementById("ivSilence"),Le=(document.getElementById("ivSilenceFill"),document.getElementById("ivSilenceText"),!1),Me=!0,Te=!1,Be=document.getElementById("ivHeard"),qe=-1,De=document.getElementById("ivClock"),Ae=document.getElementById("ivClockTime"),Fe=document.getElementById("ivClockCap"),Re=document.getElementById("ivClockFill"),Ye=0;ye&&Ot(),Yt(),Ce&&Ce.addEventListener("click",function(){Te=!0,Nt(),h.textContent=gt("sendCancelled")||""});var Pe=vt("think"),Oe="",ze=vt("finish"),Ne=vt("skip"),je=gt("skipAnswer");setInterval(function(){if(Pt(),Me&&ye&&Se&&!g&&!y&&!Te&&!F.classList.contains("needs-tap")&&"speaking"!==F.dataset.state&&jt(s.value)>=1){var e,t=(e=s.value,pt(Pe,e.trim())?Math.max(q.thinkMs,q.silenceMs):q.silenceMs),n=Date.now()-D,i=t-n;if(n<900||Date.now()-A<800)Nt();else{var a=s.value.trim();if(n>=1200&&je&&pt(Ne,a))return s.value=je,Ee=je,void Jt();if(!(n>=1200&&pt(ze,a)))return pt(Pe,a)&&Oe!==a&&n>1500&&gt("thinkAck",b)?(Oe=a,Nt(),void Bt(gt("thinkAck",b),{resume:!0,onDone:function(){D=Date.now()}})):i<=0?(Nt(),void Jt()):void(q.cancelBar&&!pt(Pe,a)?function(e){var t=(gt("sendingIn")||"Submitting in {n}s · tap to cancel").replace("{n}",e);d||(d=!0,l.classList.add("is-counting"),l.innerHTML='<i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> <span></span>'),l.lastChild.textContent=t}(Math.max(1,Math.ceil(i/1e3))):Nt());Jt()}}else Nt()},150);var He=0,Qe=0,Ue=0,We=0;s.addEventListener("paste",function(e){var t=e.clipboardData||window.clipboardData?(e.clipboardData||window.clipboardData).getData("text"):"";He+=(t||"").length,e.preventDefault(),Vt("Pasting isn’t allowed in an interview. Say your answer"+(s.readOnly?".":" or type it."))}),s.addEventListener("drop",function(e){e.preventDefault(),Vt("Dropping text in isn’t allowed in an interview.")}),s.addEventListener("cut",function(e){e.preventDefault()}),s.addEventListener("beforeinput",function(e){"insertFromPaste"!==e.inputType&&"insertFromDrop"!==e.inputType&&"insertFromYank"!==e.inputType&&"insertReplacementText"!==e.inputType||(e.preventDefault(),Vt("Pasting isn’t allowed in an interview."))}),document.addEventListener("visibilitychange",function(){"hidden"===document.visibilityState?_t():Gt()}),window.addEventListener("blur",_t),window.addEventListener("focus",Gt);var Ve=0,_e=Math.floor(6*Math.random()),Ge=0,Je=0,Ke=null;try{var $e=localStorage.getItem(Xt());$e&&!s.value&&(s.value=$e,h.textContent="Your unsent answer was restored.")}catch(e){}var Xe=null;s.addEventListener("input",function(){D=Date.now(),A=Date.now(),Nt(),clearTimeout(Xe),Xe=setTimeout(Zt,400)}),l.addEventListener("click",function(){if(d)return Te=!0,zt(),void(h.textContent=gt("sendCancelled")||"");Jt()}),f.addEventListener("click",en),m&&m.addEventListener("click",en);var Ze=document.getElementById("ivFull"),et=document.documentElement,tt=!(!document.fullscreenEnabled||!et.requestFullscreen);Ze&&tt&&(Ze.hidden=!1,Ze.addEventListener("click",function(){if(tn()){var e=document.exitFullscreen();e&&e.catch&&e.catch(function(){})}else nn()}),document.addEventListener("fullscreenchange",function(){if(Ze){var e=tn();Ze.setAttribute("aria-label",e?"Exit full screen":"Full screen"),Ze.title=e?"Exit full screen":"Full screen",Ze.innerHTML='<i class="fa-solid '+(e?"fa-compress":"fa-expand")+'" aria-hidden="true"></i>'}})),s.addEventListener("keydown",function(e){"Enter"===e.key&&(e.ctrlKey||e.metaKey)&&Jt()});var nt=document.getElementById("ivSelf"),it=nt&&nt.querySelector("video"),at=!1,ot=!1,rt=!1,st=e.dataset.proctorAttempt||null,ct=null,lt=document.getElementById("ivCamState");an(!1);var ut=null,dt=!1,ft=document.getElementById("ivEye"),mt=document.getElementById("ivEyeLabel");ft&&q.eye&&window.IqEyeContact&&"object"==typeof WebAssembly&&(ft.hidden=!1,dt="1"===wt("iq-iv-eye"),ft.addEventListener("click",function(){if(ut)return ut.stop(),ut=null,dt=!1,St("iq-iv-eye","0"),void on("Eye contact coach",!1,!1);dt=!0,St("iq-iv-eye","1"),rn()})),cn("Your interviewer is ready. Check that your camera and microphone are on, then continue — the first question will be read aloud.").then(function(i){if(!1!==i){var o=new Date(e.dataset.startedAt).getTime(),r=q.first&&(!o||ht()-o<12e4),s=Promise.resolve();q.first&&r&&q.lobby&&(s=s.then(Ht)),q.first&&r&&q.breath>0&&(s=s.then(function(){return e=Math.min(q.breath,30),new Promise(function(t){var n=document.getElementById("ivBreath"),i=document.getElementById("ivBreathLabel"),a=document.getElementById("ivBreathLeft"),o=document.getElementById("ivBreathSkip");if(n){var r,s=Date.now(),c=!1;n.hidden=!1,u(),r=setInterval(u,250),o.focus(),o.addEventListener("click",l,{once:!0})}else t();function l(){c||(c=!0,clearInterval(r),n.hidden=!0,t())}function u(){var t=(Date.now()-s)/1e3,n=Math.ceil(e-t);n<=0?l():(i.textContent=Math.floor(t/4)%2==0?"Breathe in":"Breathe out",a.textContent=n+"s")}});var e})),s.then(function(){if(q.first)return fetch("/api/interviews/"+t+"/begin",{method:"POST",credentials:"same-origin"}).then(function(e){return e.ok?e.json():null}).then(function(e){e&&e.endsAt&&(n=new Date(e.endsAt).getTime())}).catch(function(){})}).then(function(){setTimeout(function(){var e=function(){Bt(a.textContent,{question:!0})};q.first&&"speechSynthesis"in window&&gt("greeting",b)?Bt(gt("greeting",b),{onDone:function(){setTimeout(e,500)}}):e()},300)})}})}function ht(){return Date.now()+i}function vt(e){try{return M[e]?new RegExp(M[e],"i"):null}catch(e){return null}}function pt(e,t){return!!e&&e.test(t)}function gt(e,t){var n=t&&L[e+"Strict"]?L[e+"Strict"]:L[e];return"string"==typeof n?n:""}function yt(e,t){var n=t&&L[e+"Strict"]?L[e+"Strict"]:L[e];return Array.isArray(n)?n:[]}function wt(e){try{return localStorage.getItem(e)}catch(e){return null}}function St(e,t){try{localStorage.setItem(e,t)}catch(e){}}function Et(e,t){F.dataset.state=e,R.textContent=t}function kt(){Se?Et("listening","Listening…"):Et("idle",y?"Scoring…":"Your turn")}function It(t){F.classList.toggle("needs-tap",t),e.classList.toggle("needs-tap",t),Y.hidden=!t}function bt(e,t){var n=[];if(!e)return n;for(var i=0;i<t;i++){var a=document.createElement("i");e.appendChild(a),n.push(a)}return n}function xt(){if(Q){cancelAnimationFrame(Q.raf);try{Q.ctx.close()}catch(e){}Q=null,H=[],Lt(0)}}function Ct(e){if(Q&&(Q.raf=requestAnimationFrame(Ct),!(e-Q.last<50))){Q.last=e,Q.analyser.getFloatTimeDomainData(Q.buf);for(var t=0,n=0;n<Q.buf.length;n++)t+=Q.buf[n]*Q.buf[n];var i=20*Math.log10(Math.sqrt(t/Q.buf.length)+1e-8);Lt(Math.min(1,Math.max(0,(i+55)/38)))}}function Lt(e){if(H.push(e),H.length>36&&H.shift(),F.classList.toggle("is-voice",e>.2),Se&&e>.2&&(U+=50),function(e){if(!q.nod||!Se||ve)return;var t=Date.now();if(e)return(!me||t-me>700)&&(fe=0),fe+=50,void(me=t);fe>=800&&t-me>700&&t-he>3500&&(fe=0,he=t,F.classList.remove("is-nod"),F.offsetWidth,F.classList.add("is-nod"),setTimeout(function(){F.classList.remove("is-nod")},900))}(e>.2),O&&!O.hidden&&!ve)for(var t=0;t<36;t++){var n=H[H.length-36+t]||0;N[t].style.transform="scaleY("+(.08+.92*n).toFixed(3)+")"}for(var i=0;i<j.length;i++)j[i].style.transform="scaleY("+Math.max(.15,e*z[i]).toFixed(3)+")"}function Mt(){var e=Math.max(0,Math.round((n-ht())/1e3));p.textContent=Math.floor(e/60)+":"+String(e%60).padStart(2,"0"),document.getElementById("ivTimer").classList.toggle("iv-timer--low",e<=60),e<=120&&e>100&&!W&&gt("twoMinutes",b)&&!y&&!g&&!S&&V>=360&&"speaking"!==F.dataset.state&&!F.classList.contains("needs-tap")&&(W=!0,Bt(gt("twoMinutes",b),{resume:!0})),0!==e||y||g||S||(S=!0,s.value.trim()?Jt():$t())}function Tt(){if("speechSynthesis"in window){var e=[];window.speechSynthesis.getVoices().forEach(function(t){var n=function(e){var t=(e.lang||"").toLowerCase().replace("_","-"),n=e.name||"";if(0!==t.indexOf(B))return-1;var i=0;if("en"===B){var a=Z.indexOf(t);a>=0?i+=Math.max(2,6-2*a):"en-in"!==t&&"en-gb"!==t&&"en-us"!==t&&"en-au"!==t||(i+=1)}else t===T.toLowerCase().replace("_","-")&&(i+=3);_.test(n)&&(i+=8);var o=G.test(n),r=J.test(n);return"F"===X?(o&&(i+=5),r&&(i-=6)):(r&&(i+=5),o&&(i-=6)),!1===e.localService&&(i+=1),i}(t);n>=0&&e.push({v:t,s:n})}),e.sort(function(e,t){return t.s-e.s});var t=e.length?e[0].s:0,n=e.filter(function(e){return e.s>=t-4}),i=n[Math.min(ee,Math.max(0,n.length-1))]||e[0];i&&(K=i.v)}}function Bt(t,n){if(n=n||{},!("speechSynthesis"in window)||!t)return kt(),void(n.question&&Dt());window.speechSynthesis.cancel();var i=!!n.resume&&Se;Se&&Rt();var a=++ce,o=!1,r=!1;function s(){if(!r){if(r=!0,F.classList.remove("is-lipsync"),kt(),n.onDone)try{n.onDone()}catch(e){}var t=!!n.question&&Me&&!!ye;!i&&!t||y||g||Se||Ft(),n.question&&Dt(),n.question&&setTimeout(function(){Se||g||y||!ye||e.classList.add("iv-mic-needed")},1500)}}var c=function(e){return(e.match(/[^.!?]+[.!?]*\s*/g)||[e]).map(function(e){return e.trim()}).filter(Boolean)}(t);F.classList.remove("is-lipsync"),c.forEach(function(e,t){var n=new SpeechSynthesisUtterance(e);n.lang=K?K.lang:T,K&&(n.voice=K),n.rate=ne,n.pitch=te,0===t&&(n.onstart=function(){a===ce&&(o=!0,It(!1),Et("speaking","Speaking…"))}),n.onboundary=function(t){a!==ce||t.name&&"word"!==t.name||function(e){if(!oe){if(re){if(!re.animate)return;F.classList.add("is-lipsync");var t=Math.min(.8,.45+.05*e.length);return re.style.transition="opacity 140ms ease-out",re.style.opacity=String(t),clearTimeout(se),void(se=setTimeout(function(){re.style.transition="opacity 260ms ease-in",re.style.opacity="0"},Math.min(480,160+50*e.length)))}if(ae&&ae.animate){F.classList.add("is-lipsync");var n=Math.min(520,90+55*e.length),i=(t=Math.min(1,.45+.08*e.length),{duration:n,easing:"ease-in-out"});Array.prototype.forEach.call(ie,function(e){e.animate([{transform:"scaleY(0.25)"},{transform:"scaleY("+t+")"},{transform:"scaleY(0.3)"}],i)}),ae.animate([{transform:"translateY(0.8px)"},{transform:"translateY("+(.8+2.6*t).toFixed(2)+"px)"},{transform:"translateY(1px)"}],i)}}}(e.slice(t.charIndex,t.charIndex+(t.charLength||6)).split(/\s/)[0]||"word")},t===c.length-1&&(n.onend=function(){a===ce&&s()}),n.onerror=function(e){a===ce&&("not-allowed"===e.error&&It(!0),"interrupted"!==e.error&&"canceled"!==e.error&&s())},window.speechSynthesis.speak(n)}),setTimeout(function(){a!==ce||o||window.speechSynthesis.speaking||(It(!0),s())},1500)}function qt(){ce++,F.classList.remove("is-lipsync"),clearTimeout(se),re&&(re.style.opacity=""),window.speechSynthesis&&window.speechSynthesis.cancel()}function Dt(){if(clearInterval(ue),!y){var e=Date.now(),t=0,n=0;D=Math.max(D,e-500),ue=setInterval(function(){if(y||t>=2)clearInterval(ue);else if(!(g||ot||s.value.trim()||"speaking"===F.getAttribute("data-state"))){var i=Date.now()-Math.max(e,A);if(0===t&&i>=q.moreTimeMs){t=1,n=Date.now();var a=gt("moreTime",b);a&&Bt(a,{resume:!0})}else if(1===t&&Date.now()-n>=q.skipOfferMs){t=2;var o=gt("skipOffer",b);o&&Bt(o,{resume:!0})}}},1e3)}}function At(t){ve=t,e.classList.toggle("iv-light",t),pe&&pe.setAttribute("aria-pressed",t?"true":"false")}function Ft(){if(we){qt(),Ee=s.value.trim();try{we.start()}catch(e){}Se=!0,w=!0,Q&&"suspended"===Q.ctx.state&&Q.ctx.resume().catch(function(){}),O&&(O.hidden=!1),Et("listening","Listening…"),e.classList.remove("iv-mic-needed"),c.classList.add("is-on"),c.setAttribute("aria-pressed","true"),ke.textContent="Stop",h.textContent=""}}function Rt(){if(Se=!1,we)try{we.stop()}catch(e){}c.classList.remove("is-on"),c.setAttribute("aria-pressed","false"),ke.textContent="Speak",O&&(O.hidden=!0),Nt(),"Listening…"===h.textContent&&(h.textContent=""),F.classList.remove("is-hearing"),"listening"===F.dataset.state&&kt()}function Yt(){var t=!!ye;s.readOnly=!0,e.classList.toggle("iv-voice-only",t)}function Pt(){if(Be){var e=jt(s.value);!function(e){if(De){if(0===e||g||y)return Ye=0,void(De.hidden=!0);Ye||(Ye=Date.now());var t=Math.floor((Date.now()-Ye)/1e3),n=t>=150;De.hidden=!1,Ae.textContent=Math.floor(t/60)+":"+(t%60<10?"0":"")+t%60,Re.style.width=Math.min(100,Math.round(t/120*100))+"%",De.classList.toggle("is-long",n),Fe.textContent=n&&!b?gt("clockWrap")||"":gt("clockAim")||""}}(e),e!==qe&&(qe=e,Be.hidden=0===e,Be.textContent=(gt("heardWords")||"{n}").replace("{n}",e))}}function Ot(){Yt(),e.classList.toggle("iv-handsfree",!(!Me||!ye||Le)),xe&&xe.setAttribute("aria-pressed",Me?"true":"false"),Me||Nt()}function zt(){d&&(d=!1,l.classList.remove("is-counting"),l.innerHTML=u)}function Nt(){Ce&&(Ce.hidden=!0),zt()}function jt(e){return(e.trim().match(/\S+/g)||[]).length}function Ht(){return new Promise(function(e){var t=document.getElementById("ivLobby"),i=document.getElementById("ivLobbyStart"),a=document.getElementById("ivLobbyClock");if(t&&i){Math.max(0,Math.round((n-ht())/6e4));a&&(a.textContent="Your interview time starts when you press Start and the first question is read out."),t.hidden=!1,i.focus(),i.addEventListener("click",function(){t.hidden=!0,e()},{once:!0})}else e()})}function Qt(e,t){return fetch(e,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(t||{})}).then(function(e){return e.json().catch(function(){return{}}).then(function(t){if(!e.ok){var n=new Error(t.message||"Something went wrong.");throw n.retry=!!t.retry||e.status>=500,n}return t})},function(){var e=new Error("Connection lost.");throw e.retry=!0,e})}function Ut(e){v.textContent=e,v.hidden=!e}function Wt(e,t){g=e,l.disabled=e,f.disabled=e,s.readOnly=!0,m&&(m.disabled=e),h.textContent=e?t:"",e?Et("thinking",y?"Scoring…":"Thinking…"):kt()}function Vt(e){h.textContent=e,Ut("")}function _t(){We||y||g||ot||(We=Date.now(),Qe++)}function Gt(){We&&"hidden"!==document.visibilityState&&document.hasFocus()&&(Ue+=Date.now()-We,We=0)}function Jt(){if(!g&&!y){var e=s.value.trim();if(!e)return!we||Se||y?void Ut(we?"Nothing heard yet. Say your answer out loud, then tap Submit. “I don’t know” is a fine answer too.":"Say your answer first."):(Ut(""),Ft(),void(h.textContent="Listening… say your answer, then tap Submit."));Rt(),Ut(""),Oe="",Wt(!0,"Interviewer is thinking…");var n,i=Xt(),c=w?{answer:e,typed:!1,speakingMs:U}:{answer:e,typed:!0},l=setTimeout(function(){!function(){if(!y&&"speechSynthesis"in window){var e=yt("acks",b);e.length&&(_e=(_e+1)%e.length,Ve=Date.now(),Bt(e[_e],{}))}}()},1100),u=w?function(e,t){var n=jt(e);if(Je>=2||n<25||t<1e4)return"";var i=n/(t/6e4);return i>185?"You were speaking quite fast. Slow down a little and pause between points.":i<85?"You were speaking slowly. A steadier pace sounds more confident.":""}(e,U):"",d=(n=Ue+(We?Date.now()-We:0),{pastedChars:He,awayCount:Qe,awayMs:n});c.pastedChars=d.pastedChars,c.awayCount=d.awayCount,c.awayMs=d.awayMs;var f=w&&ut?ut.peek():null;f&&(c.gazeSamples=f.gazeSamples,c.gazeLookPct=f.gazeLookPct,c.gazeFacePct=f.gazeFacePct),Qt("/api/interviews/"+encodeURIComponent(t)+"/answer",c).then(function(e){if(clearTimeout(l),s.value="",Ee="",w=!1,U=0,He=0,Qe=0,Ue=0,We=0,ut&&ut.reset(),function(e){try{localStorage.removeItem(e||Xt())}catch(e){}}(i),e.done)$t();else{a.textContent=e.question,o.textContent=e.topic||"",r.textContent="Question "+e.questionNumber,Wt(!1),D=Date.now();var t,n,c,d,f=Ve?"":(t=e.reaction,(n="strong"===t?yt("reactStrong"):"weak"===t?yt("reactWeak"):[]).length?n[Ge++%n.length]:"");c=function(){Bt((f?f+" ":"")+e.question,{question:!0})},d=0,function e(){if(Ve&&Date.now()-Ve<4e3&&window.speechSynthesis&&window.speechSynthesis.speaking&&d++<30)setTimeout(e,100);else{var t=!!Ve;Ve=0,t?setTimeout(c,450):c()}}(),u&&(Je++,window.IqToast&&IqToast.show(u,"info",{duration:8e3})),s.focus()}}).catch(function(e){clearTimeout(l),qt(),Wt(!1),Ut(e.retry?e.message+" Your answer is kept — tap Submit again.":e.message)})}}function Kt(){var e=document.getElementById("ivReport");if(e){var t=document.getElementById("ivReportFill"),n=document.getElementById("ivReportBar"),i=document.getElementById("ivReportNote"),a=e.querySelectorAll("#ivReportSteps li"),o=Date.now();e.hidden=!1,r(),clearInterval(Ke),Ke=setInterval(r,500)}function r(){var e,r=(Date.now()-o)/1e3,s=Math.round(92*(1-Math.exp(-r/14)));t.style.width=s+"%",n.setAttribute("aria-valuenow",String(s)),e=r<4?1:r<12?2:3,a.forEach(function(t,n){var i=t.querySelector("i");t.className=n<e?"is-done":n===e?"is-active":"",i.className=n<e?"fa-solid fa-circle-check":n===e?"fa-solid fa-circle-notch fa-spin":"fa-regular fa-circle"}),i&&r>40&&(i.hidden=!1)}}function $t(){if(!y){y=!0,Rt(),qt();var e=gt("closing",b);e&&Bt(e,{}),ct&&(ct.stop(),ct=null),xt(),it&&it.srcObject&&it.srcObject.getTracks().forEach(function(e){e.stop()}),Wt(!0,""),Kt(),Qt("/api/interviews/"+encodeURIComponent(t)+"/finish").then(function(e){window.iqTrack&&iqTrack("interview_finish"),function(){clearInterval(Ke);var e=document.getElementById("ivReportFill"),t=document.getElementById("ivReportBar"),n=document.getElementById("ivReportSub");e&&(e.style.width="100%"),t&&t.setAttribute("aria-valuenow","100"),document.querySelectorAll("#ivReportSteps li").forEach(function(e){e.className="is-done";var t=e.querySelector("i");t&&(t.className="fa-solid fa-circle-check")}),n&&(n.textContent="Your report is ready.")}();try{Object.keys(localStorage).forEach(function(e){0===e.indexOf("iv-draft:"+t+":")&&localStorage.removeItem(e)})}catch(e){}setTimeout(function(){window.location.href=e.reportUrl||E},450)}).catch(function(e){!function(){clearInterval(Ke);var e=document.getElementById("ivReport");e&&(e.hidden=!0)}(),y=!1,Wt(!1),kt(),Ut(e.message+" Tap “End & get report” to try again.")})}}function Xt(){return"iv-draft:"+t+":"+(r.textContent||"")}function Zt(){try{s.value.trim()?localStorage.setItem(Xt(),s.value):localStorage.removeItem(Xt())}catch(e){}}function en(){g||y||(window.IntQuesConfirm&&IntQuesConfirm.show?IntQuesConfirm.show({title:"End the interview?",body:"You’ll get a report on the questions answered so far. The interview can’t be resumed after this.",confirmText:"End & get report",cancelText:"Stay in interview",danger:!0}).then(function(e){e&&$t()}):$t())}function tn(){return!!document.fullscreenElement}function nn(){if(tt&&!tn())try{var e=et.requestFullscreen({navigationUI:"hide"});e&&e.catch&&e.catch(function(){})}catch(e){}}function an(e){lt&&(lt.classList.toggle("is-off",!e),lt.querySelector(".ivz-ctl-label").textContent=e?"Camera on":"Camera off",lt.querySelector("i").className="fa-solid "+(e?"fa-video":"fa-video-slash"))}function on(e,t,n){mt&&(mt.textContent=e),ft&&(ft.setAttribute("aria-pressed",t?"true":"false"),ft.disabled=!!n)}function rn(){if(!ut&&dt&&at&&it){on("Loading eye coach…",!0,!0);var e=window.IqEyeContact.create(it,function(){return!g&&!y});e.start().then(function(){ut=e,on("Eye coach on",!0,!1)}).catch(function(){dt=!1,on("Eye coach not available",!1,!0)})}}function sn(e){if(at=!0,setTimeout(rn,0),an(!0),function(e){xt();var t=window.AudioContext||window.webkitAudioContext;if(t&&e&&e.getAudioTracks().length)try{var n=new t,i=n.createAnalyser();i.fftSize=1024,n.createMediaStreamSource(e).connect(i),(Q={ctx:n,analyser:i,buf:new Float32Array(i.fftSize),raf:0,last:0}).raf=requestAnimationFrame(Ct)}catch(e){Q=null}}(e),it){it.srcObject=e;var t=it.play();t&&t.catch&&t.catch(function(){}),nt.hidden=!1}st&&window.ExamProctor&&it&&(ct&&(ct.stream=null,ct.stop()),(ct=new ExamProctor({videoEl:it,attemptId:st,monitorAudio:!1})).stream=e,ct.start()),e.getTracks().forEach(function(e){e.addEventListener("ended",function(){!function(){if(!at||y)return;at=!1,an(!1),nt&&(nt.hidden=!0);ct&&(ct.stop(),ct=null);xt(),qt(),Rt(),cn("Your camera or microphone turned off. Turn both back on to continue — the clock is still running.")}()})})}function cn(e){return!window.IntQuesDeviceCheck||ot?Promise.resolve(!0):(ot=!0,IntQuesDeviceCheck.run({title:rt?"Camera or microphone is off":"Ready when you are",intro:e,confirmText:"Continue interview",cancelText:"Leave for now",requireSpeech:!rt,requireRecognition:!0,keepStream:!0,note:(st?"Like a real video interview, keep your camera and microphone on. This interview is proctored: camera photos are taken at random times and shared with the organisation.":"Like a real video interview, keep your camera and microphone on. Your camera is shown only to you and is never recorded.")+(k?" Pasted answers and time spent away from this screen are shared with the organisation.":"")}).then(function(e){return ot=!1,rt=!0,e?(nn(),sn(e),!0):(window.location.href=E,!1)}))}}();
+/* AI mock interview room (interview-room.ftl).
+ * Voice: the browser's own speech recognition (free; en-IN) and speech synthesis. Where recognition
+ * isn't available (Firefox, some in-app browsers), typing is the fallback. Only text is sent to the server.
+ * Camera and microphone must stay on (device-check.js) like a real video interview: the candidate sees
+ * themselves in the corner of the call, and the interview pauses behind a check if either turns off.
+ * The camera is never recorded or uploaded, except the occasional photos of a proctored assignment. */
+(function () {
+    'use strict';
+    var root = document.querySelector('.iv-room');
+    if (!root) return;
+    var id = root.dataset.id;
+    var endsAt = new Date(root.dataset.endsAt).getTime();
+    // endsAt is the server's clock: a phone running a few minutes fast ended the interview early, and
+    // one running slow kept answering after the server had stopped taking answers. Offset once at load.
+    var clockOffset = (parseInt(root.dataset.serverNow, 10) - Date.now()) || 0;
+    function serverNow() { return Date.now() + clockOffset; }
+    var qEl = document.getElementById('ivQuestion');
+    var topicEl = document.getElementById('ivTopic');
+    var countEl = document.getElementById('ivCount');
+    var answer = document.getElementById('ivAnswer');
+    var micBtn = document.getElementById('ivMic');
+    var sendBtn = document.getElementById('ivSend');
+    var sendHTML = sendBtn.innerHTML, sendCounting = false; // the Submit button counts the pause down (see showSendCount)
+    var endBtn = document.getElementById('ivEnd');
+    var closeBtn = document.getElementById('ivClose');
+    var status = document.getElementById('ivStatus');
+    var errEl = document.getElementById('ivError');
+    var timerEl = document.querySelector('#ivTimer span');
+    var busy = false, finished = false, usedVoice = false, autoEnded = false;
+    // Where to go when leaving: an assigned interview belongs to the candidate's assignments.
+    var backUrl = root.dataset.back || '/interviews';
+    var assigned = backUrl === '/assignments';
+
+    // ── Room settings (admin: InterviewExperience, passed as data-* on the room) and the user's own choices ──
+    var ds = root.dataset;
+    var strictMode = ds.ivMode === 'STRICT';
+    // The language pack (spoken lines, command patterns, speech locale) comes from the server (InterviewLanguages), so no
+    // language is wired into this script. A line or pattern the pack doesn't have is simply not used, never said in the wrong language.
+    var PACK = {};
+    try { var packEl = document.getElementById('ivLangPack'); if (packEl) PACK = JSON.parse(packEl.textContent) || {}; } catch (x) { PACK = {}; }
+    var LT = PACK.text || {}, LPAT = PACK.patterns || {};
+    var SPEECH_LOCALE = PACK.speechLocale || 'en-IN';
+    var SPEECH_LANG = SPEECH_LOCALE.toLowerCase().split('-')[0];
+    function patt(name) { try { return LPAT[name] ? new RegExp(LPAT[name], 'i') : null; } catch (x) { return null; } }
+    function matches(re, t) { return !!re && re.test(t); }
+    function say(key, strict) { var v = strict && LT[key + 'Strict'] ? LT[key + 'Strict'] : LT[key]; return typeof v === 'string' ? v : ''; }
+    function sayList(key, strict) { var v = strict && LT[key + 'Strict'] ? LT[key + 'Strict'] : LT[key]; return Array.isArray(v) ? v : []; }
+    var cfg = {
+        lobby: ds.lobby !== 'false', breath: Math.max(0, parseInt(ds.breath, 10) || 0), nod: ds.nod !== 'false',
+        autoSend: ds.autosend !== 'false', silenceMs: Math.max(2, Math.min(15, parseInt(ds.silence, 10) || 5)) * 1000,
+        lowBwAuto: ds.lowbwAuto !== 'false', first: ds.first === 'true', eye: ds.eye !== 'false',
+        // Pacing (admin: Interview experience > Pacing).
+        cancelBar: ds.cancelbar !== 'false', cancelMs: Math.max(1, Math.min(6, parseInt(ds.cancelbarS, 10) || 3)) * 1000,
+        thinkMs: Math.max(5, Math.min(30, parseInt(ds.thinkS, 10) || 12)) * 1000,
+        moreTimeMs: Math.max(8, Math.min(60, parseInt(ds.moretimeS, 10) || 15)) * 1000,
+        skipOfferMs: Math.max(8, Math.min(60, parseInt(ds.skipofferS, 10) || 20)) * 1000
+    };
+    function stored(key) { try { return localStorage.getItem(key); } catch (x) { return null; } }
+    function store(key, val) { try { localStorage.setItem(key, val); } catch (x) { /* storage off */ } }
+    var lastSpeechAt = Date.now(); // last time the candidate was heard: recognised text or typing (never the microphone level)
+    var lastTextAt = 0; // last time the recogniser changed the answer text (it arrives a second or two after the words)
+
+    // ── On-screen interviewer (sections/interviewer-avatar.ftl) ──────────────
+    var stage = document.getElementById('ivStage');
+    var stageLabel = stage.querySelector('.iv-stage-label');
+    var hearHint = document.getElementById('ivHearHint');
+    var hearingTimer = null;
+    if (cfg.nod) stage.classList.add('iv-nodcues');
+    function setStage(state, label) {
+        stage.dataset.state = state;
+        stageLabel.textContent = label;
+    }
+    function settle() { // back to rest after speaking/thinking: listening if the mic is on, else waiting
+        if (listening) setStage('listening', 'Listening…'); else setStage('idle', finished ? 'Scoring…' : 'Your turn');
+    }
+    function needsTap(on) {
+        stage.classList.toggle('needs-tap', on);
+        root.classList.toggle('needs-tap', on);
+        hearHint.hidden = !on;
+    }
+
+    // ── Your voice: live mic level ───────────────────────────────────────────
+    // Read from the same camera+mic stream the device check opened (nothing is recorded). A scrolling
+    // waveform in the answer panel while Speak is on, and a level indicator + green frame on your tile
+    // whenever you're audible — so it's obvious the interviewer can hear you.
+    var wave = document.getElementById('ivWave');
+    var WAVE_N = 36, SELF_SHAPE = [0.55, 0.85, 1, 0.8, 0.5];
+    function makeBars(el, n) {
+        var out = [];
+        if (!el) return out;
+        for (var i = 0; i < n; i++) { var b = document.createElement('i'); el.appendChild(b); out.push(b); }
+        return out;
+    }
+    var waveEls = makeBars(wave && wave.querySelector('.ivz-wave-bars'), WAVE_N);
+    var selfEls = makeBars(document.getElementById('ivSelfWave'), SELF_SHAPE.length);
+    var levels = [], meter = null;
+    // Audible time while answering by voice: sent with the answer for the speaking pace on the report.
+    var voicedMs = 0;
+    function startMeter(stream) {
+        stopMeter();
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC || !stream || !stream.getAudioTracks().length) return;
+        try {
+            var ctx = new AC();
+            var analyser = ctx.createAnalyser();
+            analyser.fftSize = 1024;
+            ctx.createMediaStreamSource(stream).connect(analyser);
+            meter = { ctx: ctx, analyser: analyser, buf: new Float32Array(analyser.fftSize), raf: 0, last: 0 };
+            meter.raf = requestAnimationFrame(meterFrame);
+        } catch (x) { meter = null; }
+    }
+    function stopMeter() {
+        if (!meter) return;
+        cancelAnimationFrame(meter.raf);
+        try { meter.ctx.close(); } catch (x) { /* already closed */ }
+        meter = null;
+        levels = [];
+        drawLevel(0);
+    }
+    function meterFrame(t) {
+        if (!meter) return;
+        meter.raf = requestAnimationFrame(meterFrame);
+        if (t - meter.last < 50) return; // ~20 updates a second is smooth enough for bars
+        meter.last = t;
+        meter.analyser.getFloatTimeDomainData(meter.buf);
+        var sum = 0;
+        for (var i = 0; i < meter.buf.length; i++) sum += meter.buf[i] * meter.buf[i];
+        var db = 20 * Math.log10(Math.sqrt(sum / meter.buf.length) + 1e-8);
+        drawLevel(Math.min(1, Math.max(0, (db + 55) / 38))); // ~-55 dB room hush .. ~-17 dB clear speech
+    }
+    function drawLevel(level) {
+        levels.push(level);
+        if (levels.length > WAVE_N) levels.shift();
+        stage.classList.toggle('is-voice', level > 0.2);
+        // The microphone level only draws the waveform and totals the speaking time. It never decides whether the candidate is
+        // still answering: background noise (a fan, a virtual microphone) must not count as talking. The pause before an
+        // answer is sent, and the "no rush" prompts, count from the WORDS (recognised text or typing).
+        if (listening && level > 0.2) voicedMs += 50;
+        trackPause(level > 0.2);
+        if (wave && !wave.hidden && !lightMode) {
+            for (var i = 0; i < WAVE_N; i++) {
+                var v = levels[levels.length - WAVE_N + i] || 0;
+                waveEls[i].style.transform = 'scaleY(' + (0.08 + 0.92 * v).toFixed(3) + ')';
+            }
+        }
+        for (var j = 0; j < selfEls.length; j++) {
+            selfEls[j].style.transform = 'scaleY(' + Math.max(0.15, level * SELF_SHAPE[j]).toFixed(3) + ')';
+        }
+    }
+
+    // ── Timer ────────────────────────────────────────────────────────────────
+    var warned = false, totalSec = Math.max(0, Math.round((endsAt - serverNow()) / 1000));
+    function tick() {
+        var left = Math.max(0, Math.round((endsAt - serverNow()) / 1000));
+        timerEl.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+        document.getElementById('ivTimer').classList.toggle('iv-timer--low', left <= 60);
+        // "About two minutes left": said once, only in a longer interview and never over the candidate or the interviewer.
+        if (left <= 120 && left > 100 && !warned && !!say('twoMinutes', strictMode) && !finished && !busy && !autoEnded && totalSec >= 360 && stage.dataset.state !== 'speaking' && !stage.classList.contains('needs-tap')) {
+            warned = true;
+            speak(say('twoMinutes', strictMode), { resume: true });
+        }
+        if (left === 0 && !finished && !busy && !autoEnded) {
+            // Time's up: submit what's there (if anything), then score. Only once: if that call fails,
+            // the candidate retries with the button instead of the ticker re-posting every second.
+            autoEnded = true;
+            if (answer.value.trim()) send(); else finish();
+        }
+    }
+    setInterval(tick, 1000); tick();
+
+    // ── Speech out ───────────────────────────────────────────────────────────
+    // Browsers ship free neural voices (Edge: "Microsoft Neerja Online (Natural)", Chrome: Google's
+    // network voices, Safari: Siri/enhanced voices) next to robotic ones, and the default is often the
+    // robotic one. Pick the most natural female voice, preferring Indian English, as Priya's voice.
+    var NATURAL = /natural|neural|online|enhanced|premium|siri|google/i;
+    var FEMALE = /neerja|heera|swara|kajal|veena|lekha|aditi|raveena|aria|jenny|sonia|libby|natasha|clara|emma|ava|samantha|karen|moira|tessa|serena|zira|female|google uk english female|google us english/i;
+    var MALE = /prabhat|ravi|rishi|hemant|madhur|guy|ryan|davis|david|mark|daniel|george|james|male|thomas|fred|alex\b/i;
+    var voice = null;
+    // The interviewer's voice style (data-voice-* on the stage): gender, accent order, which of the matching voices, pitch, pace.
+    var VS = stage.dataset || {};
+    var vGender = (VS.voiceGender || 'F').toUpperCase();
+    var vAccents = (VS.voiceAccents || 'en-in').split(',');
+    var vSlot = parseInt(VS.voiceSlot || '0', 10) || 0;
+    // Softened: device voices at pitch/rate 1.0 sound clipped and harsh, so the interviewer speaks a little slower and lower.
+    var vPitch = (parseFloat(VS.voicePitch || '1.02') || 1.02) * 0.97;
+    var vRate = (parseFloat(VS.voiceRate || '0.98') || 0.98) * 0.93;
+    function voiceScore(v) {
+        var lang = (v.lang || '').toLowerCase().replace('_', '-'), name = v.name || '';
+        if (lang.indexOf(SPEECH_LANG) !== 0) return -1;
+        var s = 0;
+        if (SPEECH_LANG === 'en') {
+            var ai = vAccents.indexOf(lang);
+            if (ai >= 0) s += Math.max(2, 6 - ai * 2); else if (lang === 'en-in' || lang === 'en-gb' || lang === 'en-us' || lang === 'en-au') s += 1;
+        } else if (lang === SPEECH_LOCALE.toLowerCase().replace('_', '-')) {
+            s += 3; // the exact locale of the interview
+        }
+        if (NATURAL.test(name)) s += 8;
+        var isF = FEMALE.test(name), isM = MALE.test(name);
+        if (vGender === 'F') { if (isF) s += 5; if (isM) s -= 6; } else { if (isM) s += 5; if (isF) s -= 6; }
+        if (v.localService === false) s += 1; // cloud voices are the neural ones
+        return s;
+    }
+    function pickVoice() {
+        if (!('speechSynthesis' in window)) return;
+        var ranked = [];
+        window.speechSynthesis.getVoices().forEach(function (v) {
+            var s = voiceScore(v);
+            if (s >= 0) ranked.push({ v: v, s: s });
+        });
+        ranked.sort(function (a, b) { return b.s - a.s; });
+        // Two interviewers of the same gender use different voices where the device has more than one good one.
+        var top = ranked.length ? ranked[0].s : 0, good = ranked.filter(function (r) { return r.s >= top - 4; });
+        var pick = good[Math.min(vSlot, Math.max(0, good.length - 1))] || ranked[0];
+        if (pick) voice = pick.v;
+    }
+    if ('speechSynthesis' in window) {
+        pickVoice();
+        // Chrome loads its voice list asynchronously.
+        window.speechSynthesis.addEventListener && window.speechSynthesis.addEventListener('voiceschanged', pickVoice);
+    }
+
+    // Lip sync: where the voice reports word boundaries (most natural voices do), each word opens the
+    // mouth for about as long as it takes to say; otherwise the CSS talking loop runs.
+    var mouthOpen = stage.querySelector('.iv-face-mouth-open') ? stage.querySelectorAll('.iv-face-mouth-open') : [];
+    var lipLow = stage.querySelector('.iv-face-lip-low');
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function mouthWord(word) {
+        if (reduceMotion) return;
+        if (!lipLow || !lipLow.animate) return;
+        stage.classList.add('is-lipsync');
+        var ms = Math.min(520, 90 + word.length * 55), open = Math.min(1, 0.45 + word.length * 0.08);
+        var opts = { duration: ms, easing: 'ease-in-out' };
+        Array.prototype.forEach.call(mouthOpen, function (el) {
+            el.animate([{ transform: 'scaleY(0.25)' }, { transform: 'scaleY(' + open + ')' }, { transform: 'scaleY(0.3)' }], opts);
+        });
+        lipLow.animate([{ transform: 'translateY(0.8px)' }, { transform: 'translateY(' + (0.8 + 2.6 * open).toFixed(2) + 'px)' }, { transform: 'translateY(1px)' }], opts);
+    }
+
+    // One utterance per sentence: Chrome cuts long utterances off after ~15 s on its network voices,
+    // and short ones keep the boundary events (and the mouth) in step.
+    function sentences(text) {
+        var parts = text.match(/[^.!?]+[.!?]*\s*/g) || [text];
+        return parts.map(function (p) { return p.trim(); }).filter(Boolean);
+    }
+    var speechToken = 0;
+    // opts.resume: the mic was on, so turn it back on when the line ends (the mic is off while the
+    // interviewer talks, or it would write the question into the answer). opts.question: this is a
+    // question, so start the think-time clock when it ends. opts.onDone runs once when speech ends.
+    function speak(text, opts) {
+        opts = opts || {};
+        if (!('speechSynthesis' in window) || !text) { settle(); if (opts.question) armThink(); return; }
+        window.speechSynthesis.cancel();
+        var resume = !!opts.resume && listening;
+        if (listening) stopListening();
+        var token = ++speechToken, started = false, doneOnce = false;
+        function done() {
+            if (doneOnce) return; doneOnce = true;
+            stage.classList.remove('is-lipsync');
+            settle();
+            if (opts.onDone) { try { opts.onDone(); } catch (x) { /* never block the room */ } }
+            // Hands-free: with Auto-send on, the mic opens by itself once a question has been read, so nothing needs a tap.
+            var handsFree = !!opts.question && autoOn && !!Rec;
+            if ((resume || handsFree) && !finished && !busy && !listening) startListening();
+            if (opts.question) armThink();
+            // Safety net: if the mic did not open for any reason, show the Speak button so the candidate is never stuck.
+            if (opts.question) setTimeout(function () { if (!listening && !busy && !finished && Rec) root.classList.add('iv-mic-needed'); }, 1500);
+        }
+        var queue = sentences(text);
+        stage.classList.remove('is-lipsync');
+        queue.forEach(function (part, i) {
+            var u = new SpeechSynthesisUtterance(part);
+            u.lang = voice ? voice.lang : SPEECH_LOCALE;
+            if (voice) u.voice = voice;
+            u.rate = vRate; u.pitch = vPitch;
+            if (i === 0) u.onstart = function () { if (token !== speechToken) return; started = true; needsTap(false); setStage('speaking', 'Speaking…'); };
+            u.onboundary = function (e) {
+                if (token !== speechToken || (e.name && e.name !== 'word')) return;
+                var word = part.slice(e.charIndex, e.charIndex + (e.charLength || 6)).split(/\s/)[0] || 'word';
+                mouthWord(word);
+            };
+            if (i === queue.length - 1) u.onend = function () { if (token === speechToken) done(); };
+            u.onerror = function (e) {
+                if (token !== speechToken) return;
+                // Chrome refuses speech until the page has had a tap; offer the replay button instead.
+                if (e.error === 'not-allowed') needsTap(true);
+                if (e.error === 'interrupted' || e.error === 'canceled') return;
+                done();
+            };
+            window.speechSynthesis.speak(u);
+        });
+        // Some browsers drop a blocked utterance without any event.
+        setTimeout(function () { if (token === speechToken && !started && !window.speechSynthesis.speaking) { needsTap(true); done(); } }, 1500);
+    }
+    function quiet() { speechToken++; stage.classList.remove('is-lipsync'); window.speechSynthesis && window.speechSynthesis.cancel(); }
+    // Leaving the page (Back, a link, closing the tab) didn't stop the interviewer: browsers keep a
+    // queued speechSynthesis utterance going, so the question went on being read out on the next page.
+    window.addEventListener('pagehide', quiet);
+    document.getElementById('ivReplay').addEventListener('click', function () { needsTap(false); speak(qEl.textContent, { question: true }); });
+
+    // ── Think time and spoken "repeat" ─────────────────────────────────────
+    // Canned lines only (no AI call). After the question ends, if nothing is heard or typed for ~12 s,
+    // the interviewer says once that there is no rush. A strict interviewer does not reassure.
+    var thinkTimer = null, thoughtDone = false;
+    // Counted from the WORDS (spoken or typed), never from the microphone level: a fan, a virtual microphone or breathing must
+    // not hold the prompt back. Checked every second until both lines have been said, so one early return can't cancel it.
+    // The strict interviewer gets a shorter, businesslike version of the same two prompts.
+    function armThink() {
+        clearInterval(thinkTimer);
+        if (finished) return;
+        var since = Date.now(), step = 0, saidAt = 0;
+        lastSpeechAt = Math.max(lastSpeechAt, since - 500);
+        thinkTimer = setInterval(function () {
+            if (finished || step >= 2) { clearInterval(thinkTimer); return; }
+            if (busy || checking || answer.value.trim() || stage.getAttribute('data-state') === 'speaking') return;
+            var idle = Date.now() - Math.max(since, lastTextAt);
+            if (step === 0 && idle >= cfg.moreTimeMs) {
+                step = 1; saidAt = Date.now(); thoughtDone = true;
+                var moreLine = say('moreTime', strictMode);
+                if (moreLine) speak(moreLine, { resume: true });
+            } else if (step === 1 && Date.now() - saidAt >= cfg.skipOfferMs) {
+                step = 2;
+                var offerLine = say('skipOffer', strictMode);
+                if (offerLine) speak(offerLine, { resume: true });
+            }
+        }, 1000);
+    }
+    var REPEAT_RE = patt('repeat');
+    // A very short final utterance (6 words or fewer) that asks to hear the question again.
+    function isRepeatRequest(text) {
+        var t = (text || '').toLowerCase().replace(/[.,?!;:]/g, ' ').replace(/\s+/g, ' ').trim();
+        return !!t && t.split(' ').length <= 6 && matches(REPEAT_RE, t);
+    }
+
+    // ── Nod cues (visual only) ───────────────────────────────────────────────
+    // While the candidate speaks, the interviewer nods once at a pause (> 700 ms after at least ~0.8 s of
+    // voice), at most every 3.5 s, instead of nodding on a loop. Driven by the mic level already measured.
+    var voiceRun = 0, lastVoiceAt = 0, lastNodAt = 0;
+    function trackPause(voiced) {
+        if (!cfg.nod || !listening || lightMode) return;
+        var now = Date.now();
+        if (voiced) { if (!lastVoiceAt || now - lastVoiceAt > 700) voiceRun = 0; voiceRun += 50; lastVoiceAt = now; return; }
+        if (voiceRun >= 800 && now - lastVoiceAt > 700 && now - lastNodAt > 3500) {
+            voiceRun = 0; lastNodAt = now;
+            stage.classList.remove('is-nod'); void stage.offsetWidth; stage.classList.add('is-nod');
+            setTimeout(function () { stage.classList.remove('is-nod'); }, 900);
+        }
+    }
+
+    // ── Light mode (slow network / low-end device) ──────────────────────────
+    // Stops the always-on animations (head sway, drift, breathing, nod loop, grain overlay, waveform drawing);
+    // blinking and the mouth keep moving. Nothing is downloaded by the room in either mode.
+    var lightMode = false;
+    var lightBtn = document.getElementById('ivLight');
+    function lowEndDevice() {
+        var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        return !!((c && (c.saveData || /^(slow-2g|2g|3g)$/.test(c.effectiveType || ''))) ||
+            (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2));
+    }
+    function setLight(on) {
+        lightMode = on;
+        root.classList.toggle('iv-light', on);
+        if (lightBtn) lightBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var savedLight = stored('iq-iv-light');
+    setLight(savedLight === '1' ? true : savedLight === '0' ? false : (cfg.lowBwAuto && lowEndDevice()));
+    if (lightBtn) lightBtn.addEventListener('click', function () { setLight(!lightMode); store('iq-iv-light', lightMode ? '1' : '0'); });
+
+    // ── Speech in ────────────────────────────────────────────────────────────
+    var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var rec = null, listening = false, baseText = '';
+    var micLabel = micBtn.querySelector('.ivz-ctl-label') || micBtn.querySelector('span');
+    if (!Rec) {
+        micBtn.hidden = true;
+        // No typing fallback: an AI interview is spoken, so a device that can't listen can't run it.
+        root.classList.add('iv-unsupported-on');
+        var unsupportedEl = document.getElementById('ivUnsupported');
+        if (unsupportedEl) unsupportedEl.hidden = false;
+        status.textContent = '';
+    } else {
+        rec = new Rec();
+        rec.lang = SPEECH_LOCALE; rec.continuous = true; rec.interimResults = true;
+        rec.onresult = function (e) {
+            var finalText = '', interim = '';
+            for (var i = e.resultIndex; i < e.results.length; i++) {
+                if (e.results[i].isFinal) finalText += e.results[i][0].transcript; else interim += e.results[i][0].transcript;
+            }
+            lastTextAt = Date.now(); lastSpeechAt = Date.now(); // the pause counts from the words, not the sound level
+            cancelledAuto = false; addPrompted = false;
+            // "Can you repeat that?" as the first thing said: ask again aloud instead of answering it.
+            if (finalText && !baseText && isRepeatRequest(finalText)) {
+                answer.value = ''; hideSilence();
+                status.textContent = 'Repeating the question…';
+                speak(qEl.textContent, { resume: true, question: true });
+                return;
+            }
+            if (finalText) baseText = (baseText + ' ' + finalText).trim();
+            answer.value = (baseText + ' ' + interim).trim();
+            clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 600);
+            stage.classList.add('is-hearing');
+            clearTimeout(hearingTimer);
+            hearingTimer = setTimeout(function () { stage.classList.remove('is-hearing'); }, 900);
+        };
+        var recRetries = 0;
+        rec.onerror = function (e) {
+            var code = (e && e.error) || 'unknown';
+            if (code === 'no-speech' || code === 'aborted') return; // onend restarts the recogniser
+            var msg = null;
+            if (code === 'not-allowed' || code === 'service-not-allowed') {
+                msg = 'The microphone is blocked. Allow it in your browser’s address bar, then tap Speak.';
+            } else {
+                // A hiccup (network blip, the mic busy for a moment): try again by itself, twice, before giving up.
+                if (listening && recRetries < 2) {
+                    recRetries++;
+                    setTimeout(function () { if (listening) { try { rec.start(); } catch (x) { /* running */ } } }, 700);
+                    return;
+                }
+                msg = code === 'audio-capture' ? 'No microphone was found. Check that it is connected and chosen in your browser, then tap Speak.'
+                    : code === 'network' ? 'Voice input needs an internet connection. Check it, then tap Speak.'
+                    : (code === 'language-not-supported' || code === 'phrases-not-supported') ? 'This browser can’t recognise speech here. Try Google Chrome.'
+                    : 'Voice input stopped (' + code + '). Tap Speak to try again.';
+            }
+            stopListening();
+            handsFreeBroken = true; if (typeof syncAuto === 'function') syncAuto(); micBtn.hidden = false;
+            root.classList.add('iv-mic-needed');
+            status.textContent = msg;
+        };
+        rec.addEventListener('result', function () { recRetries = 0; });
+        rec.onend = function () { if (listening) { try { rec.start(); } catch (x) { stopListening(); } } };
+    }
+    // Words the question is likely to be answered with (product and technology names, acronyms), offered to the recogniser
+    // where the browser supports contextual hints, so "Kubernetes" is not heard as "cuber nets". Silently skipped elsewhere.
+    function vocabularyHints() {
+        var seen = {}, out = [];
+        function add(t) { t = (t || '').trim(); var k = t.toLowerCase(); if (t.length > 1 && t.length < 40 && !seen[k]) { seen[k] = 1; out.push(t); } }
+        var text = (qEl ? qEl.textContent : '') || '';
+        (text.match(/\b[A-Z][A-Za-z0-9]*(?:[ .][A-Z][A-Za-z0-9]*)+\b|\b[A-Z]{2,}[a-z0-9]*\b|\b[a-z]+[A-Z][A-Za-z0-9]+\b|\b\w+(?:\.\w+)+\b|\b[A-Z][a-z]+[0-9]+\b|\b[A-Z][a-z0-9]+[A-Z][A-Za-z0-9]*\b/g) || []).forEach(add);
+        var topicEl = document.getElementById('ivTopic');
+        if (topicEl) add(topicEl.textContent);
+        return out.slice(0, 40);
+    }
+    function applyHints() {
+        try {
+            if (!rec || typeof window.SpeechRecognitionPhrase !== 'function' || !('phrases' in rec)) return;
+            var hints = vocabularyHints();
+            if (hints.length) rec.phrases = hints.map(function (h) { return new window.SpeechRecognitionPhrase(h, 5.0); });
+        } catch (x) { /* hints are an extra, never a reason to fail */ }
+    }
+    function startListening() {
+        if (!rec) return;
+        quiet();
+        baseText = answer.value.trim();
+        // (No vocabulary hints: setting rec.phrases makes some Chrome versions refuse to start recognition at all.)
+        try { rec.start(); } catch (x) { /* already running */ }
+        listening = true; usedVoice = true;
+        if (meter && meter.ctx.state === 'suspended') meter.ctx.resume().catch(function () {});
+        if (wave) wave.hidden = false;
+        setStage('listening', 'Listening…');
+        root.classList.remove('iv-mic-needed');
+        micBtn.classList.add('is-on'); micBtn.setAttribute('aria-pressed', 'true');
+        micLabel.textContent = 'Stop';
+        status.textContent = ''; // the waveform and the tile already say it is listening
+    }
+    function stopListening() {
+        listening = false;
+        if (rec) { try { rec.stop(); } catch (x) { /* not running */ } }
+        micBtn.classList.remove('is-on'); micBtn.setAttribute('aria-pressed', 'false');
+        micLabel.textContent = 'Speak';
+        if (wave) wave.hidden = true;
+        hideSilence();
+        if (status.textContent === 'Listening…') status.textContent = '';
+        stage.classList.remove('is-hearing');
+        if (stage.dataset.state === 'listening') settle();
+    }
+    micBtn.addEventListener('click', function () { listening ? stopListening() : startListening(); });
+
+    // ── Auto-send after silence ─────────────────────────────────────────────
+    // With voice answers and Auto-send on, once text has arrived and then nothing new (no recognised words,
+    // no voice level above the speaking threshold, no typing) for the configured seconds, the answer is sent.
+    // A thin bar shows the last seconds; tapping it cancels until the candidate speaks again. Never sends an
+    // empty or one-word answer, never while the interviewer is speaking or a request is running.
+    var autoBtn = document.getElementById('ivAuto');
+    var silenceBtn = document.getElementById('ivSilence'), silenceFill = document.getElementById('ivSilenceFill'), silenceText = document.getElementById('ivSilenceText');
+    // A spoken interview always sends the answer by itself once the candidate stops talking: nobody should have to press
+    // Submit after every answer. (It used to be a switch, so a device that had once turned it off needed a click each time.)
+    var handsFreeBroken = false, autoOn = true, cancelledAuto = false, silenceTimer = null;
+    // A real interview is spoken. Where the browser can listen, the answer box is read-only captions of what was said;
+    // typing is only the fallback when voice input isn't available or has failed.
+    function syncTyping() {
+        // Voice only: the transcript is never shown, and nothing can be typed or pasted.
+        var voiceOnly = !!Rec;
+        answer.readOnly = true;
+        root.classList.toggle('iv-voice-only', voiceOnly);
+    }
+    var heardEl = document.getElementById('ivHeard'), heardShown = -1;
+    // The answer clock: from the first words until the answer is sent. About 2 minutes is a good answer; past 2.5 the practice
+    // interviewer suggests wrapping up (a strict interview just keeps time).
+    var clockEl = document.getElementById('ivClock'), clockTime = document.getElementById('ivClockTime'), clockCap = document.getElementById('ivClockCap'),
+        clockFill = document.getElementById('ivClockFill'), answerStartAt = 0;
+    function updateClock(n) {
+        if (!clockEl) return;
+        if (n === 0 || busy || finished) { answerStartAt = 0; clockEl.hidden = true; return; }
+        if (!answerStartAt) answerStartAt = Date.now();
+        var secs = Math.floor((Date.now() - answerStartAt) / 1000), over = secs >= 150;
+        clockEl.hidden = false;
+        clockTime.textContent = Math.floor(secs / 60) + ':' + (secs % 60 < 10 ? '0' : '') + (secs % 60);
+        clockFill.style.width = Math.min(100, Math.round(secs / 120 * 100)) + '%';
+        clockEl.classList.toggle('is-long', over);
+        clockCap.textContent = over && !strictMode ? (say('clockWrap') || '') : (say('clockAim') || '');
+    }
+    function updateHeard() {
+        if (!heardEl) return;
+        var n = wordCount(answer.value);
+        updateClock(n);
+        if (n === heardShown) return;
+        heardShown = n;
+        heardEl.hidden = n === 0;
+        heardEl.textContent = (say('heardWords') || '{n}').replace('{n}', n);
+    }
+    function syncAuto() { syncTyping(); root.classList.toggle('iv-handsfree', !!(autoOn && Rec && !handsFreeBroken)); if (autoBtn) autoBtn.setAttribute('aria-pressed', autoOn ? 'true' : 'false'); if (!autoOn) hideSilence(); }
+    if (Rec) syncAuto();
+    syncTyping();
+    // After the candidate has spoken and goes quiet, the Submit button itself counts the pause down ("Submitting in 4s · tap
+    // to cancel"). A tap cancels the automatic send (the mic stays on); then they press Submit when they are done, or keep talking.
+    function showSendCount(secs) {
+        var text = (say('sendingIn') || 'Submitting in {n}s · tap to cancel').replace('{n}', secs);
+        if (!sendCounting) { sendCounting = true; sendBtn.classList.add('is-counting'); sendBtn.innerHTML = '<i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> <span></span>'; }
+        sendBtn.lastChild.textContent = text;
+    }
+    function clearSendCount() {
+        if (!sendCounting) return;
+        sendCounting = false; sendBtn.classList.remove('is-counting'); sendBtn.innerHTML = sendHTML;
+    }
+    function hideSilence() { if (silenceBtn) silenceBtn.hidden = true; clearSendCount(); }
+    if (silenceBtn) silenceBtn.addEventListener('click', function () { cancelledAuto = true; hideSilence(); status.textContent = say('sendCancelled') || ''; });
+    function wordCount(t) { return (t.trim().match(/\S+/g) || []).length; }
+    // "Let me think", "give me a moment", "hmm": the candidate said they are thinking, so wait much longer.
+    var THINK_RE = patt('think');
+    var addPrompted = false, thinkAckedFor = '';
+    // The configured pause (admin: Interview experience), the same for everyone, unless they said they are thinking.
+    function silenceFor(text) {
+        return matches(THINK_RE, text.trim()) ? Math.max(cfg.thinkMs, cfg.silenceMs) : cfg.silenceMs;
+    }
+    // Said aloud to finish ("that's it", "I'm done"), or to skip the question: acted on after a short beat, not the full pause.
+    var FINISH_RE = patt('finish');
+    var SKIP_RE = patt('skip');
+    var SKIP_ANSWER = say('skipAnswer');
+    silenceTimer = setInterval(function () {
+        updateHeard();
+        // Even a one-word answer ("No.") can be completed: the pause alone decides, and any new word restarts it.
+        var ready = autoOn && Rec && listening && !busy && !finished && !cancelledAuto && !stage.classList.contains('needs-tap') &&
+            stage.dataset.state !== 'speaking' && wordCount(answer.value) >= 1;
+        if (!ready) { hideSilence(); return; }
+        var wait = silenceFor(answer.value), quiet = Date.now() - lastSpeechAt, left = wait - quiet;
+        if (quiet < 900 || Date.now() - lastTextAt < 800) { hideSilence(); return; } // still talking, or the text is still settling
+        var txt = answer.value.trim();
+        if (quiet >= 1200 && SKIP_ANSWER && matches(SKIP_RE, txt)) { answer.value = SKIP_ANSWER; baseText = SKIP_ANSWER; send(); return; }
+        if (quiet >= 1200 && matches(FINISH_RE, txt)) { send(); return; }
+        // They said they are thinking: acknowledge once instead of counting down.
+        if (matches(THINK_RE, txt) && thinkAckedFor !== txt && quiet > 1500 && say('thinkAck', strictMode)) {
+            thinkAckedFor = txt; hideSilence();
+            speak(say('thinkAck', strictMode), { resume: true, onDone: function () { lastSpeechAt = Date.now(); } });
+            return;
+        }
+        if (left <= 0) { hideSilence(); send(); return; }
+        // The pause itself is the signal, like a person finishing their turn. The Submit button shows how long is left and a
+        // tap cancels the send (they can also just keep talking). In every mode, but not while they said they are thinking.
+        if (cfg.cancelBar && !matches(THINK_RE, txt)) showSendCount(Math.max(1, Math.ceil(left / 1000)));
+        else hideSilence();
+    }, 150);
+
+    // ── Waiting room and breathing countdown ────────────────────────────────
+    function showLobby() {
+        return new Promise(function (resolve) {
+            var box = document.getElementById('ivLobby'), go = document.getElementById('ivLobbyStart'), clock = document.getElementById('ivLobbyClock');
+            if (!box || !go) { resolve(); return; }
+            var left = Math.max(0, Math.round((endsAt - serverNow()) / 60000));
+            if (clock) clock.textContent = 'Your interview time starts when you press Start and the first question is read out.';
+            box.hidden = false; go.focus();
+            go.addEventListener('click', function () { box.hidden = true; resolve(); }, { once: true });
+        });
+    }
+    function showBreath(seconds) {
+        return new Promise(function (resolve) {
+            var box = document.getElementById('ivBreath'), label = document.getElementById('ivBreathLabel'), leftEl = document.getElementById('ivBreathLeft'), skip = document.getElementById('ivBreathSkip');
+            if (!box) { resolve(); return; }
+            var t0 = Date.now(), fin = false, iv;
+            function end() { if (fin) return; fin = true; clearInterval(iv); box.hidden = true; resolve(); }
+            function frame() {
+                var el = (Date.now() - t0) / 1000, rem = Math.ceil(seconds - el);
+                if (rem <= 0) { end(); return; }
+                label.textContent = Math.floor(el / 4) % 2 === 0 ? 'Breathe in' : 'Breathe out';
+                leftEl.textContent = rem + 's';
+            }
+            box.hidden = false; frame(); iv = setInterval(frame, 250);
+            skip.focus();
+            skip.addEventListener('click', end, { once: true });
+        });
+    }
+
+    // ── Server calls ─────────────────────────────────────────────────────────
+    function post(url, body) {
+        return fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
+            .then(function (r) {
+                return r.json().catch(function () { return {}; }).then(function (j) {
+                    if (!r.ok) { var e = new Error(j.message || 'Something went wrong.'); e.retry = !!j.retry || r.status >= 500; throw e; }
+                    return j;
+                });
+            }, function () {
+                // fetch itself failed (connection dropped): say so, and keep the answer for a resend.
+                var e = new Error('Connection lost.'); e.retry = true; throw e;
+            });
+    }
+    function showError(msg) { errEl.textContent = msg; errEl.hidden = !msg; }
+    function setBusy(on, label) {
+        busy = on;
+        sendBtn.disabled = on; endBtn.disabled = on; answer.readOnly = true;
+        if (closeBtn) closeBtn.disabled = on;
+        status.textContent = on ? label : '';
+        if (on) setStage('thinking', finished ? 'Scoring…' : 'Thinking…'); else settle();
+    }
+
+    // ── Integrity signals: pasted text, leaving the interview screen ─────────
+    // Counted per answer and sent with it; an organisation sees them as signals to review (never scored).
+    var pastedChars = 0, awayCount = 0, awayMs = 0, awaySince = 0;
+    // An interview answer is spoken or typed by the candidate, never pasted: the paste is refused (and still counted).
+    function refuse(why) { status.textContent = why; showError(''); }
+    answer.addEventListener('paste', function (e) {
+        var text = (e.clipboardData || window.clipboardData) ? (e.clipboardData || window.clipboardData).getData('text') : '';
+        pastedChars += (text || '').length;
+        e.preventDefault();
+        refuse('Pasting isn’t allowed in an interview. Say your answer' + (answer.readOnly ? '.' : ' or type it.'));
+    });
+    answer.addEventListener('drop', function (e) { e.preventDefault(); refuse('Dropping text in isn’t allowed in an interview.'); });
+    answer.addEventListener('cut', function (e) { e.preventDefault(); });
+    answer.addEventListener('beforeinput', function (e) {
+        if (e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop' || e.inputType === 'insertFromYank' || e.inputType === 'insertReplacementText') {
+            e.preventDefault();
+            refuse('Pasting isn’t allowed in an interview.');
+        }
+    });
+    function goneAway() {
+        if (awaySince || finished || busy || checking) return;
+        awaySince = Date.now(); awayCount++;
+    }
+    function cameBack() {
+        if (!awaySince) return;
+        if (document.visibilityState === 'hidden' || !document.hasFocus()) return;
+        awayMs += Date.now() - awaySince; awaySince = 0;
+    }
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') goneAway(); else cameBack(); });
+    window.addEventListener('blur', goneAway);
+    window.addEventListener('focus', cameBack);
+    function signals() {
+        var away = awayMs + (awaySince ? Date.now() - awaySince : 0);
+        return { pastedChars: pastedChars, awayCount: awayCount, awayMs: away };
+    }
+    function resetSignals() { pastedChars = 0; awayCount = 0; awayMs = 0; awaySince = 0; if (eye) eye.reset(); }
+
+    // While the next question is being prepared the interviewer says one short line, like a person would,
+    // instead of leaving a silent gap. Canned lines only (no AI call); a strict interviewer stays neutral.
+
+
+    var ackAt = 0, ackIdx = Math.floor(Math.random() * 6);
+    function ackLine() {
+        if (finished || !('speechSynthesis' in window)) return;
+        var list = sayList('acks', strictMode);
+        if (!list.length) return;
+        ackIdx = (ackIdx + 1) % list.length;
+        ackAt = Date.now();
+        speak(list[ackIdx], {});
+    }
+    // The next question waits for the line to finish instead of cutting it off.
+    function afterAck(fn) {
+        var tries = 0;
+        (function wait() {
+            var speaking = ackAt && Date.now() - ackAt < 4000 && window.speechSynthesis && window.speechSynthesis.speaking;
+            if (speaking && tries++ < 30) { setTimeout(wait, 100); return; }
+            var spokeAck = !!ackAt; ackAt = 0;
+            if (spokeAck) setTimeout(fn, 450); else fn(); // a short beat, as a person would take before the next question
+        })();
+    }
+
+    // How the answer landed, in a person's words (the server only says "strong" or "weak", never a number).
+
+    var reactIdx = 0;
+    function reactionLine(kind) {
+        var list = kind === 'strong' ? sayList('reactStrong') : kind === 'weak' ? sayList('reactWeak') : [];
+        return list.length ? list[reactIdx++ % list.length] : '';
+    }
+    // Pace: spoken answers are timed (audible seconds), so a rushed or very slow delivery gets one quiet on-screen tip.
+    var paceHints = 0;
+    function paceHint(text, ms) {
+        var words = wordCount(text);
+        if (paceHints >= 2 || words < 25 || ms < 10000) return '';
+        var wpm = words / (ms / 60000);
+        if (wpm > 185) return 'You were speaking quite fast. Slow down a little and pause between points.';
+        if (wpm < 85) return 'You were speaking slowly. A steadier pace sounds more confident.';
+        return '';
+    }
+
+    function send() {
+        if (busy || finished) return; // Ctrl+Enter while the interviewer is thinking would resend the same answer
+        var text = answer.value.trim();
+        if (!text) {
+            if (rec && !listening && !finished) { showError(''); startListening(); status.textContent = 'Listening… say your answer, then tap Submit.'; return; }
+            showError(rec ? 'Nothing heard yet. Say your answer out loud, then tap Submit. “I don’t know” is a fine answer too.' : 'Say your answer first.');
+            return;
+        }
+        stopListening(); showError(''); addPrompted = false; thinkAckedFor = '';
+        setBusy(true, 'Interviewer is thinking…');
+        var sentKey = draftKey();
+        var body = usedVoice ? { answer: text, typed: false, speakingMs: voicedMs } : { answer: text, typed: true };
+        var ackTimer = setTimeout(function () { ackLine(); }, 1100);
+        var pace = usedVoice ? paceHint(text, voicedMs) : '';
+        var sig = signals();
+        body.pastedChars = sig.pastedChars; body.awayCount = sig.awayCount; body.awayMs = sig.awayMs;
+        var gz = usedVoice && eye ? eye.peek() : null; // eye contact: three percentages, spoken answers only
+        if (gz) { body.gazeSamples = gz.gazeSamples; body.gazeLookPct = gz.gazeLookPct; body.gazeFacePct = gz.gazeFacePct; }
+        post('/api/interviews/' + encodeURIComponent(id) + '/answer', body)
+            .then(function (step) {
+                clearTimeout(ackTimer);
+                answer.value = ''; baseText = ''; usedVoice = false; voicedMs = 0;
+                resetSignals();
+                clearDraft(sentKey);
+                if (step.done) { finish(); return; }
+                qEl.textContent = step.question; topicEl.textContent = step.topic || '';
+                countEl.textContent = 'Question ' + step.questionNumber;
+                setBusy(false);
+                thoughtDone = false; lastSpeechAt = Date.now();
+                // If no acknowledgement was needed while waiting, the reaction to the answer leads into the question.
+                var lead = ackAt ? '' : reactionLine(step.reaction);
+                afterAck(function () { speak((lead ? lead + ' ' : '') + step.question, { question: true }); });
+                if (pace) { paceHints++; if (window.IqToast) IqToast.show(pace, 'info', { duration: 8000 }); }
+                answer.focus();
+            })
+            .catch(function (e) {
+                // The answer stays in the box — nothing is lost; resend when ready.
+                clearTimeout(ackTimer); quiet();
+                setBusy(false);
+                showError(e.retry ? e.message + ' Your answer is kept — tap Submit again.' : e.message);
+            });
+    }
+
+    // The progress page after the interview: the report takes a while to write, so say what is happening (steps move on a
+    // timer, the bar eases towards 92% and only the real answer from the server completes it).
+    var reportTimer = null;
+    function showReportProgress() {
+        var box = document.getElementById('ivReport');
+        if (!box) return;
+        var fill = document.getElementById('ivReportFill'), bar = document.getElementById('ivReportBar'), note = document.getElementById('ivReportNote');
+        var steps = box.querySelectorAll('#ivReportSteps li');
+        var started = Date.now();
+        box.hidden = false;
+        function setStep(active) {
+            steps.forEach(function (li, i) {
+                var icon = li.querySelector('i');
+                li.className = i < active ? 'is-done' : i === active ? 'is-active' : '';
+                icon.className = i < active ? 'fa-solid fa-circle-check' : i === active ? 'fa-solid fa-circle-notch fa-spin' : 'fa-regular fa-circle';
+            });
+        }
+        function tick() {
+            var t = (Date.now() - started) / 1000;
+            var pct = Math.round(92 * (1 - Math.exp(-t / 14)));
+            fill.style.width = pct + '%'; bar.setAttribute('aria-valuenow', String(pct));
+            setStep(t < 4 ? 1 : t < 12 ? 2 : 3);
+            if (note && t > 40) note.hidden = false;
+        }
+        tick();
+        clearInterval(reportTimer);
+        reportTimer = setInterval(tick, 500);
+    }
+    function hideReportProgress() {
+        clearInterval(reportTimer);
+        var box = document.getElementById('ivReport');
+        if (box) box.hidden = true;
+    }
+    function completeReportProgress() {
+        clearInterval(reportTimer);
+        var fill = document.getElementById('ivReportFill'), bar = document.getElementById('ivReportBar'), sub = document.getElementById('ivReportSub');
+        if (fill) fill.style.width = '100%';
+        if (bar) bar.setAttribute('aria-valuenow', '100');
+        var steps = document.querySelectorAll('#ivReportSteps li');
+        steps.forEach(function (li) { li.className = 'is-done'; var i = li.querySelector('i'); if (i) i.className = 'fa-solid fa-circle-check'; });
+        if (sub) sub.textContent = 'Your report is ready.';
+    }
+
+    function finish() {
+        if (finished) return;
+        finished = true; stopListening();
+        quiet();
+        // A real interviewer closes the call: the thank-you plays while the report is being scored.
+        var bye = say('closing', strictMode);
+        if (bye) speak(bye, {});
+        // The interview is over: camera off, no more photos, nothing more to flag.
+        if (proctor) { proctor.stop(); proctor = null; }
+        if (presence) { presence.stop(); presence = null; }
+        if (guard) guard.disarm();
+        stopMeter();
+        if (selfVid && selfVid.srcObject) selfVid.srcObject.getTracks().forEach(function (t) { t.stop(); });
+        setBusy(true, '');
+        showReportProgress();
+        post('/api/interviews/' + encodeURIComponent(id) + '/finish')
+            .then(function (j) {
+                if (window.iqTrack) iqTrack('interview_finish');
+                completeReportProgress();
+                // Over: no answer text should stay behind in this browser (a shared computer).
+                try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('iv-draft:' + id + ':') === 0) localStorage.removeItem(k); }); } catch (x) { /* storage off */ }
+                // The report page also routes an unscored (no answers) interview back to the right list.
+                setTimeout(function () { window.location.href = j.reportUrl || backUrl; }, 450);
+            })
+            .catch(function (e) {
+                hideReportProgress();
+                finished = false; setBusy(false); settle();
+                showError(e.message + ' Tap “End & get report” to try again.');
+            });
+    }
+
+    // ── Draft: a reload or a crashed tab mustn't lose an answer in progress ───────────────
+    // Kept per question in this browser only; cleared once the server has the answer.
+    function draftKey() { return 'iv-draft:' + id + ':' + (countEl.textContent || ''); }
+    function saveDraft() { try { if (answer.value.trim()) localStorage.setItem(draftKey(), answer.value); else localStorage.removeItem(draftKey()); } catch (x) { /* storage off */ } }
+    function clearDraft(key) { try { localStorage.removeItem(key || draftKey()); } catch (x) { /* storage off */ } }
+    try {
+        var saved = localStorage.getItem(draftKey());
+        if (saved && !answer.value) { answer.value = saved; status.textContent = 'Your unsent answer was restored.'; }
+    } catch (x) { /* storage off */ }
+    var draftTimer = null;
+    answer.addEventListener('input', function () { lastSpeechAt = Date.now(); lastTextAt = Date.now(); hideSilence(); clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 400); });
+
+    sendBtn.addEventListener('click', function () {
+        if (sendCounting) { cancelledAuto = true; clearSendCount(); status.textContent = say('sendCancelled') || ''; return; }
+        send();
+    });
+    // End (bottom bar) and the close button (top corner) both leave the call: the interview is scored on
+    // what was answered, like hanging up a real one. Nothing is lost without asking first.
+    function confirmEnd() {
+        if (busy || finished) return;
+        if (window.IntQuesConfirm && IntQuesConfirm.show) {
+            IntQuesConfirm.show({ title: 'End the interview?', body: 'You’ll get a report on the questions answered so far. The interview can’t be resumed after this.', confirmText: 'End & get report', cancelText: 'Stay in interview', danger: true }).then(function (ok) { if (ok) finish(); });
+        } else { finish(); } // the dialog script is site-wide; without it the click that asked to end still ends it
+    }
+    endBtn.addEventListener('click', confirmEnd);
+    if (closeBtn) closeBtn.addEventListener('click', confirmEnd);
+
+    // ── Full screen, like a video call ───────────────────────────────────────
+    var fullBtn = document.getElementById('ivFull');
+    var docEl = document.documentElement;
+    var canFull = !!(document.fullscreenEnabled && docEl.requestFullscreen);
+    function isFull() { return !!document.fullscreenElement; }
+    function enterFull() {
+        if (!canFull || isFull()) return;
+        try { var p = docEl.requestFullscreen({ navigationUI: 'hide' }); if (p && p.catch) p.catch(function () {}); } catch (x) { /* not allowed here */ }
+    }
+    function syncFull() {
+        if (!fullBtn) return;
+        var on = isFull();
+        fullBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+        fullBtn.title = on ? 'Exit full screen' : 'Full screen';
+        fullBtn.innerHTML = '<i class="fa-solid ' + (on ? 'fa-compress' : 'fa-expand') + '" aria-hidden="true"></i>';
+    }
+    if (fullBtn && canFull) {
+        fullBtn.hidden = false;
+        fullBtn.addEventListener('click', function () {
+            if (isFull()) { var p = document.exitFullscreen(); if (p && p.catch) p.catch(function () {}); } else enterFull();
+        });
+        document.addEventListener('fullscreenchange', syncFull);
+    }
+    answer.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) send(); });
+
+    // ── Camera + microphone (self-view in the corner of the call) ───────────
+    var selfBox = document.getElementById('ivSelf');
+    var selfVid = selfBox && selfBox.querySelector('video');
+    var devicesOk = false, checking = false, asked = false;
+    // Proctored assignment: camera photos at random times go to the organisation (exam-proctor.js,
+    // /api/proctor/snapshot), exactly as in a proctored exam. Consent was given before starting.
+    var proctorAttempt = root.dataset.proctorAttempt || null;
+    var proctor = null;
+    var camState = document.getElementById('ivCamState');
+    function setCam(on) {
+        if (!camState) return;
+        camState.classList.toggle('is-off', !on);
+        camState.querySelector('.ivz-ctl-label').textContent = on ? 'Camera on' : 'Camera off';
+        camState.querySelector('i').className = 'fa-solid ' + (on ? 'fa-video' : 'fa-video-slash');
+    }
+    setCam(false);
+    // ── Eye contact coach (opt-in, on this device only; see eye-contact.js) ──────────────
+    // Downloads about 7 MB once (browser-cached), then checks the self-view about 3 times a second. Only three
+    // percentages per answer are sent with the answer; nothing from the camera is stored or uploaded.
+    var eye = null, eyeWanted = false, eyeBtn = document.getElementById('ivEye'), eyeLabel = document.getElementById('ivEyeLabel');
+    function eyeSay(text, pressed, disabled) {
+        if (eyeLabel) eyeLabel.textContent = text;
+        if (eyeBtn) { eyeBtn.setAttribute('aria-pressed', pressed ? 'true' : 'false'); eyeBtn.disabled = !!disabled; }
+    }
+    function eyeStart() {
+        if (eye || !eyeWanted || !devicesOk || !selfVid) return;
+        eyeSay('Loading eye coach…', true, true);
+        var c = window.IqEyeContact.create(selfVid, function () { return !busy && !finished; });
+        c.start().then(function () { eye = c; eyeSay('Eye coach on', true, false); })
+            .catch(function () { eyeWanted = false; eyeSay('Eye coach not available', false, true); });
+    }
+    if (eyeBtn && cfg.eye && window.IqEyeContact && typeof WebAssembly === 'object') {
+        eyeBtn.hidden = false;
+        eyeWanted = stored('iq-iv-eye') === '1';
+        eyeBtn.addEventListener('click', function () {
+            if (eye) { eye.stop(); eye = null; eyeWanted = false; store('iq-iv-eye', '0'); eyeSay('Eye contact coach', false, false); return; }
+            eyeWanted = true; store('iq-iv-eye', '1'); eyeStart();
+        });
+    }
+    // ── Proctoring: an interview is a real call, so leaving it is not allowed ────────────────────────────
+    // The exam guard (exam-integrity.js) reports each event to the server, which counts the strikes (a reload cannot
+    // reset them) and ends the interview at the limit: what was answered is scored and the organisation sees it was ended
+    // for violations. The face check runs in the browser (face-presence.js); a face leaving the picture is reported but
+    // never ends the interview, a second face is a strike. Nothing from the camera is sent except the proctored photos.
+    var MAX_STRIKES = 3;
+    var guard = null, presence = null, faceInfo = null, closing = false, alertEl = null, toastEl = null, toastTimer = null;
+    function ivToast(text) {
+        if (!toastEl) {
+            toastEl = document.createElement('div');
+            toastEl.className = 'ivz-toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite');
+            document.body.appendChild(toastEl);
+        }
+        toastEl.textContent = text; toastEl.classList.add('is-on');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 6000);
+    }
+    function closeAlert() { if (alertEl) { alertEl.remove(); alertEl = null; } }
+    /** A popup that must be read: title, text, a "Violation n of 3" meter, and a button (none = a wait screen). */
+    function showAlert(o) {
+        closeAlert();
+        var ov = document.createElement('div');
+        ov.className = 'ivz-alert'; ov.setAttribute('role', 'alertdialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'ivzAlertTitle');
+        var box = document.createElement('div'); box.className = 'ivz-alert-box' + (o.fatal ? ' is-fatal' : '');
+        var ico = document.createElement('div'); ico.className = 'ivz-alert-ico';
+        ico.innerHTML = '<i class="fa-solid ' + (o.fatal ? 'fa-ban' : 'fa-triangle-exclamation') + '" aria-hidden="true"></i>';
+        var h = document.createElement('h2'); h.id = 'ivzAlertTitle'; h.textContent = o.title;
+        var p = document.createElement('p'); p.textContent = o.body;
+        box.appendChild(ico); box.appendChild(h); box.appendChild(p);
+        if (o.meter) {
+            var m = document.createElement('div'); m.className = 'ivz-alert-meter'; m.setAttribute('aria-label', o.meter);
+            for (var i = 0; i < MAX_STRIKES; i++) { var d = document.createElement('span'); if (i < o.count) d.className = 'on'; m.appendChild(d); }
+            var mt = document.createElement('b'); mt.textContent = o.meter; box.appendChild(m); box.appendChild(mt);
+        }
+        if (o.note) { var n = document.createElement('p'); n.className = 'ivz-alert-note'; n.textContent = o.note; box.appendChild(n); }
+        if (o.button) {
+            var b = document.createElement('button'); b.type = 'button'; b.className = 'ivz-alert-btn'; b.textContent = o.button;
+            b.addEventListener('click', function () { closeAlert(); if (o.onClose) o.onClose(); });
+            box.appendChild(b);
+            setTimeout(function () { b.focus(); }, 0);
+        } else {
+            var w = document.createElement('div'); w.className = 'ivz-alert-wait'; w.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>';
+            box.appendChild(w);
+        }
+        ov.appendChild(box); document.body.appendChild(ov); alertEl = ov;
+    }
+    function warnViolation(type, message, count, max) {
+        if (finished || closing) return;
+        showAlert({
+            title: 'Not allowed during the interview', body: message, count: count, meter: 'Violation ' + count + ' of ' + max,
+            note: 'At ' + max + ' the interview ends and is reported to ' + (assigned ? 'the organisation' : 'your record') + ' as a violation.',
+            button: 'I understand, continue',
+            onClose: function () { if (guard) guard.acknowledge(); }
+        });
+    }
+    /** The strike limit was reached (the server has ended and scored the interview, or is about to). */
+    function endForViolations(message) {
+        if (closing) return;
+        closing = true; finished = true;
+        stopListening(); quiet();
+        if (proctor) { proctor.stop(); proctor = null; }
+        if (presence) { presence.stop(); presence = null; }
+        stopMeter();
+        if (selfVid && selfVid.srcObject) selfVid.srcObject.getTracks().forEach(function (t) { t.stop(); });
+        if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (x) { /* nothing to leave */ } }
+        showAlert({
+            fatal: true, title: 'Interview ended',
+            body: (message ? message + ' ' : '') + 'You reached ' + MAX_STRIKES + ' violations, so this interview has been ended and reported as a violation. The answers you gave are being scored.'
+        });
+        var gone = false;
+        function go(url) {
+            if (gone) return; gone = true;
+            try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('iv-draft:' + id + ':') === 0) localStorage.removeItem(k); }); } catch (x) { /* storage off */ }
+            window.location.href = url || ('/interviews/' + encodeURIComponent(id));
+        }
+        // The server answers the last report once it has ended and scored the interview; if that answer is lost, ask it to finish.
+        closing = { go: go };
+        setTimeout(function () {
+            post('/api/interviews/' + encodeURIComponent(id) + '/finish').then(function (j) { go(j.reportUrl); }).catch(function () { go(); });
+        }, 12000);
+    }
+    function startProctoring(stream) {
+        if (!guard && window.ExamIntegrity) {
+            guard = new ExamIntegrity({
+                maxViolations: MAX_STRIKES, attemptId: id, skipFullscreen: true, armed: false,
+                reportUrl: '/api/interviews/' + encodeURIComponent(id) + '/violation',
+                onWarning: warnViolation,
+                onTerminate: function (type, message) { endForViolations(message); },
+                onServer: function (d) { if (d && d.terminated) { if (!closing) endForViolations(); if (closing && closing.go) setTimeout(closing.go, 1800); } }
+            });
+            // Strikes already on record (a reload does not give them back).
+            guard.violationCount = parseInt(root.dataset.strikes, 10) || 0;
+            guard.start();
+        }
+        if (guard) guard.arm();
+        if (presence) { presence.stop(); presence = null; }
+        if (window.IqFacePresence && selfVid) {
+            presence = IqFacePresence.create(selfVid, {
+                everyMs: 1000, noFaceMs: 6000, multiSamples: 5,
+                active: function () { return !finished && !checking; },
+                onEvent: function (ev) {
+                    if (!guard || finished) return;
+                    if (ev === 'no-face') { guard.note('no-face'); ivToast('We can’t see you. Please sit in front of the camera and keep your face in the picture.'); }
+                    else if (ev === 'face-back') guard.note('face-back');
+                    else if (ev === 'multiple-faces') guard.register('multiple-faces');
+                }
+            });
+            presence.start().catch(function () { presence = null; });
+        }
+    }
+
+    function useDevices(stream) {
+        devicesOk = true;
+        setTimeout(eyeStart, 0);
+        startProctoring(stream);
+        setCam(true);
+        startMeter(stream);
+        if (selfVid) { selfVid.srcObject = stream; var p = selfVid.play(); if (p && p.catch) p.catch(function () {}); selfBox.hidden = false; }
+        if (proctorAttempt && window.ExamProctor && selfVid) {
+            if (proctor) { proctor.stream = null; proctor.stop(); }
+            proctor = new ExamProctor({ videoEl: selfVid, attemptId: proctorAttempt, monitorAudio: false });
+            proctor.stream = stream;
+            proctor.start();
+        }
+        stream.getTracks().forEach(function (t) {
+            t.addEventListener('ended', function () {
+                // Turning the camera or microphone off in the middle of an interview is a strike (as in an exam).
+                if (guard && !finished && devicesOk) guard.register(t.kind === 'video' ? 'camera-blocked' : 'mic-blocked');
+                devicesLost();
+            });
+        });
+    }
+    function devicesLost() {
+        if (!devicesOk || finished || closing) return;
+        devicesOk = false;
+        setCam(false);
+        if (selfBox) selfBox.hidden = true;
+        if (proctor) { proctor.stop(); proctor = null; }
+        if (presence) { presence.stop(); presence = null; }
+        stopMeter();
+        quiet();
+        stopListening();
+        requireDevices('Your camera or microphone turned off. Turn both back on to continue — the clock is still running.');
+    }
+    function requireDevices(intro) {
+        if (!window.IntQuesDeviceCheck || checking) return Promise.resolve(true);
+        checking = true;
+        if (guard) guard.disarm(); // nothing done while the check is open is a violation
+        return IntQuesDeviceCheck.run({
+            title: asked ? 'Camera or microphone is off' : 'Ready when you are',
+            intro: intro,
+            confirmText: 'Continue interview',
+            cancelText: 'Leave for now',
+            // The first check also makes sure the candidate is heard ("say hello"): a dead or muted microphone is found here, not
+            // after the first question. Coming back after the devices were lost, it only needs the devices on again.
+            requireSpeech: !asked,
+            requireRecognition: true,
+            // The candidate must be on camera, alone, before the interview starts (and again after the camera comes back).
+            requireFace: true,
+            onFace: function (r) { faceInfo = r; },
+            keepStream: true,
+            note: (proctorAttempt
+                ? 'Like a real video interview, keep your camera and microphone on. This interview is proctored: camera photos are taken at random times and shared with the organisation.'
+                : 'Like a real video interview, keep your camera and microphone on. Your camera is shown only to you and is never recorded.')
+                + ' Stay on this screen: leaving it, pasting or a second person on camera are violations, and ' + MAX_STRIKES + ' end the interview.'
+                + (assigned ? ' Pasted answers and time spent away from this screen are shared with the organisation.' : '')
+        }).then(function (stream) {
+            checking = false;
+            asked = true;
+            if (!stream) { window.location.href = backUrl; return false; }
+            enterFull(); // still inside the Continue click, so the browser allows it
+            useDevices(stream);
+            // For the reviewer: the face was seen before the interview began (or this browser could not check).
+            if (guard && faceInfo) guard.note(faceInfo.unavailable ? 'face-check-unavailable' : 'face-verified');
+            return true;
+        });
+    }
+
+    // Check devices, then read the first question aloud: the Continue click also lets the browser speak.
+    requireDevices('Your interviewer is ready. Check that your camera and microphone are on, then continue — the first question will be read aloud.')
+        .then(function (ok) {
+            if (ok === false) return;
+            // Waiting room, then a calm breath, then the first question. Only before the first question: a
+            // reload mid-interview goes straight back in. The interview clock started when the session was
+            // created, and POST /begin restarts it once the lobby and breath are done, so none of this comes out of
+            // the candidate's minutes. The server accepts begin only within 3 minutes of creating the interview, so
+            // the lobby and breath are skipped when more than ~2 minutes have already gone.
+            var startedAt = new Date(root.dataset.startedAt).getTime();
+            var enough = cfg.first && (!startedAt || serverNow() - startedAt < 120000);
+            var chain = Promise.resolve();
+            if (cfg.first && enough && cfg.lobby) chain = chain.then(showLobby);
+            if (cfg.first && enough && cfg.breath > 0) chain = chain.then(function () { return showBreath(Math.min(cfg.breath, 30)); });
+            chain.then(function () {
+                if (!cfg.first) return;
+                return fetch('/api/interviews/' + id + '/begin', { method: 'POST', credentials: 'same-origin' })
+                    .then(function (r) { return r.ok ? r.json() : null; })
+                    .then(function (j) { if (j && j.endsAt) { endsAt = new Date(j.endsAt).getTime(); } })
+                    .catch(function () { /* the original clock stays: nothing is lost */ });
+            }).then(function () {
+                setTimeout(function () {
+                    var ask = function () { speak(qEl.textContent, { question: true }); };
+                    // The first thing a real interviewer does is say hello, not read out a question.
+                    if (cfg.first && 'speechSynthesis' in window && say('greeting', strictMode)) {
+                        speak(say('greeting', strictMode), { onDone: function () { setTimeout(ask, 500); } });
+                    } else ask();
+                }, 300);
+            });
+        });
+})();

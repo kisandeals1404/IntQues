@@ -1,1 +1,50 @@
-!function(){"use strict";var t=document.querySelector("[data-pay-order]");if(t){var e=t.getAttribute("data-pay-order"),n=t.getAttribute("data-pay-failed"),i=t.querySelector("[data-pay-note]"),a=Date.now(),o=null,r=!1,s=!1;document.addEventListener("visibilitychange",function(){"visible"!==document.visibilityState||s||r||(clearTimeout(o),u())}),u()}function u(){s||r||(r=!0,fetch("/api/payments/order-status?orderId="+encodeURIComponent(e),{credentials:"same-origin"}).then(function(t){if(429===t.status)return{status:"RETRY"};if(!t.ok)throw new Error("status "+t.status);return t.json()}).then(function(t){return"PAID"===t.status?(s=!0,void location.reload()):"FAILED"===t.status||"EXPIRED"===t.status?(s=!0,void location.replace(n)):void 0}).catch(function(){i&&(i.textContent="Waiting for your internet connection… Your payment is safe.")}).then(function(){if(r=!1,!s)if(Date.now()-a>3e5){s=!0;var e=t.querySelector(".pay-icon--spin");e&&e.classList.add("pay-icon--idle")}else o=setTimeout(u,3e3)}))}}();
+/* /payment/success while the bank hasn't confirmed yet (the "We're confirming your payment" state):
+ * asks the server every 3s (GET /api/payments/order-status, which checks with Razorpay and activates a
+ * captured payment itself) and moves on by itself — paid: reload this page as the success page; failed or
+ * expired: go to the failure page. Stops after 5 minutes (a UPI request is valid about that long); the
+ * server keeps checking and emails the buyer either way, so the page just says so. */
+(function () {
+  'use strict';
+  var card = document.querySelector('[data-pay-order]');
+  if (!card) return;
+  var orderId = card.getAttribute('data-pay-order');
+  var failedUrl = card.getAttribute('data-pay-failed');
+  var note = card.querySelector('[data-pay-note]');
+  var started = Date.now();
+  var timer = null, inFlight = false, stopped = false;
+
+  function check() {
+    if (stopped || inFlight) return;
+    inFlight = true;
+    fetch('/api/payments/order-status?orderId=' + encodeURIComponent(orderId), { credentials: 'same-origin' })
+      .then(function (r) {
+        if (r.status === 429) return { status: 'RETRY' };
+        if (!r.ok) throw new Error('status ' + r.status);
+        return r.json();
+      })
+      .then(function (s) {
+        if (s.status === 'PAID') { stopped = true; location.reload(); return; }
+        if (s.status === 'FAILED' || s.status === 'EXPIRED') { stopped = true; location.replace(failedUrl); return; }
+      })
+      .catch(function () {
+        if (note) note.textContent = 'Waiting for your internet connection… Your payment is safe.';
+      })
+      .then(function () {
+        inFlight = false;
+        if (stopped) return;
+        if (Date.now() - started > 5 * 60 * 1000) {
+          stopped = true;
+          var spin = card.querySelector('.pay-icon--spin');
+          if (spin) spin.classList.add('pay-icon--idle');
+          return;
+        }
+        timer = setTimeout(check, 3000);
+      });
+  }
+
+  // Coming back from the UPI app: check straight away.
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && !stopped && !inFlight) { clearTimeout(timer); check(); }
+  });
+  check();
+})();

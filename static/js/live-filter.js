@@ -1,1 +1,75 @@
-!function(){"use strict";document.querySelectorAll("form[data-live-filter]").forEach(function(t){var e=document.querySelector(t.getAttribute("data-live-filter"));if(e&&"get"===(t.method||"get").toLowerCase()){var r=null,n=null,o=null,a=!1;t.addEventListener("submit",function(t){a?a=!1:(t.preventDefault(),i())}),document.addEventListener("click",function(t){(t.target&&t.target.closest?t.target.closest(".fs-apply, .fs-chip, .fs-clear, [data-fs-apply]"):null)&&(a=!0)},!0),t.querySelectorAll('input[type="text"], input[type="search"]').forEach(function(t){t.addEventListener("input",function(){clearTimeout(n),n=setTimeout(i,350)})})}function i(){var n=function(){var e=new URLSearchParams;new FormData(t).forEach(function(t,r){""!==t&&"page"!==r&&e.append(r,t)});var r=e.toString();return t.action.split("?")[0]+(r?"?"+r:"")}();n!==o&&(o=n,r&&r.abort(),r="function"==typeof AbortController?new AbortController:null,e.setAttribute("aria-busy","true"),fetch(n,{credentials:"same-origin",headers:{"X-Requested-With":"fetch"},signal:r?r.signal:void 0}).then(function(t){if(!t.ok||t.redirected)throw new Error("reload");return t.text()}).then(function(r){var o=(new DOMParser).parseFromString(r,"text/html").querySelector(t.getAttribute("data-live-filter"));if(!o)throw new Error("reload");e.innerHTML=o.innerHTML,e.removeAttribute("aria-busy"),history.replaceState(null,"",n)}).catch(function(t){t&&"AbortError"===t.name||(window.location.href=n)}))}})}();
+/**
+ * Live filtering for list pages: <form data-live-filter="#regionId">. Typing in the form's text box
+ * (debounced) or changing a filter fetches the same GET page and swaps only the results region,
+ * so there is no Search click and the text box keeps focus (QA 2026-12-11 #21).
+ * Without JavaScript, or if the fetch fails, the form still submits normally.
+ * On phones the filter sheet's "Apply" keeps its full reload, so its applied-filter chips stay right.
+ */
+(function () {
+    'use strict';
+    var TYPE_DEBOUNCE_MS = 350;
+
+    document.querySelectorAll('form[data-live-filter]').forEach(function (form) {
+        var region = document.querySelector(form.getAttribute('data-live-filter'));
+        if (!region || (form.method || 'get').toLowerCase() !== 'get') return;
+        var pending = null;
+        var typingTimer = null;
+        var lastUrl = null;
+        var fromSheet = false;
+
+        function urlFor() {
+            var params = new URLSearchParams();
+            new FormData(form).forEach(function (value, key) {
+                if (value !== '' && key !== 'page') params.append(key, value);
+            });
+            var qs = params.toString();
+            return form.action.split('?')[0] + (qs ? '?' + qs : '');
+        }
+
+        function refresh() {
+            var url = urlFor();
+            if (url === lastUrl) return;
+            lastUrl = url;
+            if (pending) pending.abort();
+            pending = typeof AbortController === 'function' ? new AbortController() : null;
+            region.setAttribute('aria-busy', 'true');
+            fetch(url, { credentials: 'same-origin', headers: { 'X-Requested-With': 'fetch' },
+                         signal: pending ? pending.signal : undefined })
+                .then(function (res) {
+                    if (!res.ok || res.redirected) throw new Error('reload');
+                    return res.text();
+                })
+                .then(function (html) {
+                    var doc = new DOMParser().parseFromString(html, 'text/html');
+                    var next = doc.querySelector(form.getAttribute('data-live-filter'));
+                    if (!next) throw new Error('reload');
+                    region.innerHTML = next.innerHTML;
+                    region.removeAttribute('aria-busy');
+                    history.replaceState(null, '', url);
+                })
+                .catch(function (err) {
+                    if (err && err.name === 'AbortError') return;
+                    window.location.href = url;
+                });
+        }
+
+        form.addEventListener('submit', function (e) {
+            if (fromSheet) { fromSheet = false; return; } // phone filter sheet: normal reload
+            e.preventDefault();
+            refresh();
+        });
+
+        // The filter sheet's Apply button lives in a dialog outside the form's own controls.
+        document.addEventListener('click', function (e) {
+            var t = e.target && e.target.closest ? e.target.closest('.fs-apply, .fs-chip, .fs-clear, [data-fs-apply]') : null;
+            if (t) fromSheet = true;
+        }, true);
+
+        form.querySelectorAll('input[type="text"], input[type="search"]').forEach(function (input) {
+            input.addEventListener('input', function () {
+                clearTimeout(typingTimer);
+                typingTimer = setTimeout(refresh, TYPE_DEBOUNCE_MS);
+            });
+        });
+    });
+})();

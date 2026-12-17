@@ -1,1 +1,381 @@
-!function(){"use strict";function t(t){return String(null==t?"":t).replace(/[&<>"']/g,function(t){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[t]})}function e(e){var a=t(e);return(a=a.replace(/`([^`\n]{1,200})`/g,'<code class="fc-code">$1</code>')).replace(/\r?\n/g,"<br>")}function a(t){for(var e=t.slice(),a=e.length-1;a>0;a--){var n=Math.floor(Math.random()*(a+1)),i=e[a];e[a]=e[n],e[n]=i}return e}function n(t,e){var n=[],i={};return(t||[]).forEach(function(t){if(t&&t.front&&t.back){var e,a=(e=t.back,String(e||"").toLowerCase().replace(/\s+/g," ").trim());i[a]||(i[a]=!0,n.push(t))}}),n.length<4?[]:a(n).slice(0,Math.max(1,e||5)).map(function(t){var e=t.back.length,i=n.filter(function(e){return e!==t});i.sort(function(t,a){return Math.abs(t.back.length-e)-Math.abs(a.back.length-e)});var r=a(i.slice(0,6)).slice(0,3),c=a([{text:t.back,correct:!0}].concat(r.map(function(t){return{text:t.back,correct:!1}})));return{card:t,options:c}})}function i(t,e,a){var n=document.createElement(t);return e&&(n.className=e),void 0!==a&&(n.innerHTML=a),n}var r=!1;try{r=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(t){}var c={list:function(){if(!("speechSynthesis"in window))return[];function t(t){var e=(t.name||"")+" "+(t.voiceURI||""),a=0;return/natural|neural|online|premium|enhanced/i.test(e)&&(a+=10),/google/i.test(e)&&(a+=6),/en[-_]IN/i.test(t.lang)&&(a+=4),/en[-_](GB|US)/i.test(t.lang)&&(a+=2),!1===t.localService&&(a+=1),a}return(window.speechSynthesis.getVoices()||[]).filter(function(t){return/^en([-_]|$)/i.test(t.lang||"")}).sort(function(e,a){return t(a)-t(e)})},pick:function(t){var e=c.list();if(!e.length)return null;if(t)for(var a=0;a<e.length;a++)if(e[a].name===t)return e[a];return e[0]},onReady:function(t){if("speechSynthesis"in window){c.list().length&&t();try{window.speechSynthesis.addEventListener("voiceschanged",t)}catch(e){window.speechSynthesis.onvoiceschanged=t}}}},s=!1;window.FcBoost={fmt:e,speakable:function(t){return String(t||"").replace(/`/g,"")},escapeHtml:t,pref:function(t,e){try{var a=localStorage.getItem(t);return null===a?e:a}catch(t){return e}},setPref:function(t,e){try{localStorage.setItem(t,String(e))}catch(t){}},buildQuiz:n,quickCheck:function(a,c){var s=n((c=c||{}).cards,c.max||5),o=0,d=0,l=0,f=0,u=!1,h=[],p=!0;function v(){a.innerHTML=""}function g(t){var e=i("div","fcq-actions");return t.forEach(function(t){if(t){var a=i("button","fcq-btn "+(t.primary?"fcq-btn--primary":"fcq-btn--ghost"),t.html);a.type="button",t.id&&(a.id=t.id),a.addEventListener("click",t.onClick),e.appendChild(a)}}),e}var m=0;function q(){v(),u=!1,m=Date.now();var t=s[o],n=i("div","fcq-card fcq-question"),r=i("div","fcq-head");if(r.innerHTML='<span class="fcq-count">Question '+(o+1)+" of "+s.length+'</span><span class="fcq-streak'+(l>=2?" is-on":"")+'" aria-live="polite">'+(l>=2?"🔥 "+l+" in a row":"")+"</span>",n.appendChild(r),n.appendChild(function(){for(var t=i("div","fcq-progress"),e=0;e<s.length;e++){var a=e<o?s[e].wasCorrect?" is-right":" is-wrong":e===o?" is-current":"";t.appendChild(i("span","fcq-progress-seg"+a))}return t}()),n.appendChild(i("div","fcq-q",e(t.card.front))),t.card.hint){var c=i("button","fcq-hint-btn",'<i class="fa-regular fa-lightbulb" aria-hidden="true"></i> Hint');c.type="button",c.addEventListener("click",function(){c.outerHTML='<div class="fcq-hint"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i> '+e(t.card.hint)+"</div>"}),n.appendChild(c)}var d=i("div","fcq-options");d.setAttribute("role","group"),d.setAttribute("aria-label","Answer options"),t.options.forEach(function(t,a){var n=i("button","fcq-opt",'<span class="fcq-opt-key">'+"ABCD".charAt(a)+'</span><span class="fcq-opt-text">'+e(t.text)+"</span>");n.type="button",n.addEventListener("click",function(){b(a)}),d.appendChild(n)}),n.appendChild(d),n.appendChild(i("div","fcq-feedback")),a.appendChild(n)}function b(t,n){if(!u&&p&&(n||!(Date.now()-m<350))){u=!0;var r=s[o],v=r.options[t].correct;if(r.wasCorrect=v,v?(d++,l++,f=Math.max(f,l)):(l=0,h.push(r.card)),c.onRate)try{c.onRate(r.card,v)}catch(t){}for(var g=a.querySelectorAll(".fcq-opt"),q=0;q<g.length;q++)g[q].disabled=!0,r.options[q].correct?g[q].classList.add("is-correct"):q===t?g[q].classList.add("is-wrong"):g[q].classList.add("is-dim");var b=a.querySelector(".fcq-streak");b&&(b.textContent=l>=2?"🔥 "+l+" in a row":"",b.classList.toggle("is-on",l>=2));var k=a.querySelector(".fcq-feedback"),C=["Nice!","Correct!","Spot on!","You got it!","Sharp!"],w=v?'<div class="fcq-verdict is-right"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> '+C[Math.floor(Math.random()*C.length)]+"</div>":'<div class="fcq-verdict is-wrong"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Not quite.</div>';r.card.example&&(w+='<div class="fcq-example"><span>Example</span>'+e(r.card.example)+"</div>"),k.innerHTML=w,k.setAttribute("role","status");var S=i("button","fcq-btn fcq-btn--primary fcq-next",o===s.length-1?'See my score <i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>':'Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>');S.type="button",S.addEventListener("click",y),k.appendChild(S);try{S.focus({preventScroll:!0})}catch(t){}if(!v&&navigator.vibrate)try{navigator.vibrate(40)}catch(t){}}}function y(){u&&(o<s.length-1?(o++,q()):function(){v();var u=s.length,p=Math.round(d/u*100),m=100===p?["🏆","Perfect score!","You really know this topic."]:p>=80?["🎉","Great job!","Almost all of it stuck. Review the misses below."]:p>=50?["💪","Getting there","A quick re-read of the misses will lock them in."]:["📚","Keep going","Read through the cards once more, then try again — it gets easier fast."],b=i("div","fcq-card fcq-result"),y=Math.round(3.6*p);if(b.innerHTML='<div class="fcq-ring" style="--fcq-deg:'+y+'deg" role="img" aria-label="Score '+d+" of "+u+'"><div class="fcq-ring-inner"><strong>'+d+"/"+u+"</strong><span>"+p+'%</span></div></div><h2 class="fcq-title">'+m[0]+" "+m[1]+'</h2><p class="fcq-sub">'+m[2]+(f>=3?" Best streak: 🔥 "+f+".":"")+"</p>",h.length){var k=i("div","fcq-missed");k.appendChild(i("div","fcq-missed-title","Review these ("+h.length+")")),h.forEach(function(t){var a=i("div","fcq-missed-item");a.innerHTML='<div class="fcq-missed-q">'+e(t.front)+'</div><div class="fcq-missed-a">'+e(t.back)+"</div>",k.appendChild(a)}),b.appendChild(k)}b.appendChild(g([c.onContinue&&{primary:!0,html:t(c.continueLabel||"Continue")+' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>',onClick:c.onContinue},{html:'<i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Try again',onClick:function(){s=n(c.cards,c.max||5),o=0,d=0,l=0,f=0,h=[],q()}}])),a.appendChild(b),p>=80&&function(t){if(!r&&t){var e=i("div","fcq-confetti");e.setAttribute("aria-hidden","true");for(var a=["#ff6a00","#ff8c3a","#7c3aed","#22c55e","#facc15","#ec4899"],n=0;n<36;n++){var c=i("span");c.style.left=100*Math.random()+"%",c.style.background=a[n%a.length],c.style.animationDelay=.35*Math.random()+"s",c.style.animationDuration=1.1+.9*Math.random()+"s",c.style.transform="rotate("+Math.round(360*Math.random())+"deg)",e.appendChild(c)}t.appendChild(e),setTimeout(function(){e.parentNode&&e.parentNode.removeChild(e)},2600)}}(b);if(c.onFinish)try{c.onFinish(d,u)}catch(t){}}())}function k(t){if(p&&a.offsetParent){var e=t.target;if((!e||"INPUT"!==e.tagName&&"TEXTAREA"!==e.tagName&&"SELECT"!==e.tagName&&!e.isContentEditable)&&!(t.ctrlKey||t.metaKey||t.altKey)){var n={1:0,2:1,3:2,4:3,a:0,b:1,c:2,d:3},i=String(t.key||"").toLowerCase();a.querySelector(".fcq-question")&&n.hasOwnProperty(i)&&!u?(t.preventDefault(),t.stopPropagation(),b(n[i],!0)):"enter"===i&&u&&a.querySelector(".fcq-question")&&(t.preventDefault(),t.stopPropagation(),y())}}}return document.addEventListener("keydown",k,!0),function(){v();var e=i("div","fcq-card fcq-intro");if(!s.length)return e.innerHTML='<div class="fcq-intro-icon" aria-hidden="true">🧩</div><h2 class="fcq-title">Not enough cards to test yet</h2><p class="fcq-sub">Test mode needs at least 4 cards with different answers in this topic.</p>',e.appendChild(g([c.onContinue&&{primary:!0,html:t(c.continueLabel||"Continue"),onClick:c.onContinue}])),void a.appendChild(e);e.innerHTML='<div class="fcq-intro-icon" aria-hidden="true">⚡</div><h2 class="fcq-title">'+t(c.heading||"Test yourself")+'</h2><p class="fcq-sub">'+t(c.intro||s.length+" quick questions from this topic.")+'</p><div class="fcq-intro-chips"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i>'+s.length+' questions</span><span><i class="fa-regular fa-clock" aria-hidden="true"></i>~'+Math.max(1,Math.round(.25*s.length))+' min</span><span><i class="fa-solid fa-brain" aria-hidden="true"></i>Builds memory</span></div>',e.appendChild(g([{primary:!0,id:"fcq-start",html:'<i class="fa-solid fa-bolt" aria-hidden="true"></i> '+t(c.startLabel||"Start"),onClick:function(){o=0,q()}},c.onSkip&&{html:t(c.skipLabel||"Skip"),onClick:c.onSkip}])),a.appendChild(e);var n=document.getElementById("fcq-start");if(n)try{n.focus({preventScroll:!0})}catch(t){}}(),{destroy:function(){p=!1,document.removeEventListener("keydown",k,!0),v()},size:s.length}},voices:c,media:function(t,e){if("mediaSession"in navigator)try{t&&"function"==typeof window.MediaMetadata&&(navigator.mediaSession.metadata=new window.MediaMetadata({title:t.title||"Flashcards",artist:t.artist||"IntQues",album:t.album||""})),e&&!s&&(s=!0,["play","pause","nexttrack","previoustrack"].forEach(function(t){if(e[t])try{navigator.mediaSession.setActionHandler(t,e[t])}catch(t){}})),t&&t.state&&(navigator.mediaSession.playbackState=t.state)}catch(t){}}}}();
+/* flashcard-boost.js — shared "learn it, don't just read it" helpers for the flashcard study pages
+ * (flashcard-study.ftl; shared with the organisation course pages). Exposes window.FcBoost:
+ *
+ *   fmt(text)                  escaped HTML; `backtick` spans become <code>, newlines become <br>
+ *   pref(key, fallback) / setPref(key, value)   try/catch-wrapped localStorage
+ *   buildQuiz(cards, max)      MCQs made from the deck itself (other cards' answers are the wrong
+ *                              options) — zero AI cost, works on every existing course
+ *   quickCheck(root, opts)     renders the Test-yourself flow (intro → questions → score) into root
+ *   voices.list() / voices.pick(name)   English speech voices, best neural/natural one first
+ *   media(meta, handlers)      lock-screen / headset controls via the Media Session API
+ *
+ * Pure browser JS (ES5-safe), no dependencies, no network calls of its own.
+ */
+(function () {
+    'use strict';
+
+    function escapeHtml(s) {
+        return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (ch) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+    }
+
+    /* AI-written cards wrap code in backticks (see AiContentPrompt) — show those as code chips
+       rather than literal ` marks. Everything is escaped first, so this can never inject markup. */
+    function fmt(text) {
+        var html = escapeHtml(text);
+        html = html.replace(/`([^`\n]{1,200})`/g, '<code class="fc-code">$1</code>');
+        return html.replace(/\r?\n/g, '<br>');
+    }
+
+    /* Plain text for speech: drop the backticks so the voice doesn't say "backtick". */
+    function speakable(text) {
+        return String(text || '').replace(/`/g, '');
+    }
+
+    function pref(key, fallback) {
+        try { var v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; }
+    }
+    function setPref(key, value) {
+        try { localStorage.setItem(key, String(value)); } catch (e) { /* storage off — session-only */ }
+    }
+
+    function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+    }
+
+    function norm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+
+    /* One question per card (up to max). Wrong options are other cards' answers from the same
+       topic, preferring ones of similar length so the right answer doesn't stand out just by being
+       the longest. Needs at least 4 distinct answers to make a fair 4-option question. */
+    function buildQuiz(cards, max) {
+        var pool = [];
+        var seen = {};
+        (cards || []).forEach(function (c) {
+            if (!c || !c.front || !c.back) return;
+            var k = norm(c.back);
+            if (seen[k]) return;
+            seen[k] = true;
+            pool.push(c);
+        });
+        if (pool.length < 4) return [];
+        var picked = shuffle(pool).slice(0, Math.max(1, max || 5));
+        return picked.map(function (c) {
+            var len = c.back.length;
+            var others = pool.filter(function (o) { return o !== c; });
+            others.sort(function (a, b) { return Math.abs(a.back.length - len) - Math.abs(b.back.length - len); });
+            var wrong = shuffle(others.slice(0, 6)).slice(0, 3);
+            var options = shuffle([{ text: c.back, correct: true }].concat(wrong.map(function (w) {
+                return { text: w.back, correct: false };
+            })));
+            return { card: c, options: options };
+        });
+    }
+
+    function el(tag, cls, html) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (html !== undefined) e.innerHTML = html;
+        return e;
+    }
+
+    var reduceMotion = false;
+    try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* old browser */ }
+
+    function confetti(host) {
+        if (reduceMotion || !host) return;
+        var layer = el('div', 'fcq-confetti');
+        layer.setAttribute('aria-hidden', 'true');
+        var colors = ['#ff6a00', '#ff8c3a', '#7c3aed', '#22c55e', '#facc15', '#ec4899'];
+        for (var i = 0; i < 36; i++) {
+            var p = el('span');
+            p.style.left = (Math.random() * 100) + '%';
+            p.style.background = colors[i % colors.length];
+            p.style.animationDelay = (Math.random() * 0.35) + 's';
+            p.style.animationDuration = (1.1 + Math.random() * 0.9) + 's';
+            p.style.transform = 'rotate(' + Math.round(Math.random() * 360) + 'deg)';
+            layer.appendChild(p);
+        }
+        host.appendChild(layer);
+        setTimeout(function () { if (layer.parentNode) layer.parentNode.removeChild(layer); }, 2600);
+    }
+
+    /* Test-yourself flow.
+       opts: { cards, max, heading, intro, startLabel, skipLabel, onSkip, continueLabel, onContinue,
+               onRate(card, correct), onFinish(score, total) }
+       Returns { destroy() }. Keyboard: 1-4 / A-D choose, Enter = next. */
+    function quickCheck(root, opts) {
+        opts = opts || {};
+        var questions = buildQuiz(opts.cards, opts.max || 5);
+        var qi = 0, score = 0, streak = 0, best = 0, answered = false, missed = [];
+        var alive = true;
+
+        function clear() { root.innerHTML = ''; }
+
+        function actionsRow(buttons) {
+            var row = el('div', 'fcq-actions');
+            buttons.forEach(function (b) {
+                if (!b) return;
+                var btn = el('button', 'fcq-btn ' + (b.primary ? 'fcq-btn--primary' : 'fcq-btn--ghost'), b.html);
+                btn.type = 'button';
+                if (b.id) btn.id = b.id;
+                btn.addEventListener('click', b.onClick);
+                row.appendChild(btn);
+            });
+            return row;
+        }
+
+        function showIntro() {
+            clear();
+            var box = el('div', 'fcq-card fcq-intro');
+            if (!questions.length) {
+                box.innerHTML = '<div class="fcq-intro-icon" aria-hidden="true">🧩</div>' +
+                    '<h2 class="fcq-title">Not enough cards to test yet</h2>' +
+                    '<p class="fcq-sub">Test mode needs at least 4 cards with different answers in this topic.</p>';
+                box.appendChild(actionsRow([opts.onContinue && {
+                    primary: true, html: escapeHtml(opts.continueLabel || 'Continue'), onClick: opts.onContinue
+                }]));
+                root.appendChild(box);
+                return;
+            }
+            box.innerHTML = '<div class="fcq-intro-icon" aria-hidden="true">⚡</div>' +
+                '<h2 class="fcq-title">' + escapeHtml(opts.heading || 'Test yourself') + '</h2>' +
+                '<p class="fcq-sub">' + escapeHtml(opts.intro ||
+                    (questions.length + ' quick questions from this topic.')) + '</p>' +
+                '<div class="fcq-intro-chips"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i>' +
+                questions.length + ' questions</span><span><i class="fa-regular fa-clock" aria-hidden="true"></i>~' +
+                Math.max(1, Math.round(questions.length * 0.25)) + ' min</span><span><i class="fa-solid fa-brain" aria-hidden="true"></i>Builds memory</span></div>';
+            box.appendChild(actionsRow([
+                { primary: true, id: 'fcq-start', html: '<i class="fa-solid fa-bolt" aria-hidden="true"></i> ' + escapeHtml(opts.startLabel || 'Start'), onClick: function () { qi = 0; showQuestion(); } },
+                opts.onSkip && { html: escapeHtml(opts.skipLabel || 'Skip'), onClick: opts.onSkip }
+            ]));
+            root.appendChild(box);
+            var start = document.getElementById('fcq-start');
+            if (start) try { start.focus({ preventScroll: true }); } catch (e) { /* old browser */ }
+        }
+
+        function progressBar() {
+            var bar = el('div', 'fcq-progress');
+            for (var i = 0; i < questions.length; i++) {
+                var cls = i < qi ? (questions[i].wasCorrect ? ' is-right' : ' is-wrong') : (i === qi ? ' is-current' : '');
+                bar.appendChild(el('span', 'fcq-progress-seg' + cls));
+            }
+            return bar;
+        }
+
+        var shownAt = 0;
+        function showQuestion() {
+            clear();
+            answered = false;
+            shownAt = Date.now();
+            var q = questions[qi];
+            var box = el('div', 'fcq-card fcq-question');
+            var head = el('div', 'fcq-head');
+            head.innerHTML = '<span class="fcq-count">Question ' + (qi + 1) + ' of ' + questions.length + '</span>' +
+                '<span class="fcq-streak' + (streak >= 2 ? ' is-on' : '') + '" aria-live="polite">' +
+                (streak >= 2 ? '🔥 ' + streak + ' in a row' : '') + '</span>';
+            box.appendChild(head);
+            box.appendChild(progressBar());
+            box.appendChild(el('div', 'fcq-q', fmt(q.card.front)));
+            if (q.card.hint) {
+                var hintBtn = el('button', 'fcq-hint-btn', '<i class="fa-regular fa-lightbulb" aria-hidden="true"></i> Hint');
+                hintBtn.type = 'button';
+                hintBtn.addEventListener('click', function () {
+                    hintBtn.outerHTML = '<div class="fcq-hint"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i> ' + fmt(q.card.hint) + '</div>';
+                });
+                box.appendChild(hintBtn);
+            }
+            var list = el('div', 'fcq-options');
+            list.setAttribute('role', 'group');
+            list.setAttribute('aria-label', 'Answer options');
+            q.options.forEach(function (o, i) {
+                var b = el('button', 'fcq-opt', '<span class="fcq-opt-key">' + 'ABCD'.charAt(i) + '</span><span class="fcq-opt-text">' + fmt(o.text) + '</span>');
+                b.type = 'button';
+                b.addEventListener('click', function () { choose(i); });
+                list.appendChild(b);
+            });
+            box.appendChild(list);
+            box.appendChild(el('div', 'fcq-feedback'));
+            root.appendChild(box);
+        }
+
+        function choose(i, fromKey) {
+            if (answered || !alive) return;
+            // A double-click on Next: its second click landed on an option of the question that just
+            // appeared under the pointer and answered it unseen. Taps that fast are ignored.
+            if (!fromKey && Date.now() - shownAt < 350) return;
+            answered = true;
+            var q = questions[qi];
+            var right = q.options[i].correct;
+            q.wasCorrect = right;
+            if (right) { score++; streak++; best = Math.max(best, streak); } else { streak = 0; missed.push(q.card); }
+            if (opts.onRate) { try { opts.onRate(q.card, right); } catch (e) { /* rating is best-effort */ } }
+
+            var btns = root.querySelectorAll('.fcq-opt');
+            for (var k = 0; k < btns.length; k++) {
+                btns[k].disabled = true;
+                if (q.options[k].correct) btns[k].classList.add('is-correct');
+                else if (k === i) btns[k].classList.add('is-wrong');
+                else btns[k].classList.add('is-dim');
+            }
+            var streakEl = root.querySelector('.fcq-streak');
+            if (streakEl) {
+                streakEl.textContent = streak >= 2 ? '🔥 ' + streak + ' in a row' : '';
+                streakEl.classList.toggle('is-on', streak >= 2);
+            }
+            var fb = root.querySelector('.fcq-feedback');
+            var praise = ['Nice!', 'Correct!', 'Spot on!', 'You got it!', 'Sharp!'];
+            var html = right
+                ? '<div class="fcq-verdict is-right"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> ' + praise[Math.floor(Math.random() * praise.length)] + '</div>'
+                : '<div class="fcq-verdict is-wrong"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Not quite.</div>';
+            if (q.card.example) {
+                html += '<div class="fcq-example"><span>Example</span>' + fmt(q.card.example) + '</div>';
+            }
+            fb.innerHTML = html;
+            fb.setAttribute('role', 'status');
+            var last = qi === questions.length - 1;
+            var next = el('button', 'fcq-btn fcq-btn--primary fcq-next', last
+                ? 'See my score <i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>'
+                : 'Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>');
+            next.type = 'button';
+            next.addEventListener('click', advance);
+            fb.appendChild(next);
+            try { next.focus({ preventScroll: true }); } catch (e) { /* old browser */ }
+            if (!right && navigator.vibrate) { try { navigator.vibrate(40); } catch (e) { /* unsupported */ } }
+        }
+
+        function advance() {
+            if (!answered) return;
+            if (qi < questions.length - 1) { qi++; showQuestion(); } else { showResult(); }
+        }
+
+        function showResult() {
+            clear();
+            var total = questions.length;
+            var pct = Math.round(score / total * 100);
+            var tier = pct === 100 ? ['🏆', 'Perfect score!', 'You really know this topic.']
+                : pct >= 80 ? ['🎉', 'Great job!', 'Almost all of it stuck. Review the misses below.']
+                : pct >= 50 ? ['💪', 'Getting there', 'A quick re-read of the misses will lock them in.']
+                : ['📚', 'Keep going', 'Read through the cards once more, then try again — it gets easier fast.'];
+            var box = el('div', 'fcq-card fcq-result');
+            var deg = Math.round(pct * 3.6);
+            box.innerHTML =
+                '<div class="fcq-ring" style="--fcq-deg:' + deg + 'deg" role="img" aria-label="Score ' + score + ' of ' + total + '">' +
+                    '<div class="fcq-ring-inner"><strong>' + score + '/' + total + '</strong><span>' + pct + '%</span></div></div>' +
+                '<h2 class="fcq-title">' + tier[0] + ' ' + tier[1] + '</h2>' +
+                '<p class="fcq-sub">' + tier[2] + (best >= 3 ? ' Best streak: 🔥 ' + best + '.' : '') + '</p>';
+            if (missed.length) {
+                var ml = el('div', 'fcq-missed');
+                ml.appendChild(el('div', 'fcq-missed-title', 'Review these (' + missed.length + ')'));
+                missed.forEach(function (c) {
+                    var item = el('div', 'fcq-missed-item');
+                    item.innerHTML = '<div class="fcq-missed-q">' + fmt(c.front) + '</div><div class="fcq-missed-a">' + fmt(c.back) + '</div>';
+                    ml.appendChild(item);
+                });
+                box.appendChild(ml);
+            }
+            box.appendChild(actionsRow([
+                opts.onContinue && { primary: true, html: escapeHtml(opts.continueLabel || 'Continue') + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>', onClick: opts.onContinue },
+                { html: '<i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Try again', onClick: function () {
+                    questions = buildQuiz(opts.cards, opts.max || 5);
+                    qi = 0; score = 0; streak = 0; best = 0; missed = [];
+                    showQuestion();
+                } }
+            ]));
+            root.appendChild(box);
+            if (pct >= 80) confetti(box);
+            if (opts.onFinish) { try { opts.onFinish(score, total); } catch (e) { /* best-effort */ } }
+        }
+
+        function onKey(e) {
+            if (!alive || !root.offsetParent) return;
+            var t = e.target;
+            if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+            // Ctrl/Cmd+C (copy) and Ctrl/Cmd+A (select all) must not answer C / A.
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            var map = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+            var k = String(e.key || '').toLowerCase();
+            if (root.querySelector('.fcq-question') && map.hasOwnProperty(k) && !answered) {
+                e.preventDefault(); e.stopPropagation(); choose(map[k], true);
+            } else if (k === 'enter' && answered && root.querySelector('.fcq-question')) {
+                e.preventDefault(); e.stopPropagation(); advance();
+            }
+        }
+        // Capture phase so the study page's own arrow/Space handler doesn't also fire.
+        document.addEventListener('keydown', onKey, true);
+
+        showIntro();
+        return {
+            destroy: function () { alive = false; document.removeEventListener('keydown', onKey, true); clear(); },
+            size: questions.length
+        };
+    }
+
+    /* ── Voices ── Browsers load voices asynchronously; list() is empty until 'voiceschanged'. */
+    var voices = {
+        list: function () {
+            if (!('speechSynthesis' in window)) return [];
+            var all = window.speechSynthesis.getVoices() || [];
+            var en = all.filter(function (v) { return /^en([-_]|$)/i.test(v.lang || ''); });
+            function score(v) {
+                var n = (v.name || '') + ' ' + (v.voiceURI || '');
+                var s = 0;
+                if (/natural|neural|online|premium|enhanced/i.test(n)) s += 10;
+                if (/google/i.test(n)) s += 6;
+                if (/en[-_]IN/i.test(v.lang)) s += 4;
+                if (/en[-_](GB|US)/i.test(v.lang)) s += 2;
+                if (v.localService === false) s += 1;
+                return s;
+            }
+            return en.sort(function (a, b) { return score(b) - score(a); });
+        },
+        pick: function (name) {
+            var list = voices.list();
+            if (!list.length) return null;
+            if (name) {
+                for (var i = 0; i < list.length; i++) if (list[i].name === name) return list[i];
+            }
+            return list[0];
+        },
+        onReady: function (cb) {
+            if (!('speechSynthesis' in window)) return;
+            if (voices.list().length) cb();
+            try { window.speechSynthesis.addEventListener('voiceschanged', cb); } catch (e) {
+                window.speechSynthesis.onvoiceschanged = cb;
+            }
+        }
+    };
+
+    /* Lock-screen / Bluetooth-headset play, pause, next, previous while Listen mode runs. */
+    var mediaHandlersSet = false;
+    function media(meta, handlers) {
+        if (!('mediaSession' in navigator)) return;
+        try {
+            if (meta && typeof window.MediaMetadata === 'function') {
+                navigator.mediaSession.metadata = new window.MediaMetadata({
+                    title: meta.title || 'Flashcards', artist: meta.artist || 'IntQues', album: meta.album || ''
+                });
+            }
+            if (handlers && !mediaHandlersSet) {
+                mediaHandlersSet = true;
+                ['play', 'pause', 'nexttrack', 'previoustrack'].forEach(function (a) {
+                    if (handlers[a]) { try { navigator.mediaSession.setActionHandler(a, handlers[a]); } catch (e) { /* unsupported action */ } }
+                });
+            }
+            if (meta && meta.state) navigator.mediaSession.playbackState = meta.state;
+        } catch (e) { /* Media Session is a nice-to-have */ }
+    }
+
+    window.FcBoost = {
+        fmt: fmt, speakable: speakable, escapeHtml: escapeHtml,
+        pref: pref, setPref: setPref,
+        buildQuiz: buildQuiz, quickCheck: quickCheck,
+        voices: voices, media: media
+    };
+})();

@@ -1,1 +1,207 @@
-!function(){"use strict";var e=0;function t(e){return(e||"").toLowerCase().trim()}function n(n,a,i){var r="iqac"+ ++e,l=document.createElement("div");l.className="iq-ac",n.parentNode.insertBefore(l,n),l.appendChild(n);var o=document.createElement("ul");o.className="iq-ac-list",o.id=r+"-list",o.setAttribute("role","listbox"),o.hidden=!0,l.appendChild(o),n.setAttribute("role","combobox"),n.setAttribute("aria-autocomplete","list"),n.setAttribute("aria-expanded","false"),n.setAttribute("aria-controls",o.id),n.setAttribute("autocomplete","off");var u=[],c=-1;function d(){o.hidden=!0,n.setAttribute("aria-expanded","false"),n.removeAttribute("aria-activedescendant"),c=-1}function s(e){var t=o.children;c>=0&&t[c]&&t[c].classList.remove("is-active"),c=e,e>=0&&t[e]?(t[e].classList.add("is-active"),n.setAttribute("aria-activedescendant",t[e].id),t[e].scrollIntoView({block:"nearest"})):n.removeAttribute("aria-activedescendant")}function v(){if(u=function(e,n){if(!(n=t(n)))return e.slice(0,50);var a=[],i=[],r=[];return e.forEach(function(e){var l=t(e.label),o=l.indexOf(n);0===o?a.push(e):o>0&&/[\s\-\/&(,.]/.test(l.charAt(o-1))?i.push(e):o>0&&r.push(e)}),a.concat(i,r).slice(0,50)}(a,n.value),o.textContent="",u.length)u.forEach(function(e,t){var n=document.createElement("li");n.id=r+"-o"+t,n.className="iq-ac-option",n.setAttribute("role","option"),n.textContent=e.label,n.addEventListener("mousedown",function(t){t.preventDefault(),p(e)}),o.appendChild(n)}),o.hidden=!1,n.setAttribute("aria-expanded","true"),c=-1;else if(i.strict){var e=document.createElement("li");e.className="iq-ac-empty",e.textContent="No matches",o.appendChild(e),o.hidden=!1,n.setAttribute("aria-expanded","true")}else d()}function p(e){n.value=e.label,d(),i.onPick&&i.onPick(e),n.dispatchEvent(new Event("input",{bubbles:!0}))}return n.addEventListener("focus",v),n.addEventListener("input",function(e){!1!==e.isTrusted&&v()}),n.addEventListener("keydown",function(e){"ArrowDown"===e.key?(o.hidden&&v(),e.preventDefault(),s(Math.min(c+1,u.length-1))):"ArrowUp"===e.key?(o.hidden&&v(),e.preventDefault(),u.length&&s(Math.max(c-1,0))):"Enter"===e.key?!o.hidden&&c>=0&&u[c]&&(e.preventDefault(),p(u[c])):"Escape"===e.key&&(o.hidden||(e.preventDefault(),d()))}),n.addEventListener("blur",function(){setTimeout(d,120),i.onBlur&&i.onBlur()}),{refresh:v}}function a(e){var t=document.getElementById(e.getAttribute("list")||e.getAttribute("data-iq-list"));if(t){var a=Array.prototype.map.call(t.querySelectorAll("option"),function(e){return{value:e.value,label:e.value||e.textContent}}).filter(function(e){return e.label});e.removeAttribute("list"),e.removeAttribute("data-iq-list"),n(e,a,{strict:!1})}}function i(e){var a=Array.prototype.filter.call(e.options,function(e){return""!==e.value}).map(function(e){return{value:e.value,label:e.textContent.trim()}}),i=document.createElement("input");i.type="text",i.className=e.className+" iq-ac-input",i.placeholder=e.getAttribute("data-placeholder")||"Type to search…";var r=e.getAttribute("aria-label")||(e.id&&document.querySelector('label[for="'+e.id+'"]')?document.querySelector('label[for="'+e.id+'"]').textContent.trim():"");r&&i.setAttribute("aria-label",r);var l=e.options[e.selectedIndex];if(l&&""!==l.value&&(i.value=l.textContent.trim()),e.parentNode.insertBefore(i,e),e.hidden=!0,e.setAttribute("aria-hidden","true"),e.tabIndex=-1,e.id){i.id=e.id+"-ac";var o=document.querySelector('label[for="'+e.id+'"]');o&&(o.htmlFor=i.id)}n(i,a,{strict:!0,onPick:function(t){e.value=t.value,e.dispatchEvent(new Event("change",{bubbles:!0}))},onBlur:function(){setTimeout(function(){var n=e.options[e.selectedIndex],r=n&&""!==n.value?n.textContent.trim():"";if(t(i.value)!==t(r)){var l=a.filter(function(e){return t(e.label)===t(i.value)})[0];l?(e.value=l.value,i.value=l.label,e.dispatchEvent(new Event("change",{bubbles:!0}))):!i.value.trim()&&e.querySelector('option[value=""]')?(e.value="",e.dispatchEvent(new Event("change",{bubbles:!0}))):i.value=r}},150)}})}function r(e){Array.prototype.forEach.call((e||document).querySelectorAll("input[list], input[data-iq-list]"),a),Array.prototype.forEach.call((e||document).querySelectorAll("select[data-autocomplete]"),i)}window.IqAutocomplete={init:r,attach:n},"loading"===document.readyState?document.addEventListener("DOMContentLoaded",function(){r()}):r()}();
+/**
+ * Type-to-filter autocomplete for long lists, site-wide (loaded from layout/footer.ftl).
+ *
+ *  - <input list="someDatalist">: the browser's datalist popup is replaced by a short, filtered, scrollable
+ *    list under the field. Free text is still allowed (the suggestions are only suggestions).
+ *  - <select data-autocomplete>: shown as a search box; the person must pick one of the options. The
+ *    original <select> stays in the form (hidden) and fires "change" as before, so nothing else changes.
+ *
+ * WAI-ARIA 1.2 combobox pattern: role="combobox" input, role="listbox" popup, aria-activedescendant.
+ * Keys: ↑/↓ move, Enter picks, Esc closes. Matching ignores case; words that start with the text rank first.
+ */
+(function () {
+  'use strict';
+
+  var MAX_SHOWN = 50;
+  var seq = 0;
+
+  function norm(s) { return (s || '').toLowerCase().trim(); }
+
+  function rank(items, q) {
+    q = norm(q);
+    if (!q) return items.slice(0, MAX_SHOWN);
+    var starts = [], words = [], contains = [];
+    items.forEach(function (it) {
+      var t = norm(it.label);
+      var i = t.indexOf(q);
+      if (i === 0) starts.push(it);
+      else if (i > 0 && /[\s\-\/&(,.]/.test(t.charAt(i - 1))) words.push(it);
+      else if (i > 0) contains.push(it);
+    });
+    return starts.concat(words, contains).slice(0, MAX_SHOWN);
+  }
+
+  /** items: [{value, label}]; onPick(item); strict: value must come from the list. */
+  function attach(input, items, opts) {
+    var id = 'iqac' + (++seq);
+    var wrap = document.createElement('div');
+    wrap.className = 'iq-ac';
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+    var list = document.createElement('ul');
+    list.className = 'iq-ac-list';
+    list.id = id + '-list';
+    list.setAttribute('role', 'listbox');
+    list.hidden = true;
+    wrap.appendChild(list);
+    input.setAttribute('role', 'combobox');
+    input.setAttribute('aria-autocomplete', 'list');
+    input.setAttribute('aria-expanded', 'false');
+    input.setAttribute('aria-controls', list.id);
+    input.setAttribute('autocomplete', 'off');
+
+    var shown = [];
+    var active = -1;
+
+    function close() {
+      list.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      active = -1;
+    }
+
+    function setActive(i) {
+      var rows = list.children;
+      if (active >= 0 && rows[active]) rows[active].classList.remove('is-active');
+      active = i;
+      if (i >= 0 && rows[i]) {
+        rows[i].classList.add('is-active');
+        input.setAttribute('aria-activedescendant', rows[i].id);
+        rows[i].scrollIntoView({ block: 'nearest' });
+      } else {
+        input.removeAttribute('aria-activedescendant');
+      }
+    }
+
+    function render() {
+      shown = rank(items, input.value);
+      list.textContent = '';
+      if (!shown.length) {
+        if (opts.strict) {
+          var none = document.createElement('li');
+          none.className = 'iq-ac-empty';
+          none.textContent = 'No matches';
+          list.appendChild(none);
+          list.hidden = false;
+          input.setAttribute('aria-expanded', 'true');
+        } else {
+          close();
+        }
+        return;
+      }
+      shown.forEach(function (it, i) {
+        var li = document.createElement('li');
+        li.id = id + '-o' + i;
+        li.className = 'iq-ac-option';
+        li.setAttribute('role', 'option');
+        li.textContent = it.label;
+        // mousedown (not click) so the input's blur doesn't close the list first.
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); pick(it); });
+        list.appendChild(li);
+      });
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      active = -1;
+    }
+
+    function pick(it) {
+      input.value = it.label;
+      close();
+      if (opts.onPick) opts.onPick(it);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    input.addEventListener('focus', render);
+    input.addEventListener('input', function (e) {
+      if (e.isTrusted === false) return; // our own dispatch after a pick
+      render();
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') {
+        if (list.hidden) render();
+        e.preventDefault();
+        setActive(Math.min(active + 1, shown.length - 1));
+      } else if (e.key === 'ArrowUp') {
+        // Closed list: open it rather than "highlight" an option nobody can see (screen readers
+        // were told a hidden option was active, and Enter then did nothing).
+        if (list.hidden) render();
+        e.preventDefault();
+        if (shown.length) setActive(Math.max(active - 1, 0));
+      } else if (e.key === 'Enter') {
+        if (!list.hidden && active >= 0 && shown[active]) {
+          e.preventDefault();
+          pick(shown[active]);
+        }
+      } else if (e.key === 'Escape') {
+        if (!list.hidden) { e.preventDefault(); close(); }
+      }
+    });
+    input.addEventListener('blur', function () {
+      setTimeout(close, 120);
+      if (opts.onBlur) opts.onBlur();
+    });
+    return { refresh: render };
+  }
+
+  /** <input list="x">: free text with suggestions from the datalist. */
+  function fromDatalist(input) {
+    // footer.ftl moves list= to data-iq-list straight away so the native popup can never open first.
+    var dl = document.getElementById(input.getAttribute('list') || input.getAttribute('data-iq-list'));
+    if (!dl) return;
+    var items = Array.prototype.map.call(dl.querySelectorAll('option'), function (o) {
+      return { value: o.value, label: o.value || o.textContent };
+    }).filter(function (it) { return it.label; });
+    input.removeAttribute('list'); // turn the browser's own popup off
+    input.removeAttribute('data-iq-list');
+    attach(input, items, { strict: false });
+  }
+
+  /** <select data-autocomplete>: strict pick, mirrored into the (hidden) select. */
+  function fromSelect(select) {
+    var items = Array.prototype.filter.call(select.options, function (o) { return o.value !== ''; })
+      .map(function (o) { return { value: o.value, label: o.textContent.trim() }; });
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.className = select.className + ' iq-ac-input';
+    input.placeholder = select.getAttribute('data-placeholder') || 'Type to search…';
+    var label = select.getAttribute('aria-label') || (select.id && document.querySelector('label[for="' + select.id + '"]')
+      ? document.querySelector('label[for="' + select.id + '"]').textContent.trim() : '');
+    if (label) input.setAttribute('aria-label', label);
+    var current = select.options[select.selectedIndex];
+    if (current && current.value !== '') input.value = current.textContent.trim();
+    select.parentNode.insertBefore(input, select);
+    select.hidden = true;
+    select.setAttribute('aria-hidden', 'true');
+    select.tabIndex = -1;
+    if (select.id) { input.id = select.id + '-ac'; var l = document.querySelector('label[for="' + select.id + '"]'); if (l) l.htmlFor = input.id; }
+    attach(input, items, {
+      strict: true,
+      onPick: function (it) {
+        select.value = it.value;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      },
+      onBlur: function () {
+        // Typed text that isn't an option goes back to the chosen one (or empty).
+        setTimeout(function () {
+          var sel = select.options[select.selectedIndex];
+          var want = sel && sel.value !== '' ? sel.textContent.trim() : '';
+          if (norm(input.value) !== norm(want)) {
+            var exact = items.filter(function (it) { return norm(it.label) === norm(input.value); })[0];
+            if (exact) { select.value = exact.value; input.value = exact.label; select.dispatchEvent(new Event('change', { bubbles: true })); }
+            else if (!input.value.trim() && select.querySelector('option[value=""]')) { select.value = ''; select.dispatchEvent(new Event('change', { bubbles: true })); }
+            else input.value = want;
+          }
+        }, 150);
+      }
+    });
+  }
+
+  function init(root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll('input[list], input[data-iq-list]'), fromDatalist);
+    Array.prototype.forEach.call((root || document).querySelectorAll('select[data-autocomplete]'), fromSelect);
+  }
+
+  window.IqAutocomplete = { init: init, attach: attach };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { init(); });
+  else init();
+})();

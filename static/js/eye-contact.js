@@ -1,1 +1,94 @@
-!function(){"use strict";var e="/static/vendor/mediapipe";function t(e,t){for(var n=0;n<e.length;n++)if(e[n].categoryName===t)return e[n].score;return 0}function n(e,n){if(!e||e.length<455)return{face:!1,look:!1};var o=e[454].x-e[234].x,a=e[152].y-e[10].y;if(!(o>.04&&a>.04))return{face:!0,look:!1};var r=(e[1].x-e[234].x)/o,u=(e[1].y-e[10].y)/a,c=r>.36&&r<.64&&u>.42&&u<.76,i=0,f=0;if(n&&n.length){var s=t(n,"eyeLookInLeft"),l=t(n,"eyeLookOutLeft"),d=t(n,"eyeLookInRight");i=(s+t(n,"eyeLookOutRight")-l-d)/2,f=(t(n,"eyeLookUpLeft")+t(n,"eyeLookUpRight")-t(n,"eyeLookDownLeft")-t(n,"eyeLookDownRight"))/2}var h=Math.abs(i)<.32&&f>-.4;return{face:!0,look:c&&h}}var o=null;function a(){return o||((o=import(e+"/vision_bundle.mjs").then(function(t){return t.FilesetResolver.forVisionTasks(e+"/wasm").then(function(n){return t.FaceLandmarker.createFromOptions(n,{baseOptions:{modelAssetPath:e+"/face_landmarker.task",delegate:"CPU"},runningMode:"VIDEO",numFaces:1,outputFaceBlendshapes:!0})})})).catch(function(){o=null}),o)}window.IqEyeContact={create:function(e,t){var o=0,r=0,u=0,c=null,i=!1,f=0,s=null;function l(){if(c=null,i){try{if((!t||t())&&!document.hidden&&e&&e.readyState>=2&&e.videoWidth>0&&s){var a=Math.max(performance.now(),f+1);f=a;var d=s.detectForVideo(e,a),h=n(d&&d.faceLandmarks&&d.faceLandmarks[0],d&&d.faceBlendshapes&&d.faceBlendshapes[0]&&d.faceBlendshapes[0].categories);o++,h.face&&r++,h.look&&u++}}catch(e){}i&&(c=setTimeout(l,350))}}return{start:function(){return a().then(function(e){s=e,i=!0,c||(c=setTimeout(l,350))})},stop:function(){i=!1,c&&(clearTimeout(c),c=null)},peek:function(){return o<5?null:{gazeSamples:o,gazeLookPct:Math.round(100*u/o),gazeFacePct:Math.round(100*r/o)}},reset:function(){o=0,r=0,u=0}}},judge:n,load:a}}();
+/*
+ * Eye contact coach: runs entirely in the candidate's browser.
+ * - MediaPipe Face Landmarker (Apache-2.0, self-hosted under /static/vendor/mediapipe, no CDN) looks at the self-view
+ *   video about three times a second.
+ * - Each look is reduced to two yes/no answers: "a face is in the picture" and "it is turned towards the camera and
+ *   the eyes are not clearly off to the side or down". The picture itself is never stored, drawn or sent.
+ * - Only running counts leave this file (peek/take): checks made, share looking, share in frame. The room sends those
+ *   three numbers with each answer. No landmarks, no images.
+ * The thresholds are a heuristic (head turn from nose position between the cheeks, eye direction from the model's
+ * eye-look scores); they are tuned for a laptop or phone camera at arm's length, not a precise gaze tracker.
+ */
+(function () {
+    'use strict';
+    var BASE = '/static/vendor/mediapipe';
+    var EVERY_MS = 350;
+    // Nose tip, left/right cheek edge, forehead, chin in the 478-point mesh.
+    var NOSE = 1, CHEEK_L = 234, CHEEK_R = 454, FOREHEAD = 10, CHIN = 152;
+
+    function score(blend, name) {
+        for (var i = 0; i < blend.length; i++) if (blend[i].categoryName === name) return blend[i].score;
+        return 0;
+    }
+
+    /** Pure: one face (landmarks + eye-look blendshapes) → { face:true, look:boolean }. Exported for tests. */
+    function judge(lm, blend) {
+        if (!lm || lm.length < 455) return { face: false, look: false };
+        var width = lm[CHEEK_R].x - lm[CHEEK_L].x;
+        var height = lm[CHIN].y - lm[FOREHEAD].y;
+        if (!(width > 0.04) || !(height > 0.04)) return { face: true, look: false }; // too small or sideways
+        var yaw = (lm[NOSE].x - lm[CHEEK_L].x) / width;      // 0.5 = facing the camera
+        var pitch = (lm[NOSE].y - lm[FOREHEAD].y) / height;  // about 0.55 to 0.65 when level
+        var headOk = yaw > 0.36 && yaw < 0.64 && pitch > 0.42 && pitch < 0.76;
+        var h = 0, v = 0;
+        if (blend && blend.length) {
+            var nearL = score(blend, 'eyeLookInLeft'), outL = score(blend, 'eyeLookOutLeft'), nearR = score(blend, 'eyeLookInRight'), outR = score(blend, 'eyeLookOutRight');
+            var upL = score(blend, 'eyeLookUpLeft'), upR = score(blend, 'eyeLookUpRight'), dnL = score(blend, 'eyeLookDownLeft'), dnR = score(blend, 'eyeLookDownRight');
+            h = (nearL + outR - outL - nearR) / 2;
+            v = (upL + upR - dnL - dnR) / 2;
+        }
+        var eyesOk = Math.abs(h) < 0.32 && v > -0.4;
+        return { face: true, look: headOk && eyesOk };
+    }
+
+    var loading = null;
+    function load() {
+        if (loading) return loading;
+        loading = import(BASE + '/vision_bundle.mjs').then(function (m) {
+            return m.FilesetResolver.forVisionTasks(BASE + '/wasm').then(function (fileset) {
+                return m.FaceLandmarker.createFromOptions(fileset, {
+                    baseOptions: { modelAssetPath: BASE + '/face_landmarker.task', delegate: 'CPU' },
+                    runningMode: 'VIDEO', numFaces: 1, outputFaceBlendshapes: true
+                });
+            });
+        });
+        loading.catch(function () { loading = null; });
+        return loading;
+    }
+
+    /** video: the self-view <video>; active(): true while looks should count (e.g. not while the interviewer is thinking). */
+    function create(video, active) {
+        var samples = 0, faceN = 0, lookN = 0, timer = null, running = false, lastTs = 0, landmarker = null;
+        function tick() {
+            timer = null;
+            if (!running) return;
+            try {
+                var on = (!active || active()) && !document.hidden && video && video.readyState >= 2 && video.videoWidth > 0;
+                if (on && landmarker) {
+                    var ts = Math.max(performance.now(), lastTs + 1);
+                    lastTs = ts;
+                    var res = landmarker.detectForVideo(video, ts);
+                    var lm = res && res.faceLandmarks && res.faceLandmarks[0];
+                    var bl = res && res.faceBlendshapes && res.faceBlendshapes[0] && res.faceBlendshapes[0].categories;
+                    var j = judge(lm, bl);
+                    samples++; if (j.face) faceN++; if (j.look) lookN++;
+                }
+            } catch (e) { /* a dropped frame is fine */ }
+            if (running) timer = setTimeout(tick, EVERY_MS);
+        }
+        return {
+            start: function () {
+                return load().then(function (l) { landmarker = l; running = true; if (!timer) timer = setTimeout(tick, EVERY_MS); });
+            },
+            stop: function () { running = false; if (timer) { clearTimeout(timer); timer = null; } },
+            /** Counts so far this answer, as the three numbers the server keeps. null while too few to mean anything. */
+            peek: function () {
+                if (samples < 5) return null;
+                return { gazeSamples: samples, gazeLookPct: Math.round(100 * lookN / samples), gazeFacePct: Math.round(100 * faceN / samples) };
+            },
+            reset: function () { samples = 0; faceN = 0; lookN = 0; }
+        };
+    }
+
+    window.IqEyeContact = { create: create, judge: judge, load: load };
+})();
