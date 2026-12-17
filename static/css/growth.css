@@ -1237,13 +1237,20 @@ a.iv-tl-dot:hover, a.iv-tl-dot:focus-visible { outline: 2.5px solid var(--primar
     animation: ivPhotoBreathe 5s ease-in-out infinite; will-change: transform; }
 .iv-photo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%;
     user-select: none; -webkit-user-drag: none; pointer-events: none; }
-.iv-photo-talk, .iv-photo-blink { opacity: 0; }
+/* The talking and blinking photos are shown only through a soft-edged window (the mouth and jaw; the eyes), so the head, hair
+   and shoulders are always the one portrait and can never flicker or shift when the layers change. The windows are in photo
+   coordinates (a 424 x 656 head-and-shoulders frame, mask-size/position matching the img's object-fit/position). */
+.iv-photo-talk, .iv-photo-blink { opacity: 0; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: cover; mask-size: cover;
+    -webkit-mask-position: 50% 28%; mask-position: 50% 28%; }
+.iv-photo-talk { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 424 656'%3E%3Cfilter id='b' x='-30%25' y='-60%25' width='160%25' height='220%25'%3E%3CfeGaussianBlur stdDeviation='15'/%3E%3C/filter%3E%3Cellipse cx='212' cy='312' rx='104' ry='66' fill='white' filter='url(%23b)'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 424 656'%3E%3Cfilter id='b' x='-30%25' y='-60%25' width='160%25' height='220%25'%3E%3CfeGaussianBlur stdDeviation='15'/%3E%3C/filter%3E%3Cellipse cx='212' cy='312' rx='104' ry='66' fill='white' filter='url(%23b)'/%3E%3C/svg%3E"); }
+.iv-photo-blink { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 424 656'%3E%3Cfilter id='b' x='-30%25' y='-60%25' width='160%25' height='220%25'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Cellipse cx='212' cy='198' rx='132' ry='30' fill='white' filter='url(%23b)'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 424 656'%3E%3Cfilter id='b' x='-30%25' y='-60%25' width='160%25' height='220%25'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Cellipse cx='212' cy='198' rx='132' ry='30' fill='white' filter='url(%23b)'/%3E%3C/svg%3E"); }
 .has-blink .iv-photo-blink { animation: ivPhotoBlink 5.5s infinite; }
 .iv-stage[data-state="idle"] .iv-photo { animation: ivPhotoDrift 8s ease-in-out infinite; }
-.iv-stage[data-state="speaking"] .iv-photo { animation: ivPhotoSway 3.2s ease-in-out infinite; }
+/* While she talks the photo holds perfectly still: any sway or nod moved the whole head and read as shaking. Only the mouth moves. */
+.iv-stage[data-state="speaking"] .iv-photo { animation: none; }
 /* Talking with no word timing from the voice: an irregular open/close loop. With timing, interview-room.js opens
    the mouth word by word (.is-lipsync stops the loop). */
-.iv-stage[data-state="speaking"] .has-talk .iv-photo-talk { animation: ivPhotoTalk 0.9s ease-in-out infinite; }
+.iv-stage[data-state="speaking"] .has-talk .iv-photo-talk { animation: ivPhotoTalk 1.3s ease-in-out infinite; }
 .iv-stage.is-lipsync[data-state="speaking"] .has-talk .iv-photo-talk { animation: none; }
 .iv-stage:not(.iv-nodcues)[data-state="listening"] .iv-photo { animation: ivPhotoNod 2.6s ease-in-out infinite; }
 .iv-stage.iv-nodcues.is-nod[data-state="listening"] .iv-photo { animation: ivPhotoNod 0.8s ease-in-out 1; }
@@ -1258,8 +1265,11 @@ a.iv-tl-dot:hover, a.iv-tl-dot:focus-visible { outline: 2.5px solid var(--primar
 @keyframes ivPhotoDrift { 0%, 100% { transform: scale(1.025) rotate(0) translateX(0); } 35% { transform: scale(1.027) rotate(-0.35deg) translateX(-0.3%); } 70% { transform: scale(1.026) rotate(0.3deg) translateX(0.25%); } }
 @keyframes ivPhotoSway { 0%, 100% { transform: scale(1.025) rotate(0); } 50% { transform: scale(1.028) rotate(0.45deg) translateY(-0.2%); } }
 @keyframes ivPhotoNod { 0%, 100% { transform: scale(1.025) translateY(0) rotate(0); } 35% { transform: scale(1.025) translateY(1.1%) rotate(0.5deg); } 65% { transform: scale(1.025) translateY(-0.15%) rotate(0); } }
-@keyframes ivPhotoTalk { 0%, 100% { opacity: 0; } 15% { opacity: 1; } 30% { opacity: 0.25; } 45% { opacity: 0.9; } 60% { opacity: 0.1; } 78% { opacity: 0.75; } }
-@keyframes ivPhotoBlink { 0%, 95%, 100% { opacity: 0; } 96%, 97.6% { opacity: 1; } }
+@keyframes ivPhotoTalk { 0%, 100% { opacity: 0.05; } 25% { opacity: 0.7; } 50% { opacity: 0.35; } 75% { opacity: 0.65; } }
+@keyframes ivPhotoBlink { 0%, 94.8%, 100% { opacity: 0; } 95.9%, 97.1% { opacity: 1; } 98.3% { opacity: 0; } }
+/* The photo itself never moves (no breathing, drifting, swaying, nodding or tilting): it all read as shaking. Life comes from the
+   blink and the mouth only. */
+.iv-stage .iv-photo, .iv-stage[data-state] .iv-photo { animation: none !important; transform: scale(1.025) !important; transition: none !important; }
 /* Light mode and reduced motion: the photo holds still (the mouth and blinks still move, like the drawn face). */
 .iv-light .iv-photo { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
@@ -1273,11 +1283,15 @@ a.iv-tl-dot:hover, a.iv-tl-dot:focus-visible { outline: 2.5px solid var(--primar
 /* Hands-free interview: the interviewer asks, the mic opens by itself and the answer is sent when you stop talking,
    so the Speak button goes away and Submit becomes a quiet "I'm done" link. */
 .iv-room.iv-handsfree #ivMic { display: none; }
-.iv-room .ivz-send.is-counting { min-width: 15.5em; border-color: #f59e0b; color: #fbbf24; }
+.iv-room .ivz-send.is-counting { border-color: #f59e0b; color: #fbbf24; }
 .iv-room.iv-handsfree.iv-mic-needed #ivMic:not(.is-on) { display: inline-flex; }
 /* Captions of what was said, not a text box: no caret, no typing cursor. */
 .iv-room.iv-voice-only #ivAnswer { caret-color: transparent; cursor: default; resize: none; }
-.iv-room.iv-handsfree .ivz-send { min-height: 36px; background: transparent; color: inherit; box-shadow: none; border: 1px solid rgba(148, 163, 184, 0.45); font-size: 0.85rem; font-weight: 600; opacity: 0.85; }
+/* The Submit button is the same size and look in every state (it used to shrink into an outlined button once the mic was on, and to
+   move as the listening bar, word count and status appeared above it). It is pinned to the bottom of the panel; only its label changes. */
+.ivz-panel .ivz-send { flex: none; margin-top: auto; height: 48px; min-height: 48px; white-space: nowrap; overflow: hidden; }
+.ivz-panel .iv-hint { flex: none; }
+.ivz-panel .iv-status, .ivz-panel .iv-error, .ivz-panel .ivz-silence, .ivz-panel .ivz-wave, .ivz-panel .ivz-heard { flex: none; min-width: 0; order: 0; flex-basis: auto; }
 /* Voice-only interview: nothing of what was heard is shown; a quiet count shows the mic is working. */
 .iv-voice-only #ivAnswer { display: none; }
 .ivz-heard { margin: 6px 2px 0; font-size: 0.82rem; font-weight: 600; color: #64748b; font-variant-numeric: tabular-nums; }
