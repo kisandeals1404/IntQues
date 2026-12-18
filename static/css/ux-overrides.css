@@ -3962,3 +3962,49 @@ html body .wt-link { display: inline-flex; align-items: center; min-height: 44px
 }
 html body :is(.rb-photo-btn, .rb-more-item, .btn:not(.btn-close)):is(a, button) { border-radius: 12px; }
 html body :is(.rb-btn-save, .auth-btn-primary) { font-size: 0.95rem; font-weight: 700; }
+
+/* Admin: a tidy one-line footer (copyright left, links right, wrapping cleanly) and no account-deletion link inside the admin tools */
+body.admin-body .footer-section .footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 28px; text-align: left; }
+body.admin-body .footer-section .footer-bottom p { margin: 0; white-space: nowrap; font-size: 0.85rem; }
+body.admin-body .footer-section .footer-bottom-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 18px; }
+body.admin-body .footer-section .footer-bottom-links a { font-size: 0.85rem; }
+body.admin-body .footer-section .footer-bottom-links a[href="/delete-account"] { display: none; }
+@media (max-width: 767.98px) { body.admin-body .footer-section .footer-bottom { justify-content: center; text-align: center; } body.admin-body .footer-section .footer-bottom-links { justify-content: center; } }
+
+/* Look-up forms in admin (wallet look-up): a real input and button, on one row */
+.cp-lookup { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px 24px 20px; }
+.cp-lookup input { flex: 1 1 300px; min-width: 0; min-height: 42px; padding: 0 14px; border-radius: 10px; border: 1.5px solid rgba(15, 23, 42, 0.16); background: #fff; font: inherit; color: #0f172a; }
+.cp-lookup input:focus { outline: none; border-color: var(--primary-orange); box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.15); }
+.cp-lookup .dash-btn { min-height: 42px; padding: 0 20px; }
+
+/* Admin buttons: a comfortable size (they were 28 to 34 px), and a plain .dash-btn looks like a button instead of loose text */
+html body .dash-btn { min-height: 34px; font-size: 0.82rem; padding: 6px 13px; justify-content: center; }
+html body .dash-btn[class="dash-btn"] { background: #fff; border-color: rgba(15, 23, 42, 0.18); color: #0f172a; }
+html body .dash-btn[class="dash-btn"]:hover { background: #f1f5f9; border-color: rgba(15, 23, 42, 0.3); }
+html body .cp-lookup .dash-btn[class="dash-btn"] { background: var(--primary-orange-text, #c2410c); border-color: transparent; color: #fff; }
+html body .admin-btn { min-height: 38px; }
+html body.admin-body input.asn-input, html body.admin-body select.asn-input { min-height: 40px; }
+html body.admin-body .form-control:not(textarea) { min-height: 38px; }
+html body .dash-btn { min-height: 36px; }
+
+/* Names wrap to two lines instead of being cut to "Java Fund…" */
+html body .hm-course-name strong { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.25; }
+/* Game dropdowns: the same chevron as the rest of the site, with room on the right (the browser's own arrow sat on the edge) */
+html body select.game-select { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; }
+html body .nd-auth-btn { min-height: 44px; }
+
+/* The "Our Products" menu never runs off the bottom of a laptop screen: it scrolls inside itself, and gets tighter on short screens */
+@media (min-width: 992px) {
+    html[data-theme][data-theme] body:not(.admin-body) .navbar .dropdown-menu.nav-mega { max-height: calc(100vh - 84px); max-height: calc(100dvh - 84px); overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (min-width: 992px) and (max-height: 820px) {
+    .navbar .dropdown-menu.nav-mega .nav-mega-item, .navbar .dropdown-menu.nav-mega .dropdown-item { padding-top: 6px; padding-bottom: 6px; }
+}
+@media (max-width: 767.98px) { html body :is(.qsaved-reveal, .qsaved-remove, .cpdf-btn) { min-height: 44px; } }
+@media (max-width: 767.98px) {
+    html[data-auth] body:not(.admin-body) :is(.dash-subtitle, .admin-hub-subtitle) { -webkit-line-clamp: 4; }
+    form[action="/business/team/invite"] .admin-btn { width: 100%; min-height: 48px; }
+    form[action="/business/team/invite"] input { flex-basis: 100% !important; min-height: 48px; }
+}
+html body .iq-voice-btn:focus-visible { outline: 2.5px solid var(--primary-orange, #ff6a00); outline-offset: 2px; }
