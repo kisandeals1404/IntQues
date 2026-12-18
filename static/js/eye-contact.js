@@ -11,7 +11,9 @@
  */
 (function () {
     'use strict';
-    var BASE = '/static/vendor/mediapipe';
+    // An absolute URL: import() resolves a bare '/static/...' against the calling script's base URL, which some browsers report as
+    // about:blank (scripts run through a wrapper or an in-app browser) — "Failed to resolve module specifier". With the origin it always works.
+    var BASE = ((window.location && window.location.origin && window.location.origin !== 'null') ? window.location.origin : '') + '/static/vendor/mediapipe';
     var EVERY_MS = 350;
     // Nose tip, left/right cheek edge, forehead, chin in the 478-point mesh.
     var NOSE = 1, CHEEK_L = 234, CHEEK_R = 454, FOREHEAD = 10, CHIN = 152;

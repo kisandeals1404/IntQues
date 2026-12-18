@@ -4008,3 +4008,12 @@ html body .nd-auth-btn { min-height: 44px; }
     form[action="/business/team/invite"] input { flex-basis: 100% !important; min-height: 48px; }
 }
 html body .iq-voice-btn:focus-visible { outline: 2.5px solid var(--primary-orange, #ff6a00); outline-offset: 2px; }
+
+/* AI interview history: a second, quieter drawer card under the main one, and the anchor lands below the sticky header. */
+.nd-iv-card.nd-iv-card--sub { min-height: 52px; margin-top: 6px; background: #fff; color: #0f172a; border: 1px solid #fbcfe8; box-shadow: none; }
+.nd-iv-card.nd-iv-card--sub:hover, .nd-iv-card.nd-iv-card--sub:focus-visible { color: #0f172a; filter: none; background: #fdf2f8; }
+.nd-iv-card.nd-iv-card--sub .nd-iv-ico { background: rgba(219, 39, 119, 0.12); color: #db2777; width: 34px; height: 34px; }
+.nd-iv-card.nd-iv-card--sub .nd-iv-text span { color: #64748b; }
+.nd-iv-card.nd-iv-card--sub .nd-iv-go { color: #db2777; }
+.iv-history { scroll-margin-top: 84px; }
+.iv-hist-jump { margin-top: 4px; }
