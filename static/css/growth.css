@@ -1358,6 +1358,7 @@ a.iv-tl-dot:hover, a.iv-tl-dot:focus-visible { outline: 2.5px solid var(--primar
     .iv-zoom .ivz-tile--self { position: absolute; z-index: 3; right: 12px; bottom: 12px; top: auto; width: 96px; height: 128px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, 0.75); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); }
     .iv-zoom .ivz-tile--self .ivz-name { display: none; }
     .iv-zoom .ivz-state { top: calc(46px + env(safe-area-inset-top, 0px)); left: 12px; z-index: 4; }
+    .iv-zoom .ivz-state { min-width: 112px; }
     .iv-zoom .ivz-name .iv-stage-role { display: none; }
     .iv-zoom .ivz-controls { position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; padding-top: 28px; background: linear-gradient(0deg, rgba(0, 0, 0, 0.7), transparent); gap: 14px; }
     .iv-zoom .ivz-notices { bottom: calc(var(--ivz-btn) + 40px + env(safe-area-inset-bottom, 0px)); }

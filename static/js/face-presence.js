@@ -21,7 +21,13 @@
                 });
             });
         });
-        loading.catch(function () { loading = null; });
+        loading.catch(function (e) {
+            loading = null;
+            // Say why (shown by the device check, and reported once so /admin/errors shows which browsers cannot run it).
+            var why = String((e && e.message) || e || 'unknown').replace(/\s+/g, ' ').slice(0, 120);
+            if (window.IqFacePresence) window.IqFacePresence.lastError = why;
+            setTimeout(function () { throw new Error('Face check could not load: ' + why + ' | ' + (navigator.userAgent || '').slice(0, 90)); }, 0);
+        });
         return loading;
     }
 

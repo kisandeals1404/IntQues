@@ -57,6 +57,8 @@
         var ctl = { stream: opts.stream || null, ok: false, stop: stop };
         // An AI interview needs the candidate on camera: a face must be seen before it can start, and only one.
         var needFace = !!opts.requireFace && !!global.IqFacePresence;
+        // The detector is about 13 MB: start fetching it now, while the person is still reading the checks and allowing the camera.
+        if (needFace && global.IqFacePresence.load) { try { global.IqFacePresence.load().catch(function () {}); } catch (x) { /* retried when the check starts */ } }
         // Assigned interviews: a second connected screen (Chrome and Edge can tell) must be switched off first.
         var needScreen = !!opts.requireSingleScreen && ('isExtended' in global.screen);
         var screenOk = !needScreen, screenTimer = null;
@@ -264,20 +266,22 @@
             if (opts.strictFace) {
                 // An assigned interview does not start without the face check: say how to fix it.
                 faceOk = false; ctl.faceUnavailable = false;
-                setCheck('face', 'bad', 'The face check could not start in this browser. Use the latest Chrome or Edge on a laptop or desktop, allow the camera, then reload this page.');
+                var whyNot = global.IqFacePresence && global.IqFacePresence.lastError;
+                setCheck('face', 'bad', 'The face check could not start in this browser' + (whyNot ? ' (' + whyNot + ')' : '') + '. Use the latest Chrome or Edge on a laptop or desktop, allow the camera, then reload this page.');
                 update();
                 return;
             }
             ctl.faceUnavailable = true;
             faceOk = true;
-            setCheck('face', 'ok', 'Face check isn’t available in this browser');
+            var whyNot = global.IqFacePresence && global.IqFacePresence.lastError;
+            setCheck('face', 'ok', 'Face check isn’t available in this browser' + (whyNot ? ' (' + whyNot + ')' : ''));
             update();
         }
         function startFace() {
             stopFace();
             faceOk = false; faceGood = 0; faceBad = 0; ctl.faceUnavailable = false;
             setCheck('face', 'wait', 'Loading the face check…');
-            faceTimer = setTimeout(faceUnavailable, opts.strictFace ? 90000 : 45000);
+            faceTimer = setTimeout(faceUnavailable, opts.strictFace ? 120000 : 75000);
             faceDet = global.IqFacePresence.create(video, { everyMs: 500, onCount: function (n) {
                 clearTimeout(faceTimer);
                 if (n === 1) {
