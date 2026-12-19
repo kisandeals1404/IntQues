@@ -259,12 +259,16 @@
     function speak(text, opts) {
         opts = opts || {};
         if (!('speechSynthesis' in window) || !text) { settle(); if (opts.question) armThink(); return; }
-        window.speechSynthesis.cancel();
+        var synth = window.speechSynthesis;
+        synth.cancel();
         var resume = !!opts.resume && listening;
+        var wasListening = listening;
         if (listening) stopListening();
-        var token = ++speechToken, started = false, doneOnce = false;
+        var token = ++speechToken, started = false, doneOnce = false, attempt = 0, lastLife = Date.now(), watch = null;
+        var begun = Date.now(), limit = Math.max(9000, text.length * 110 + 5000);
         function done() {
             if (doneOnce) return; doneOnce = true;
+            clearInterval(watch);
             stage.classList.remove('is-lipsync');
             settle();
             if (opts.onDone) { try { opts.onDone(); } catch (x) { /* never block the room */ } }
@@ -275,31 +279,62 @@
             // Safety net: if the mic did not open for any reason, show the Speak button so the candidate is never stuck.
             if (opts.question) setTimeout(function () { if (!listening && !busy && !finished && Rec) root.classList.add('iv-mic-needed'); }, 1500);
         }
-        var queue = sentences(text);
-        stage.classList.remove('is-lipsync');
-        queue.forEach(function (part, i) {
-            var u = new SpeechSynthesisUtterance(part);
-            u.lang = voice ? voice.lang : SPEECH_LOCALE;
-            if (voice) u.voice = voice;
-            u.rate = vRate; u.pitch = vPitch;
-            if (i === 0) u.onstart = function () { if (token !== speechToken) return; started = true; needsTap(false); setStage('speaking', 'Speaking…'); };
-            u.onboundary = function (e) {
-                if (token !== speechToken || (e.name && e.name !== 'word')) return;
-                var word = part.slice(e.charIndex, e.charIndex + (e.charLength || 6)).split(/\s/)[0] || 'word';
-                mouthWord(word);
-            };
-            if (i === queue.length - 1) u.onend = function () { if (token === speechToken) done(); };
-            u.onerror = function (e) {
-                if (token !== speechToken) return;
-                // Chrome refuses speech until the page has had a tap; offer the replay button instead.
-                if (e.error === 'not-allowed') needsTap(true);
-                if (e.error === 'interrupted' || e.error === 'canceled') return;
-                done();
-            };
-            window.speechSynthesis.speak(u);
-        });
-        // Some browsers drop a blocked utterance without any event.
-        setTimeout(function () { if (token === speechToken && !started && !window.speechSynthesis.speaking) { needsTap(true); done(); } }, 1500);
+        // The voice said it was speaking but nothing could be heard (or it never began): try once more with the browser's own
+        // default voice; if that is silent too, put the words on screen for this one line so the candidate is never left guessing.
+        function stalled() {
+            if (token !== speechToken || doneOnce) return;
+            synth.cancel();
+            if (attempt === 0) { attempt = 1; started = false; lastLife = Date.now(); begun = Date.now(); play(true); return; }
+            needsTap(true);
+            done();
+            if (opts.question) issue({ key: 'voice', title: 'We couldn’t play the interviewer’s voice',
+                body: 'Check that your volume is up and the right speakers are chosen. The question is: “' + text + '”',
+                primary: { text: 'Try again', fn: function () { needsTap(false); speak(text, { question: true }); } }, secondary: { text: 'Continue without sound' },
+                report: 'voice silent' });
+        }
+        function play(plain) {
+            var queue = sentences(text);
+            stage.classList.remove('is-lipsync');
+            queue.forEach(function (part, i) {
+                var u = new SpeechSynthesisUtterance(part);
+                u.lang = (!plain && voice) ? voice.lang : SPEECH_LOCALE;
+                if (!plain && voice) u.voice = voice;
+                u.rate = vRate; u.pitch = vPitch;
+                if (i === 0) u.onstart = function () { if (token !== speechToken) return; started = true; lastLife = Date.now(); needsTap(false); setStage('speaking', 'Speaking…'); };
+                u.onboundary = function (e2) {
+                    if (token !== speechToken) return;
+                    lastLife = Date.now();
+                    if (e2.name && e2.name !== 'word') return;
+                    var word = part.slice(e2.charIndex, e2.charIndex + (e2.charLength || 6)).split(/\s/)[0] || 'word';
+                    mouthWord(word);
+                };
+                u.onend = function () { if (token !== speechToken) return; lastLife = Date.now(); if (i === queue.length - 1) done(); };
+                u.onerror = function (e2) {
+                    if (token !== speechToken) return;
+                    // Chrome refuses speech until the page has had a tap; offer the replay button instead.
+                    if (e2.error === 'not-allowed') needsTap(true);
+                    if (e2.error === 'interrupted' || e2.error === 'canceled') return;
+                    if (e2.error === 'synthesis-failed' || e2.error === 'synthesis-unavailable' || e2.error === 'network' || e2.error === 'voice-unavailable') { stalled(); return; }
+                    done();
+                };
+                synth.speak(u);
+            });
+        }
+        // Chrome drops a speak() that comes straight after cancel(), and the recogniser releases the audio device a moment after stop():
+        // both leave the next line silent while the page still believes it is speaking. A short pause avoids them.
+        setTimeout(function () {
+            if (token !== speechToken || doneOnce) return;
+            if (synth.paused) synth.resume();
+            play(false);
+            lastLife = Date.now();
+        }, wasListening ? 280 : 120);
+        // Watchdog: a paused engine is resumed; no sign of life (start, word, end) for too long means it is stuck.
+        watch = setInterval(function () {
+            if (token !== speechToken || doneOnce) { clearInterval(watch); return; }
+            if (synth.paused) synth.resume();
+            var quietFor = Date.now() - lastLife;
+            if ((!started && Date.now() - begun > 4500) || (started && quietFor > 9000) || Date.now() - begun > limit) stalled();
+        }, 1000);
     }
     function quiet() { speechToken++; stage.classList.remove('is-lipsync'); window.speechSynthesis && window.speechSynthesis.cancel(); }
     // Leaving the page (Back, a link, closing the tab) didn't stop the interviewer: browsers keep a
@@ -433,6 +468,7 @@
             handsFreeBroken = true; if (typeof syncAuto === 'function') syncAuto(); micBtn.hidden = false;
             root.classList.add('iv-mic-needed');
             status.textContent = msg;
+            if (!finished) issue({ key: 'mic', title: (code === 'not-allowed' || code === 'service-not-allowed') ? 'Microphone is blocked' : 'Voice input problem', body: msg, primary: { text: 'OK' }, report: code === 'network' || code === 'audio-capture' ? null : 'recognition ' + code });
         };
         rec.addEventListener('result', function () { recRetries = 0; });
         rec.onend = function () { if (listening) { try { rec.start(); } catch (x) { stopListening(); } } };
@@ -612,12 +648,12 @@
         return fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
             .then(function (r) {
                 return r.json().catch(function () { return {}; }).then(function (j) {
-                    if (!r.ok) { var e = new Error(j.message || 'Something went wrong.'); e.retry = !!j.retry || r.status >= 500; throw e; }
+                    if (!r.ok) { var e = new Error(j.message || 'Something went wrong.'); e.retry = !!j.retry || r.status >= 500; e.status = r.status; throw e; }
                     return j;
                 });
             }, function () {
                 // fetch itself failed (connection dropped): say so, and keep the answer for a resend.
-                var e = new Error('Connection lost.'); e.retry = true; throw e;
+                var e = new Error('Connection lost.'); e.retry = true; e.net = true; throw e;
             });
     }
     function showError(msg) { errEl.textContent = msg; errEl.hidden = !msg; }
@@ -748,6 +784,13 @@
                 clearTimeout(ackTimer); quiet();
                 setBusy(false);
                 showError(e.retry ? e.message + ' Your answer is kept — tap Submit again.' : e.message);
+                if (e.net) netDown();
+                else if (e.status === 401 || e.status === 403) issue({ key: 'auth', title: 'You were signed out',
+                    body: 'Please log in again. Your interview is saved and will be waiting for you.', primary: { text: 'Log in', fn: function () { window.location.href = '/login?next=' + encodeURIComponent(window.location.pathname); } } });
+                else issue({ key: 'send', title: e.status === 429 ? 'Slow down a little' : 'We couldn’t send your answer',
+                    body: (e.message || 'Something went wrong.') + ' Your answer is kept, nothing is lost.',
+                    primary: { text: 'Try again', fn: function () { send(); } }, secondary: { text: 'Close' },
+                    report: e.status >= 500 ? 'answer ' + e.status + ' ' + e.message : null });
             });
     }
 
@@ -822,6 +865,10 @@
                 hideReportProgress();
                 finished = false; setBusy(false); settle();
                 showError(e.message + ' Tap “End & get report” to try again.');
+                if (e.net) netDown();
+                else issue({ key: 'finish', title: 'We couldn’t finish the interview',
+                    body: (e.message || 'Something went wrong.') + ' Your answers are safe. Try again to get your report.',
+                    primary: { text: 'Try again', fn: function () { finish(); } }, secondary: { text: 'Close' }, report: e.status >= 500 ? 'finish ' + e.status : null, always: true });
             });
     }
 
@@ -857,11 +904,25 @@
     var docEl = document.documentElement;
     var canFull = !!(document.fullscreenEnabled && docEl.requestFullscreen);
     /** On a computer the interview must stay in full screen (a phone has no full screen to stay in). */
-    function fullRequired() { return canFull && !(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); }
+    // A phone or tablet has no full screen to stay in. A computer always does — even one with a touch screen, which is why this does
+    // not go by "(pointer: coarse)" alone: that is also true for some touch monitors and laptops whose mouse the browser does not count first.
+    function isPhoneLike() {
+        var ua = navigator.userAgent || '';
+        if (navigator.userAgentData && navigator.userAgentData.mobile === true) return true;
+        if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return true;
+        var mm = window.matchMedia;
+        return !!(mm && mm('(pointer: coarse)').matches && !mm('(any-pointer: fine)').matches && Math.min(screen.width, screen.height) < 600);
+    }
+    function fullRequired() { return canFull && !isPhoneLike(); }
     function isFull() { return !!document.fullscreenElement; }
     function enterFull() {
         if (!canFull || isFull()) return;
-        try { var p = docEl.requestFullscreen({ navigationUI: 'hide' }); if (p && p.catch) p.catch(function () {}); } catch (x) { /* not allowed here */ }
+        try {
+            var p = docEl.requestFullscreen({ navigationUI: 'hide' });
+            // In full screen Chrome and Edge can hand Esc to the page: leaving then takes a long press instead of a tap.
+            if (p && p.then) p.then(function () { try { if (navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock(['Escape']).catch(function () {}); } catch (e2) { /* optional */ } });
+            if (p && p.catch) p.catch(function () {});
+        } catch (x) { /* not allowed here */ }
     }
     function syncFull() {
         if (!fullBtn) return;
@@ -926,7 +987,7 @@
     // never ends the interview, a second face is a strike. Nothing from the camera is sent except the proctored photos.
     var MAX_STRIKES = 3;
     var guard = null, presence = null, faceInfo = null, closing = false, alertEl = null, toastEl = null, toastTimer = null;
-    function ivToast(text) {
+    function ivToast(text, ms) {
         if (!toastEl) {
             toastEl = document.createElement('div');
             toastEl.className = 'ivz-toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite');
@@ -934,7 +995,7 @@
         }
         toastEl.textContent = text; toastEl.classList.add('is-on');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 6000);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, ms || 6000);
     }
     function closeAlert() { if (alertEl) { alertEl.remove(); alertEl = null; } }
     /** A popup that must be read: title, text, a "Violation n of 3" meter, and a button (none = a wait screen). */
@@ -954,10 +1015,17 @@
             var mt = document.createElement('b'); mt.textContent = o.meter; box.appendChild(m); box.appendChild(mt);
         }
         if (o.note) { var n = document.createElement('p'); n.className = 'ivz-alert-note'; n.textContent = o.note; box.appendChild(n); }
+        if (o.detail) { var dt = document.createElement('p'); dt.className = 'ivz-alert-detail'; dt.textContent = o.detail; box.appendChild(dt); }
+        ov.dataset.kind = o.kind || 'rule'; if (o.key) ov.dataset.key = o.key;
         if (o.button) {
             var b = document.createElement('button'); b.type = 'button'; b.className = 'ivz-alert-btn'; b.textContent = o.button;
             b.addEventListener('click', function () { closeAlert(); if (o.onClose) o.onClose(); });
             box.appendChild(b);
+            if (o.secondary) {
+                var b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'ivz-alert-btn ivz-alert-btn--ghost'; b2.textContent = o.secondary.text;
+                b2.addEventListener('click', function () { closeAlert(); if (o.secondary.fn) o.secondary.fn(); });
+                box.appendChild(b2);
+            }
             setTimeout(function () { b.focus(); }, 0);
         } else {
             var w = document.createElement('div'); w.className = 'ivz-alert-wait'; w.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>';
@@ -965,6 +1033,63 @@
         }
         ov.appendChild(box); document.body.appendChild(ov); alertEl = ov;
     }
+    // ── Technical problems: the candidate is always told, in plain words, with a way forward ─────────────────────────
+    // A popup (never a silent failure): what happened, whether their answer is safe, and a button to try again. A proctoring popup
+    // that is already open comes first; this one then follows. Sent to the support team as well, so a recurring glitch is found.
+    function issue(o) {
+        if (finished && !o.always) return;
+        if (alertEl && alertEl.dataset.kind !== 'issue') {
+            o.waits = (o.waits || 0) + 1;
+            if (o.waits < 15) setTimeout(function () { issue(o); }, 2000);
+            return;
+        }
+        if (alertEl && alertEl.dataset.key === o.key) return;
+        var primary = o.primary || { text: 'OK' };
+        showAlert({
+            kind: 'issue', key: o.key, title: o.title, body: o.body, detail: o.detail,
+            button: primary.text, onClose: primary.fn, secondary: o.secondary
+        });
+        if (o.report) {
+            // Reaches /admin/errors through the page's error reporter (rate limited there).
+            setTimeout(function () { throw new Error('Interview room: ' + o.key + ' - ' + String(o.report).slice(0, 160) + ' | ' + (navigator.userAgent || '').slice(0, 80)); }, 0);
+        }
+    }
+    function closeIssue(key) { if (alertEl && alertEl.dataset.kind === 'issue' && (!key || alertEl.dataset.key === key)) closeAlert(); }
+    // The connection: told once when it drops, and again (briefly) when it is back.
+    var netIsDown = false, beatFails = 0;
+    function netDown() {
+        if (netIsDown || finished) return;
+        netIsDown = true;
+        issue({ key: 'net', title: 'No connection to IntQues',
+            body: 'We can’t reach the server right now. Check your internet connection. The interview carries on by itself when it is back; your clock keeps running and your answers are kept.',
+            primary: { text: 'OK' } });
+    }
+    function netUp() {
+        beatFails = 0;
+        if (!netIsDown) return;
+        netIsDown = false; closeIssue('net');
+        ivToast('You are back online.');
+    }
+    window.addEventListener('offline', netDown);
+    window.addEventListener('online', netUp);
+    // A script error inside the room itself (not a browser extension's): say so once in a while, never a flood.
+    var glitchAt = 0, glitchShown = 0;
+    function glitch(why) {
+        var now = Date.now();
+        // The reports this room and the face check send on purpose (thrown to reach the error reporter) are not new problems.
+        if (/(Interview room:|Face check could not load)/.test(String(why || '')) || /ResizeObserver/.test(String(why || ''))) return;
+        if (finished || glitchShown >= 2 || now - glitchAt < 60000) return;
+        glitchAt = now; glitchShown++;
+        issue({ key: 'glitch', title: 'Something went wrong',
+            body: 'A technical problem happened in the interview room. Your answers so far are saved. If the interviewer stops responding, reload this page and you will continue where you left off.',
+            primary: { text: 'OK' }, secondary: { text: 'Reload page', fn: function () { window.location.reload(); } }, detail: String(why || '').slice(0, 90) });
+    }
+    function ownScript(src) { src = String(src || ''); return src.indexOf('/static/js/') >= 0 || src.indexOf(location.origin) === 0 && src.indexOf('/static/') >= 0; }
+    window.addEventListener('error', function (ev) { if (ev && ownScript(ev.filename)) glitch(ev.message); });
+    window.addEventListener('unhandledrejection', function (ev) {
+        var r = ev && ev.reason; var st = r && r.stack ? String(r.stack) : '';
+        if (ownScript(st) || /\/static\/js\//.test(st)) glitch(r && r.message);
+    });
     /** A photo of the moment something was flagged: only assigned and job interviews have a proctor, so practice never takes one. */
     function evidence() { if (proctor && proctor.snapNow) { try { proctor.snapNow(); } catch (x) { /* best effort */ } } }
     function warnViolation(type, message, count, max) {
@@ -1052,7 +1177,7 @@
         }
         if (guard) guard.arm();
         if (presence) { presence.stop(); presence = null; }
-        if (window.IqFacePresence && selfVid) {
+        if (assigned && window.IqFacePresence && selfVid) {
             presence = IqFacePresence.create(selfVid, {
                 everyMs: 1000, noFaceMs: 6000, multiSamples: 5,
                 active: function () { return !finished && !checking; },
@@ -1070,7 +1195,7 @@
     }
 
     // If the browser did not go full screen (or it was left some other way), a popup asks for it again: nothing else can be done meanwhile.
-    setInterval(function () {
+    function demandFull() {
         if (!fullRequired() || !devicesOk || finished || closing || checking || alertEl || isFull()) return;
         showAlert({
             title: 'Full screen is required',
@@ -1078,7 +1203,9 @@
             button: 'Go full screen',
             onClose: enterFull
         });
-    }, 2000);
+    }
+    setInterval(demandFull, 500);
+    document.addEventListener('fullscreenchange', function () { setTimeout(demandFull, 0); });
 
     // The proctoring heartbeat (assigned interviews): every 10 s the server hears how many faces the camera shows. It cancels the
     // interview itself after 45 s without one, and treats a room that goes quiet while answers keep arriving as tampered with.
@@ -1086,9 +1213,9 @@
         if (!assigned || !guard || !devicesOk || finished || closing) return;
         var faces = presence ? presence.count() : -1;
         fetch('/api/interviews/' + encodeURIComponent(id) + '/heartbeat?faces=' + faces, { method: 'POST', credentials: 'same-origin' })
-            .then(function (r) { return r.ok ? r.json() : null; })
-            .then(function (d) { if (d && d.terminated && !closing && !finished) endForViolations(); })
-            .catch(function () { /* the next beat tries again */ });
+            .then(function (r) { if (!r.ok) throw new Error('heartbeat ' + r.status); return r.json(); })
+            .then(function (d) { netUp(); if (d && d.terminated && !closing && !finished) endForViolations(); })
+            .catch(function () { if (++beatFails >= 3) netDown(); /* the next beat tries again */ });
     }
     setInterval(beat, 10000);
     // A second screen plugged in or switched on during an assigned interview is a violation; elsewhere it is only noted.
@@ -1150,8 +1277,9 @@
             // after the first question. Coming back after the devices were lost, it only needs the devices on again.
             requireSpeech: !asked,
             requireRecognition: true,
-            // The candidate must be on camera, alone, before the interview starts (and again after the camera comes back).
-            requireFace: true,
+            // An assigned interview needs the candidate on camera, alone, before it starts (and again after the camera comes back).
+            // Practice interviews do not check the face at all: the camera is on, that is all.
+            requireFace: !!assigned,
             strictFace: !!assigned,
             requireSingleScreen: !!assigned,
             onFace: function (r) { faceInfo = r; },

@@ -3991,7 +3991,7 @@ html body .dash-btn { min-height: 36px; }
 html body .hm-course-name strong { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.25; }
 /* Game dropdowns: the same chevron as the rest of the site, with room on the right (the browser's own arrow sat on the edge) */
 html body select.game-select { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer;
-    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; }
+    background: #fff url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='14'%20height='14'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%2364748b'%20stroke-width='2.5'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='m6%209%206%206%206-6'/%3E%3C/svg%3E") no-repeat right 14px center; }
 html body .nd-auth-btn { min-height: 44px; }
 
 /* The "Our Products" menu never runs off the bottom of a laptop screen: it scrolls inside itself, and gets tighter on short screens */
@@ -4017,3 +4017,11 @@ html body .iq-voice-btn:focus-visible { outline: 2.5px solid var(--primary-orang
 .nd-iv-card.nd-iv-card--sub .nd-iv-go { color: #db2777; }
 .iv-history { scroll-margin-top: 84px; }
 .iv-hist-jump { margin-top: 4px; }
+
+/* Interview history page: the pager under the list, and the "view all" button under the recent few. */
+.iv-pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 0 8px; }
+.iv-pager .pr-btn { min-width: 108px; justify-content: center; }
+.iv-pager-info { font-weight: 700; color: #475569; text-align: center; }
+.iv-pager-off { opacity: .45; pointer-events: none; }
+.iv-hist-count { font-weight: 600; color: #64748b; font-size: .8em; }
+.iv-hist-all { margin-top: 14px; }
