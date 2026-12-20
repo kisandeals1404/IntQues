@@ -1,0 +1,35 @@
+/* My courses (/progress/courses): one card per started course with a progress bar. */
+.cp-main { padding: 22px 0 40px; }
+.cp-back { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; color: inherit; opacity: .75; text-decoration: none; margin-bottom: 8px; }
+.cp-title { font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 4px; }
+.cp-sub { margin: 0 0 16px; color: #78716c; font-size: 14px; }
+.cp-filters { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 0 0 18px; }
+.cp-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #78716c; text-transform: uppercase; letter-spacing: .04em; }
+.cp-field select { min-height: 44px; min-width: 170px; padding: 0 12px; border: 1px solid #e7e0d8; border-radius: 10px; background: #fff; font-size: 15px; font-weight: 500; text-transform: none; letter-spacing: 0; color: #292524; }
+.cp-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.cp-card { padding: 16px; border: 1px solid #e7e0d8; border-radius: 14px; background: #fff; min-width: 0; }
+.cp-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.cp-kind { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.cp-kind--fc { background: #fff1e6; color: #c2410c; }
+.cp-kind--qz { background: #eef2ff; color: #4338ca; }
+.cp-done { font-size: 12px; font-weight: 700; color: #15803d; display: inline-flex; gap: 5px; align-items: center; }
+.cp-name { font-size: 1.05rem; margin: 0 0 12px; overflow-wrap: anywhere; }
+.cp-bar { height: 8px; border-radius: 999px; background: #f1ebe4; overflow: hidden; }
+.cp-bar span { display: block; height: 100%; border-radius: 999px; background: #ea580c; }
+.cp-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: #57534e; }
+.cp-go { font-weight: 700; color: #c2410c; text-decoration: none; white-space: nowrap; }
+.cp-empty { text-align: center; padding: 36px 16px; border: 1px dashed #e7e0d8; border-radius: 14px; color: #57534e; }
+.cp-empty i { font-size: 28px; color: #a8a29e; margin-bottom: 8px; }
+.cp-alt { display: block; margin-top: 10px; font-size: 14px; }
+
+/* Bookmarks + flashcard history */
+.cp-unmark { border: 0; background: transparent; color: #c2410c; font-size: 20px; cursor: pointer; padding: 6px; min-width: 44px; min-height: 44px; }
+.cp-hist { list-style: none; margin: 0 0 18px; padding: 0; }
+.cp-hist-day { margin: 18px 0 8px; font-size: 13px; font-weight: 800; color: #78716c; text-transform: uppercase; letter-spacing: .05em; }
+.cp-hist-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; padding: 12px 14px; margin-bottom: 8px; border: 1px solid #e7e0d8; border-radius: 12px; background: #fff; }
+.cp-hist-main { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; }
+.cp-hist-course { font-weight: 700; color: #292524; text-decoration: none; overflow-wrap: anywhere; }
+.cp-hist-topic { font-size: 13px; color: #78716c; overflow-wrap: anywhere; }
+.cp-hist-cards { font-size: 13px; font-weight: 700; color: #c2410c; background: #fff1e6; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.cp-bm { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid #e7e0d8; border-radius: 10px; background: #fff; color: #292524; font-size: 14px; font-weight: 700; cursor: pointer; }
+.cp-bm.is-on { color: #c2410c; border-color: #f4c9ad; background: #fff7f0; }

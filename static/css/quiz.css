@@ -3350,3 +3350,23 @@ html[data-theme="dark"] .qresult-level--hard   { color: #fca5a5; }
 
 /* Course-request upsell sits after the list (and pager) — browsing first, upsell second. */
 .of-body--qz .of-request-course-cta--after { margin: 28px 0 8px; }
+
+/* ── Public quiz course page (/quizzes/{slug}) ── */
+.qc-hero { padding: 28px 0 22px; background: var(--c-surface-2, #faf6f1); border-bottom: 1px solid var(--c-border, #eadfd3); }
+.qc-back { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; color: inherit; opacity: .75; text-decoration: none; margin-bottom: 10px; }
+.qc-title { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 0 0 8px; }
+.qc-lead { max-width: 62ch; margin: 0 0 12px; }
+.qc-stats { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 0; margin: 0 0 16px; font-size: 14px; }
+.qc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.qc-login { font-size: 14px; }
+.qc-body { padding-top: 22px; padding-bottom: 36px; }
+.qc-section { margin-bottom: 28px; }
+.qc-section h2 { font-size: 1.25rem; margin: 0 0 12px; }
+.qc-topics { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.qc-topics li { padding: 6px 12px; border: 1px solid var(--c-border, #eadfd3); border-radius: 999px; font-size: 14px; background: #fff; }
+.qc-q { padding: 14px 16px; margin-bottom: 12px; border: 1px solid var(--c-border, #eadfd3); border-radius: 12px; background: #fff; }
+.qc-q-text { font-size: 1rem; margin: 0 0 8px; overflow-wrap: anywhere; }
+.qc-opts { margin: 0 0 8px; padding-left: 22px; overflow-wrap: anywhere; }
+.qc-answer summary { cursor: pointer; font-weight: 600; }
+.qc-cta { text-align: center; padding: 22px 12px; border-radius: 14px; background: var(--c-surface-2, #faf6f1); }
+.qc-more { display: block; margin-top: 10px; font-size: 14px; }
