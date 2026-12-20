@@ -583,8 +583,12 @@
     var THINK_RE = patt('think');
     var addPrompted = false, thinkAckedFor = '';
     // The configured pause (admin: Interview experience), the same for everyone, unless they said they are thinking.
+    // A full answer (10+ words, not "let me think") is judged finished after 60% of the configured pause (never under 2 s): people
+    // who have said their piece were waiting the whole pause for nothing. Short answers and thinking pauses keep the full wait.
     function silenceFor(text) {
-        return matches(THINK_RE, text.trim()) ? Math.max(cfg.thinkMs, cfg.silenceMs) : cfg.silenceMs;
+        var t = text.trim();
+        if (matches(THINK_RE, t)) return Math.max(cfg.thinkMs, cfg.silenceMs);
+        return wordCount(t) >= 10 ? Math.max(2000, Math.round(cfg.silenceMs * 0.6)) : cfg.silenceMs;
     }
     // Said aloud to finish ("that's it", "I'm done"), or to skip the question: acted on after a short beat, not the full pause.
     var FINISH_RE = patt('finish');

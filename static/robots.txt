@@ -1,21 +1,40 @@
+# https://intques.com/robots.txt
+# Public pages (home, topics, courses, jobs, pricing, policies) are crawlable. Private, per-user and
+# thin URL spaces are not. Pages that must stay out of search results also carry a noindex tag.
+
 User-agent: *
 Allow: /
+# Google must be able to fetch the CSS, scripts, fonts and share images to render the pages.
+Allow: /static/
+Allow: /share/
 
-# Private / authenticated pages — no crawl budget
-Disallow: /my-account
+# Account and sign-in
 Disallow: /login
 Disallow: /logout
-Disallow: /admin/
-Disallow: /api/
-Disallow: /business/wallet
+Disallow: /my-account
 Disallow: /my-courses
-Disallow: /assignments
-Disallow: /goals
-Disallow: /dashboard
 Disallow: /delete-account
+Disallow: /dashboard
+Disallow: /goals
+Disallow: /refer
+Disallow: /achievements
+Disallow: /certificates
+Disallow: /assignments
+Disallow: /course-requests
+
+# Business, admin and APIs
+Disallow: /admin/
+Disallow: /business/wallet
+Disallow: /api/
+
+# Interview rooms and reports, quiz/flashcard sessions: per-user, never useful in search
+Disallow: /interviews/
 Disallow: /quizzes/play
+Disallow: /quizzes/mode
+Disallow: /flashcards/study
+Disallow: /flashcards/summary
+
+# Internal search results (an endless set of near-empty pages)
+Disallow: /search
 
 Sitemap: https://intques.com/sitemap.xml
-
-# Crawl delay for better server resource management
-Crawl-delay: 1

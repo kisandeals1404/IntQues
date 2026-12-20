@@ -365,6 +365,10 @@ body.iv-room-page .mobile-tab-bar, body.iv-room-page .whatsapp-float, body.iv-ro
 .iv-miss { color: #b45309 !important; }
 .iv-qrev-answer { background: #f8fafc; border-radius: 10px; padding: 10px 12px; }
 .iv-ideal { border-left: 3px solid var(--primary-orange); padding-left: 12px; }
+/* The concept behind the question (report): its own softly tinted box so it reads as a mini lesson. */
+.iv-concept-label { color: #4338ca; }
+.iv-concept-label i { margin-right: 4px; }
+.iv-concept { margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; background: #eef2ff; border: 1px solid #e0e7ff; color: #1e1b4b; line-height: 1.6; white-space: pre-line; }
 .iv-disclaimer { margin-top: 20px; color: #64748b; font-size: 0.82rem; text-align: center; }
 @media print {
     .navbar, .mobile-tab-bar, footer, .whatsapp-float, .btt-btn, .iv-no-print, .nav-drawer, .nav-drawer-overlay { display: none !important; }
@@ -399,7 +403,21 @@ body.iv-room-page .mobile-tab-bar, body.iv-room-page .whatsapp-float, body.iv-ro
 .iv-personal { display: grid; gap: 10px; }
 .iv-check { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(15, 23, 42, 0.1); background: #fff; cursor: pointer; }
 .iv-check:has(input:checked) { border-color: rgba(255, 106, 0, 0.55); background: rgba(255, 106, 0, 0.05); }
+.iv-intro-toggle { margin: 14px 0; }
+.iv-repeat-note { display: flex; gap: 8px; align-items: center; margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: #eef2ff; border: 1px solid #e0e7ff; color: #3730a3; font-size: .92rem; font-weight: 600; }
+html body .iv-hist-list > li.iv-hist-item { display: flex; align-items: center; gap: 10px; }
+html body .iv-hist-list > li.iv-hist-item > .game-recent-row { flex: 1; min-width: 0; }
+.iv-repeat-btn { margin-right: 10px; flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; font-size: .9rem; white-space: nowrap; }
+@media (max-width: 575px) { .iv-repeat-btn span { display: none; } .iv-repeat-btn { padding: 10px 12px; } }
+[data-theme="dark"] .iv-repeat-note { background: #1c2140; border-color: #2e3466; color: #c7d2fe; }
 .iv-check input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--primary-orange); flex: none; }
+/* On/off options read as switches, not tick boxes. */
+.iv-check input[type="checkbox"] { -webkit-appearance: none; appearance: none; width: 42px; height: 24px; margin-top: 1px; border-radius: 999px; background: #cbd5e1; position: relative; cursor: pointer; transition: background .18s ease; }
+.iv-check input[type="checkbox"]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(15, 23, 42, .35); transition: transform .18s ease; }
+.iv-check input[type="checkbox"]:checked { background: var(--primary-orange); }
+.iv-check input[type="checkbox"]:checked::after { transform: translateX(18px); }
+.iv-check input[type="checkbox"]:focus-visible { outline: 2px solid var(--primary-orange); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .iv-check input[type="checkbox"], .iv-check input[type="checkbox"]::after { transition: none; } }
 .iv-check span { display: grid; gap: 2px; }
 .iv-check strong { color: #0f172a; font-size: 0.95rem; }
 .iv-check small { color: #64748b; font-size: 0.85rem; line-height: 1.45; }
@@ -1391,3 +1409,6 @@ a.iv-tl-dot:hover, a.iv-tl-dot:focus-visible { outline: 2.5px solid var(--primar
 .iv-course-focus > i { font-size: 20px; color: #c2410c; }
 .iv-course-focus strong { display: block; overflow-wrap: anywhere; }
 .iv-course-focus span { font-size: 14px; }
+
+[data-theme="dark"] .iv-concept { background: #1c2140; border-color: #2e3466; color: #e0e7ff; }
+[data-theme="dark"] .iv-concept-label { color: #a5b4fc; }

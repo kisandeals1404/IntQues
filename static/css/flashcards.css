@@ -738,3 +738,14 @@ html[data-theme="dark"] .fc-sum-link { color: #fdba74; }
 
 /* Course-request upsell sits after the list (and pager) — browsing first, upsell second. */
 .of-body--fc .of-request-course-cta--after { margin: 28px 0 8px; }
+
+/* Course page header: a real title on tablets and desktops (left aligned under the back button) instead of a tiny centred one. */
+@media (min-width: 768px) {
+    .fc-hero-row { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 14px; padding-top: 26px; padding-bottom: 26px; }
+    .fc-hero-back { position: static; }
+    .fc-hero-info { text-align: left; }
+    .fc-hero-title { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 10px; }
+    .fc-hero-stats { justify-content: flex-start; }
+    .fc-hero-stat { font-size: 0.85rem; padding: 5px 13px; }
+    .fc-hero-progress { position: absolute; right: 12px; bottom: 26px; }
+}

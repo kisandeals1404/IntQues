@@ -4025,3 +4025,14 @@ html body .iq-voice-btn:focus-visible { outline: 2.5px solid var(--primary-orang
 .iv-pager-off { opacity: .45; pointer-events: none; }
 .iv-hist-count { font-weight: 600; color: #64748b; font-size: .8em; }
 .iv-hist-all { margin-top: 14px; }
+
+/* ── On/off options are switches, not tick boxes (class iq-switch on the checkbox; real checkbox underneath, so forms and scripts are unchanged). ── */
+input[type="checkbox"].iq-switch { -webkit-appearance: none; appearance: none; flex: none; width: 42px; height: 24px; min-width: 42px; margin: 0 8px 0 0; border: 0; border-radius: 999px; background: #cbd5e1; position: relative; vertical-align: middle; cursor: pointer; transition: background .18s ease; }
+input[type="checkbox"].iq-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(15, 23, 42, .35); transition: transform .18s ease; }
+input[type="checkbox"].iq-switch:checked { background: var(--primary-orange, #ff6a00); }
+input[type="checkbox"].iq-switch:checked::after { transform: translateX(18px); }
+input[type="checkbox"].iq-switch:focus-visible { outline: 2px solid var(--primary-orange, #ff6a00); outline-offset: 2px; }
+input[type="checkbox"].iq-switch:disabled { opacity: .5; cursor: not-allowed; }
+[data-theme="dark"] input[type="checkbox"].iq-switch { background: #475569; }
+[data-theme="dark"] input[type="checkbox"].iq-switch:checked { background: var(--primary-orange, #ff6a00); }
+@media (prefers-reduced-motion: reduce) { input[type="checkbox"].iq-switch, input[type="checkbox"].iq-switch::after { transition: none; } }
