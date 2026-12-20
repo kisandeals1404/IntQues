@@ -563,6 +563,10 @@ html[data-theme="dark"] .an-radial-set { color: #fb923c; }
 .an-next-stat i { color: #ea580c; font-size: 1.1rem; margin-bottom: 2px; }
 .an-next-stat strong { font-size: 1.6rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; color: var(--an-ink); }
 .an-next-stat span { font-size: 0.75rem; font-weight: 700; color: var(--an-muted); }
+/* Interview-readiness card: the two buttons share one row (the stat tiles are slimmer so the text column is wide enough). */
+.an-next--iv .an-next-stat { min-width: 88px; padding: 10px 12px; }
+.an-next--iv .an-next-actions { gap: 8px; }
+html body .an-next--iv .an-next-btn:is(a) { padding: 10px 14px; white-space: nowrap; }
 @media (max-width: 560px) {
     .an-next { padding: 18px; }
     .an-next-stats { width: 100%; }

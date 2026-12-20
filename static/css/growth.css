@@ -977,6 +977,7 @@ button.ivz-ctl:hover { background: rgba(255, 255, 255, 0.08); }
 .ps-result { margin: auto 0 16px; padding-top: 14px; border-top: 1px dashed var(--border-color); font-weight: 700; color: var(--text-main); line-height: 1.45; }
 .ps-result i { color: var(--ps-accent); margin-right: 6px; }
 .ps-ctas { display: flex; flex-wrap: wrap; gap: 8px; }
+.ps-ctas .ps-btn { flex: 1 1 auto; } /* both buttons share one row; if a card is ever too narrow they stack at the same width */
 .ps-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 16px; border-radius: 12px; font-weight: 700; font-size: 0.92rem;
   text-decoration: none; color: var(--ps-accent); background: var(--ps-tint); border: 1px solid transparent; }
 .ps-btn:hover { filter: brightness(0.96); color: var(--ps-accent); }

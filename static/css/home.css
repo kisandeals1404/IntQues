@@ -360,6 +360,12 @@
     }
 }
 
+/* Laptop widths: slimmer buttons so the two hero buttons stay on one row. */
+@media (min-width: 601px) and (max-width: 1240px) {
+    .hero-v3-cta { gap: 10px; }
+    .hero-v3-btn-primary, .hero-v3-btn-secondary { padding: 13px 18px; font-size: 0.94rem; gap: 8px; }
+}
+
 @media (max-width: 600px) {
     .hero-v3 { padding: 48px 0 36px; }
     .hero-v3-content h1 { font-size: clamp(2rem, 8vw, 2.8rem); }

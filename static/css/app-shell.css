@@ -534,6 +534,11 @@ a.hm-more-btn:hover { text-decoration: none; }
     display: flex; align-items: center; justify-content: center;
     background: var(--surface-subtle, #f1f5f9); color: #fff; font-size: .7rem;
 }
+/* An active day is a filled orange dot with a white tick (busier days a stronger orange): a white tick on the pale idle circle could not be seen. */
+.hm-day--l1 .hm-day-dot { background: #ea580c; }
+.hm-day--l2 .hm-day-dot { background: #c2410c; }
+.hm-day--l3 .hm-day-dot, .hm-day--l4 .hm-day-dot { background: #9a3412; }
+.hm-day-dot i { font-size: .8rem; }
 .hm-day.is-today .hm-day-dot { box-shadow: 0 0 0 2px var(--white), 0 0 0 4px rgba(255, 106, 0, .45); }
 .hm-day-lbl { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
 .hm-day.is-today .hm-day-lbl { color: var(--primary-orange); }

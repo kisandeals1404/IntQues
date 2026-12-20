@@ -63,3 +63,8 @@
 .home-section {
     padding: clamp(56px, 8vw, 96px) 0;
 }
+
+/* Resume teaser buttons: one row, equal weight; on a narrow phone they shrink a little instead of stacking at different widths. */
+.rt-copy .rt-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.rt-copy .rt-actions > a { flex: 1 1 auto; justify-content: center; }
+@media (max-width: 420px) { .rt-copy .rt-actions > a { padding-left: 14px; padding-right: 14px; font-size: 0.9rem; } }

@@ -636,6 +636,14 @@ html[data-theme="dark"] .fc-topic-sum:hover { color: #fed7aa; background: rgba(2
 }
 .fc-sum-meta span { display: inline-flex; align-items: center; gap: 6px; }
 .fc-sum-meta span + span::before { content: "·"; margin-right: 10px; }
+/* Listen: the topic read aloud */
+.fc-sum-meta .fc-sum-listen { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 14px; border: 1.5px solid rgba(204, 74, 0, 0.35); border-radius: 999px; background: #fff; color: #b93f00; font: inherit; font-weight: 700; cursor: pointer; }
+.fc-sum-meta .fc-sum-listen:hover { background: rgba(204, 74, 0, 0.08); }
+.fc-sum-meta .fc-sum-listen[aria-pressed="true"] { background: #cc4a00; border-color: #cc4a00; color: #fff; }
+.fc-sum-meta .fc-sum-listen[hidden] { display: none; }
+.fc-sum-meta .fc-sum-listen::before { content: none !important; margin: 0; }
+.fc-sum .is-reading { background: rgba(255, 186, 120, 0.28); border-radius: 6px; box-shadow: 0 0 0 4px rgba(255, 186, 120, 0.28); }
+html[data-theme="dark"] .fc-sum-meta .fc-sum-listen { background: transparent; color: #fdba74; border-color: rgba(253, 186, 116, 0.4); }
 .fc-sum-lead { font-size: 1.1rem; line-height: 1.7; color: #1a1208; font-weight: 500; margin-bottom: 22px !important; }
 .fc-sum-part { margin-top: 26px; }
 .fc-sum-h { font-size: 1.12rem; font-weight: 800; color: #1a1208; margin: 0 0 8px; letter-spacing: -0.01em; line-height: 1.35; }
