@@ -1385,3 +1385,9 @@ a.iv-tl-dot:hover, a.iv-tl-dot:focus-visible { outline: 2.5px solid var(--primar
 .iv-zoom #ivCC { display: none !important; }
 .iv-zoom:not(.iv-mic-needed) .ivz-notices .iv-status { display: none; }
 .iv-zoom .iv-hear-hint i { font-size: 1.4rem; }
+
+/* "Test your knowledge": the interview is limited to one course. */
+.iv-course-focus { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 12px 14px; border-radius: 14px; background: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12; }
+.iv-course-focus > i { font-size: 20px; color: #c2410c; }
+.iv-course-focus strong { display: block; overflow-wrap: anywhere; }
+.iv-course-focus span { font-size: 14px; }

@@ -33,3 +33,7 @@
 .cp-hist-cards { font-size: 13px; font-weight: 700; color: #c2410c; background: #fff1e6; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
 .cp-bm { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid #e7e0d8; border-radius: 10px; background: #fff; color: #292524; font-size: 14px; font-weight: 700; cursor: pointer; }
 .cp-bm.is-on { color: #c2410c; border-color: #f4c9ad; background: #fff7f0; }
+
+/* "Test your knowledge" button on a course page (starts a course-only AI interview). */
+.cp-test { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; background: #c2410c; color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; }
+.cp-test:hover { background: #9a3412; color: #fff; }
